@@ -1095,6 +1095,45 @@ th{color:#82c2c8!important}td{color:#ddf4f5!important}
  .tabs button{width:auto!important;min-height:42px!important;text-align:center!important;white-space:nowrap!important}
 }
 
+
+/* === HOODIEGHOST GRAPHIC-NOVEL ART DIRECTION === */
+:root{--bg:#09090d;--surface:#15151d;--surface2:#20202b;--line:#414052;--green:#79ff42;--green2:#c7ff9e;--purple:#a76bff;--muted:#aaa6b8}
+body{background:radial-gradient(ellipse at 78% 0%,#39204e66,transparent 34%),radial-gradient(ellipse at 10% 35%,#163b2766,transparent 38%),#09090d!important;color:#f8f5ff}
+.shell{max-width:1780px!important}
+.topbar{background:linear-gradient(110deg,#101018,#1a1423 55%,#101018)!important;border:1px solid #514063!important;border-radius:14px!important;box-shadow:0 10px 32px #0009,0 0 25px #a76bff14!important}
+.brand img{filter:drop-shadow(0 0 12px #79ff4250)!important}
+.tabs button{background:linear-gradient(145deg,#1b1a25,#101016)!important;border:1px solid #484052!important;border-radius:4px!important;box-shadow:3px 3px 0 #050507!important;text-transform:uppercase!important;letter-spacing:1px!important}
+.tabs button.active{background:linear-gradient(110deg,#79ff42,#b8ff83)!important;color:#0a1008!important;border-color:#d0ffb4!important;box-shadow:0 0 18px #79ff4266,3px 3px 0 #050507!important}
+.panel,.metric,.growstat{border-radius:5px!important;border:1px solid #4b465b!important;background:linear-gradient(145deg,#211e2b,#111117 76%)!important;box-shadow:5px 5px 0 #050507,0 0 18px #a76bff0d!important}
+.paneltitle strong,.sectionhead h2,.stage{ text-shadow:2px 2px 0 #050507,0 0 12px #a76bff22!important}
+.btn{border-radius:3px!important;border:1px solid #8b6bb5!important;background:#211b2d!important;box-shadow:3px 3px 0 #050507!important}
+.btn.primary{background:var(--green)!important;color:#0b1008!important;border-color:#d4ffb8!important}
+input,select,textarea{border-radius:3px!important;background:#0b0b11!important;border-color:#51475f!important}
+input:focus,select:focus,textarea:focus{border-color:var(--green)!important;box-shadow:0 0 0 2px #79ff4225!important}
+.scene{border:2px solid #9b69d5!important;border-radius:5px!important;box-shadow:8px 8px 0 #050507,0 0 28px #a76bff30!important;overflow:hidden!important}
+.scene:before{background:repeating-linear-gradient(0deg,#fff0 0 3px,#fff07 4px),radial-gradient(ellipse at 75% 75%,#a76bff20,transparent 52%),linear-gradient(90deg,#09090dc9 0%,#09090d22 48%,#09090d55 100%)!important;mix-blend-mode:screen!important;pointer-events:none!important}
+.scene:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 15% 20%,#ffffff16 0 1px,transparent 2px);background-size:7px 7px;opacity:.22!important;display:block!important}
+.scenehead,.scenefoot,.stage-gallery{z-index:5!important}
+.scenehead h1{font-family:'Barlow Condensed',sans-serif!important;font-weight:900!important;letter-spacing:1px!important;-webkit-text-stroke:.5px #fff!important;text-shadow:3px 3px 0 #111,5px 5px 0 #a76bff!important}
+.scenehead h1 em{color:var(--green)!important;-webkit-text-stroke:.6px #14200e!important}
+.scenehead .status{border:1px solid var(--green)!important;border-radius:2px!important;box-shadow:0 0 14px #79ff4244!important}
+.tentpick button{border-radius:3px!important;border-color:#765a91!important;background:#15111f!important;box-shadow:3px 3px 0 #050507!important}
+.tentpick button.active{background:var(--green)!important;color:#091006!important;border-color:#d4ffb8!important}
+.stage-card{border-radius:3px!important;background:#111019eF!important;border:1px solid #795a9a!important;box-shadow:3px 3px 0 #050507!important}
+.stage-card.active{border:2px solid var(--green)!important;box-shadow:0 0 18px #79ff4266,3px 3px 0 #050507!important}
+.stage-thumb{background:#09090d!important}
+.scene-stage-plant{display:block!important;position:absolute!important;z-index:3!important;right:5%!important;bottom:16%!important;width:min(34%,260px)!important;height:180px!important;filter:drop-shadow(5px 7px 0 #050507) drop-shadow(0 0 18px #79ff4250)!important;pointer-events:none!important}
+.scene-stage-plant svg{width:100%!important;height:100%!important;overflow:visible!important}
+.scene[data-tent="1"]{filter:saturate(1.04) contrast(1.08)!important}
+.scene[data-tent="2"]{filter:saturate(1.18) hue-rotate(-7deg) contrast(1.12)!important}
+.scene[data-tent="3"]{filter:saturate(.92) hue-rotate(8deg) contrast(1.12)!important}
+.notice,.pro-alert{border-radius:2px!important}
+.notice{box-shadow:3px 3px 0 #050507!important}
+.footer{color:#827b91!important}
+@media(max-width:700px){.scene-stage-plant{right:2%!important;bottom:22%!important;width:36%!important;height:125px!important}.scene:after{background-size:6px 6px!important;opacity:.16!important}}
+@media(prefers-reduced-motion:reduce){.scene-stage-plant,.scene:after{animation:none!important}}
+/* === END GRAPHIC-NOVEL ART DIRECTION === */
+
 </style>
 </head>
 <body>
@@ -1313,6 +1352,28 @@ proRender();
  const p=v&&v.querySelector('.scene .tentpick');
  if(v&&h&&p&&p.parentElement!==v){v.insertBefore(p,h);}
 })();
+
+
+/* === PER-TENT GRAPHIC-NOVEL STAGE ART === */
+function syncComicScene(){
+ const scene=document.querySelector('#view-overview .scene');
+ const art=document.querySelector('#view-overview .scene-stage-plant');
+ if(!scene||!art||typeof stageArt==='undefined')return;
+ const stage=t().stage||'Seedling';
+ const key=stage==='Seed / Germination'?'Seedling':(stage==='Harvest'?'Harvest & Drying':stage);
+ art.innerHTML=stageArt[key]||stageArt['Seedling'];
+ art.setAttribute('aria-label',stage+' artwork for Tent '+(activeTent+1));
+ scene.dataset.tent=String(activeTent+1);
+ scene.dataset.stage=key;
+ const svg=art.querySelector('svg');
+ if(svg){svg.setAttribute('preserveAspectRatio','xMidYMid meet');svg.style.display='block';}
+ document.querySelectorAll('#view-overview .stage-card').forEach(b=>b.classList.toggle('active',b.dataset.stage===key));
+ document.querySelectorAll('.tentpick [data-tent]').forEach((b,i)=>b.classList.toggle('active',i===activeTent));
+}
+const __hoodieghostRender=render;
+render=function(){__hoodieghostRender();syncComicScene()};
+syncComicScene();
+/* === END PER-TENT GRAPHIC-NOVEL STAGE ART === */
 
 </script>
 </body></html>
