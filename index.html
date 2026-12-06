@@ -1425,6 +1425,10 @@ proRender();
  function serialize(value){ return JSON.stringify(normalizeData(value),null,2); }
  function tentAt(index){if(!Number.isInteger(index)||index<0||index>2)throw new Error('Choose one of the three grow tents.');return data.tents[index]}
  function updateProfile(index,profile){const q=tentAt(index);Object.assign(q,{type:profile.type,stage:profile.stage,startDate:profile.startDate,medium:profile.medium});return q}
+ function setStage(index,stage){if(!stages.includes(stage))throw new Error('Unknown growth stage.');tentAt(index).stage=stage;return stage}
+ function updateOffset(index,value){const offset=Number(value);if(!Number.isFinite(offset))throw new Error('Leaf offset must be a number.');data.offset=offset;tentAt(index).env.offset=offset;return offset}
+ function removeDetailedPlant(index,plantIndex){const q=tentAt(index);q.proPlants=q.proPlants||[];if(!Number.isInteger(plantIndex)||plantIndex<0||plantIndex>=q.proPlants.length)return false;q.proPlants.splice(plantIndex,1);return true}
+ function removeTask(index,taskIndex){const q=tentAt(index);q.proTasks=q.proTasks||[];if(!Number.isInteger(taskIndex)||taskIndex<0||taskIndex>=q.proTasks.length)return false;q.proTasks.splice(taskIndex,1);return true}
  function addPlant(index,plant){const q=tentAt(index),name=String(plant.name||'').trim();if(!name)throw new Error('Plant name is required.');const item={name,strain:String(plant.strain||'').trim()};q.plants.push(item);return item}
  function removePlant(index,plantIndex){const q=tentAt(index);if(!Number.isInteger(plantIndex)||plantIndex<0||plantIndex>=q.plants.length)return false;q.plants.splice(plantIndex,1);return true}
  function recordEnvironment(index,reading,date=localDateKey(new Date())){const q=tentAt(index);q.env={...q.env,...reading};const value=vpd(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset);if(value!==null)q.envHistory.push({date,temp:q.env.temp,rh:q.env.rh,vpd:value.toFixed(2)});return value}
@@ -1437,7 +1441,7 @@ proRender();
  function addTask(index,task){const q=tentAt(index),text=String(task.text||'').trim();if(!text||!task.date)throw new Error('A task and due date are required.');const item={text,date:task.date};q.proTasks=q.proTasks||[];q.proTasks.push(item);return item}
  function stageAlerts(index){const q=tentAt(index),value=vpd(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset),stageSet=[...new Set((q.proPlants||[]).map(p=>p.stage).concat([q.stage]))],alerts=[];stageSet.forEach(stage=>{const band=(q.proTargets||{})[stage]||{};[['Temperature',q.env.temp,band.tmin,band.tmax],['Humidity',q.env.rh,band.rhmin,band.rhmax],['VPD',value,band.vmin,band.vmax]].forEach(([name,current,min,max])=>{if(current!==''&&current!==null&&current!==undefined&&min!==''&&max!==''&&min!==undefined&&max!==undefined&&Number.isFinite(Number(current))&&(Number(current)<Number(min)||Number(current)>Number(max)))alerts.push({stage,name,value:Number(current),min:Number(min),max:Number(max)})})});return alerts}
  function activityOnDate(index,date){const q=tentAt(index),activity=[];if(q.startDate===date)activity.push('grow start');if((q.proPlants||[]).some(p=>p.date===date))activity.push('plant start');if(q.journal.some(x=>x.date===date))activity.push('journal');if(q.feedLogs.some(x=>x.date===date))activity.push('feed');if(q.envHistory.some(x=>x.date===date))activity.push('environment');if((q.proTasks||[]).some(x=>x.date===date))activity.push('task');return activity}
- const api={stages,normalizeTent,normalizeData,localDateKey,daysSince,vpd,netPpm,validateBackup,serialize,tentAt,updateProfile,addPlant,removePlant,recordEnvironment,updateReservoir,recordFeed,saveRecipe,addJournal,addDetailedPlant,saveTargets,addTask,stageAlerts,activityOnDate};
+ const api={stages,normalizeTent,normalizeData,localDateKey,daysSince,vpd,netPpm,validateBackup,serialize,tentAt,updateProfile,setStage,updateOffset,removeDetailedPlant,removeTask,addPlant,removePlant,recordEnvironment,updateReservoir,recordFeed,saveRecipe,addJournal,addDetailedPlant,saveTargets,addTask,stageAlerts,activityOnDate};
  window.GrowEngine=Object.freeze(api);
  const selfTests=[
   ['same-day age',daysSince('2026-12-06',new Date('2026-12-06T12:00:00Z'))===1],
@@ -1473,6 +1477,9 @@ proRender();
  vpdCalc=function(temp,rh,leaf,offset){return GrowEngine.vpd(temp,rh,leaf,offset)};
  netPpm=function(){const r=t().res;return GrowEngine.netPpm(r.feedPpm,r.sourcePpm)};
  /* UI event adapters: all grow-record mutations now pass through GrowEngine. */
+ document.querySelectorAll('[data-stage]').forEach(button=>button.addEventListener('click',()=>{try{GrowEngine.setStage(activeTent,button.dataset.stage);save()}catch(error){console.warn(error)}}));
+ $('saveOffset').onclick=()=>{try{GrowEngine.updateOffset(activeTent,$('settingOffset').value);save()}catch(error){alert(error.message)}};
+
  $('saveProfile').onclick=()=>{GrowEngine.updateProfile(activeTent,{type:$('growType').value,stage:$('stage').value,startDate:$('startDate').value,medium:$('medium').value});save()};
  $('addPlant').onclick=()=>{try{GrowEngine.addPlant(activeTent,{name:$('plantName').value,strain:$('plantStrain').value});$('plantName').value='';$('plantStrain').value='';save()}catch(error){alert(error.message)}};
  $('saveEnvironment').onclick=()=>{const reading={temp:$('airTemp').value,rh:$('humidity').value,leaf:$('leafTemp').value,offset:$('leafOffset').value};GrowEngine.recordEnvironment(activeTent,reading);save()};
@@ -1484,8 +1491,8 @@ proRender();
  $('proSaveTargets').onclick=()=>{const targets=proBlankTargets();document.querySelectorAll('[data-pro-stage]').forEach(el=>targets[el.dataset.proStage][el.dataset.proKey]=el.value===''?'':+el.value);GrowEngine.saveTargets(activeTent,targets);save();proRender();alert('Your stage target bands have been saved.')};
  $('proAddTask').onclick=()=>{try{GrowEngine.addTask(activeTent,{text:$('proTaskText').value,date:$('proTaskDate').value});$('proTaskText').value='';save();proRender()}catch(error){alert(error.message)}};
  removePlant=function(i){if(confirm('Remove this plant?')){GrowEngine.removePlant(activeTent,i);save()}};
- proRemovePlant=function(i){const q=GrowEngine.tentAt(activeTent);if(!Array.isArray(q.proPlants)||!Number.isInteger(i)||i<0||i>=q.proPlants.length)return;q.proPlants.splice(i,1);save();proRender()};
- proRemoveTask=function(i){const q=GrowEngine.tentAt(activeTent);if(!Array.isArray(q.proTasks)||!Number.isInteger(i)||i<0||i>=q.proTasks.length)return;q.proTasks.splice(i,1);save();proRender()};
+ proRemovePlant=function(i){if(GrowEngine.removeDetailedPlant(activeTent,i)){save();proRender()}};
+ proRemoveTask=function(i){if(GrowEngine.removeTask(activeTent,i)){save();proRender()}};
  proAlerts=function(){const alerts=GrowEngine.stageAlerts(activeTent);$('proAlertList').innerHTML=alerts.length?alerts.map(x=>'<div class="pro-alert">'+safe(x.stage+' · '+x.name+' ('+x.value+') is outside '+x.min+'–'+x.max)+'</div>').join(''):'<div class="pro-alert good">No saved target-band violations detected. Set complete min/max values to activate alerts.</div>'};
  /* Calendar, journal and log dates now use local calendar-day keys. */
  $('exportData').onclick=()=>{const blob=new Blob([GrowEngine.serialize(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hoodieghost-grow-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
