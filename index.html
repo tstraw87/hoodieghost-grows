@@ -56,7 +56,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .scene-title span{display:block;color:var(--green)}
 .scene-status{padding:8px 10px;border:1px solid #83b56c;border-radius:5px;background:#08100bd9;color:var(--green2);font:9px 'DM Mono';letter-spacing:1px;white-space:nowrap}
 .scene-mascot{position:absolute;z-index:1;left:20px;bottom:44px;width:clamp(135px,24%,245px);max-height:56%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 10px 20px #000e);pointer-events:none}
-.scene-plant{position:absolute;z-index:1;right:7%;bottom:105px;width:min(32%,260px);height:180px;background-image:url('./stage-art-strip.webp');background-repeat:no-repeat;background-size:400% auto;background-position:0% top;filter:drop-shadow(0 8px 18px #000d);pointer-events:none}
+.scene-plant{position:absolute;z-index:1;right:7%;bottom:105px;width:min(32%,260px);height:180px;background-image:url('./stage-art-strip.webp');background-repeat:no-repeat;background-size:400% auto;background-position:12.5% 32%;filter:drop-shadow(0 8px 18px #000d);pointer-events:none}
 .scene-bottom{position:absolute;z-index:3;left:20px;right:20px;bottom:15px}
 .scene-meta{display:flex;justify-content:space-between;gap:12px;color:#c8d5cc;font:9px 'DM Mono';letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
 .scene-meta strong{color:var(--green2);font-weight:500}
@@ -400,9 +400,9 @@ body:before{
    <div class="scene-bottom"><div class="scene-meta"><span>Current stage <strong id="sceneStage">Seed / Germination</strong></span><span id="scenePlantCount">00 PLANTS</span></div>
     <div class="stage-gallery" aria-label="Quick growth stage selection">
      <button class="stage-card active" data-artstage="Seedling"><span class="stage-thumb" style="background-position:0% top"></span><b>SEEDLING</b><small>Early growth</small></button>
-     <button class="stage-card" data-artstage="Vegetative"><span class="stage-thumb" style="background-position:33.333% top"></span><b>VEGETATIVE</b><small>Leaf growth</small></button>
-     <button class="stage-card" data-artstage="Flowering"><span class="stage-thumb" style="background-position:66.667% top"></span><b>FLOWERING</b><small>Bloom stage</small></button>
-     <button class="stage-card" data-artstage="Harvest & Drying"><span class="stage-thumb" style="background-position:100% top"></span><b>HARVEST</b><small>Finish & dry</small></button>
+     <button class="stage-card" data-artstage="Vegetative"><span class="stage-thumb" style="background-position:37.5% 32%"></span><b>VEGETATIVE</b><small>Leaf growth</small></button>
+     <button class="stage-card" data-artstage="Flowering"><span class="stage-thumb" style="background-position:62.5% 32%"></span><b>FLOWERING</b><small>Bloom stage</small></button>
+     <button class="stage-card" data-artstage="Harvest & Drying"><span class="stage-thumb" style="background-position:100% 32%"></span><b>HARVEST</b><small>Finish & dry</small></button>
     </div>
    </div>
   </div>
