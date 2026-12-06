@@ -704,6 +704,14 @@ function runEngineSelfTests(){
   GrowEngine.updateReservoir(0,{feedPpm:'700',sourcePpm:'100'});
   GrowEngine.recordFeed(0,{feed:'700',runoff:'800',ph:'5.9',notes:'test'});
   check('feed history stays in its tent',sample.tents[0].feedLogs.length===1&&sample.tents[1].feedLogs.length===0);
+  GrowEngine.addJournal(1,{date:today,type:'Observation',text:'Independent tent note'});
+  check('journal entries remain tent-isolated',sample.tents[1].journal.length===1&&sample.tents[0].journal.length===0);
+  GrowEngine.addRecipe(1,{name:'Test recipe',summary:'Saved mix'});
+  check('nutrient recipes save to the selected tent',sample.tents[1].recipes[0].name==='Test recipe'&&sample.tents[0].recipes.length===0);
+  GrowEngine.recordEnvironment(2,{temp:'78',rh:'60',leaf:'76',offset:-2});
+  check('environment history saves independently',sample.tents[2].envHistory.length===1&&sample.tents[0].envHistory.length===0);
+  const backup=JSON.parse(GrowEngine.serialize());
+  check('backup export retains all three independent tents',backup.tents.length===3&&backup.tents[0].feedLogs.length===1&&backup.tents[1].journal.length===1&&backup.tents[2].envHistory.length===1);
   GrowEngine.updateReservoir(0,{volume:'5',unit:'Gallons',source:'RO',sourcePpm:'100',feedPpm:'700',ph:'5.8'});
   check('reservoir saves a dated history record',sample.tents[0].resHistory.length===2&&sample.tents[0].resHistory[1].volume==='5');
   GrowEngine.recordFeed(0,{date:'2026-12-04',feed:'700',runoff:'800',ph:'5.9',notes:'backfill'});
