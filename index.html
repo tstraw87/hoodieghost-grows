@@ -171,6 +171,108 @@ td input{min-width:65px;padding:7px;font-size:11px}
 }
 @media(max-width:680px){.app-shell{padding:11px 11px 35px}.topbar{align-items:flex-start}.brand-logo{width:54px;height:54px}.brand-name{font-size:24px}.brand-tag{font-size:8px;letter-spacing:1px}.system-state{font-size:8px;gap:6px}.tent-strip{gap:6px;margin-top:12px}.tent-button{min-height:55px;padding:8px}.tent-button strong{font-size:16px}.tent-button small{font-size:7px;max-width:80px}.tent-index{font-size:19px}.main-nav{margin-right:-11px;gap:6px}.nav-button{padding:9px 10px;font-size:9px}.hero-scene{min-height:470px}.scene-top{left:14px;right:14px;top:16px}.scene-title{font-size:33px}.scene-status{font-size:7px;padding:6px}.scene-mascot{left:7px;bottom:130px;width:34%;max-height:38%}.scene-plant{right:3%;bottom:125px;width:38%;height:135px}.scene-bottom{left:9px;right:9px;bottom:10px}.scene-meta{font-size:7px;margin-bottom:7px}.stage-gallery{gap:4px}.stage-card{padding:4px 3px 6px}.stage-thumb{height:39px}.stage-card b{font-size:9px}.stage-card small{font-size:7px}.hero-side{grid-template-columns:1fr}.metrics-grid{gap:6px}.metric{padding:10px}.metric strong{font-size:23px}.content-grid,.content-grid.three,.field-grid,.field-grid.three{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.calendar-day{min-height:54px;padding:5px 4px;font-size:10px}.calendar-day small{font-size:7px}.footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* HOODIEGHOST VISUAL PASS — graphic-novel greenhouse, motion-safe */
+:root{
+ --bg:#101714;--panel:#18211e;--panel2:#202b27;--line:#52645b;
+ --green:#a6c98b;--green2:#d4e4c8;--purple:#8ea9c0;--cyan:#9fc5d4;
+ --text:#f2eee2;--muted:#aab7ad;--amber:#d8b477;--shadow:0 20px 54px #030806b8;
+}
+body{
+ background:
+  radial-gradient(ellipse at 82% 2%,#8ea9c018,transparent 34%),
+  radial-gradient(ellipse at 5% 25%,#456c482c,transparent 42%),
+  repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 7px),var(--bg);
+}
+.app-shell{max-width:1480px}
+.topbar{border-color:#506257}
+.brand-logo{width:86px;height:86px;border-radius:12px;background:#101714;border-color:#71816e;box-shadow:0 0 0 4px #a6c98b0d,0 12px 30px #0009}
+.brand-tag{color:#c6c7b8;letter-spacing:1.25px}
+.system-state{color:#c6d5c1}
+.state-dot{background:#b8d49a;box-shadow:0 0 14px #b8d49a;animation:ghostPulse 3.4s ease-in-out infinite}
+@keyframes ghostPulse{50%{opacity:.5;box-shadow:0 0 4px #b8d49a}}
+.tent-button{background:linear-gradient(145deg,#26332d,#141c19);border-color:#4a5c50}
+.tent-button.active{background:linear-gradient(115deg,#354b39,#1b2921);border-color:#c0d4a6;box-shadow:inset 0 0 0 1px #c0d4a633,0 9px 24px #0007}
+.tent-button.active .tent-index{color:#e4c58e}
+.nav-button{background:#18211e;border-color:#46564c;color:#c1c8bc}
+.nav-button.active{background:#c2d0aa;border-color:#e4e9d4;color:#182019;box-shadow:0 0 0 2px #c2d0aa24,0 5px 16px #0007}
+.hero-scene{
+ border:1px solid #71816d;border-radius:13px;
+ box-shadow:0 24px 55px #0009,inset 0 0 0 1px #d7dfc01c;
+ background-color:#15221b;
+}
+.hero-scene:before{
+ background:linear-gradient(90deg,#080e0bd9 0%,#080e0b70 43%,#080e0b18 78%,#080e0b66 100%),
+ linear-gradient(0deg,#080e0be8 0%,transparent 55%,#080e0b6b 100%),
+ repeating-linear-gradient(0deg,transparent 0 4px,#ffffff08 5px);
+}
+.hero-scene:after{
+ background:radial-gradient(ellipse at 72% 78%,#b7d69a25,transparent 43%),
+ radial-gradient(ellipse at 88% 20%,#9fc5d41c,transparent 42%);
+ animation:greenhouseGlow 9s ease-in-out infinite alternate;
+}
+@keyframes greenhouseGlow{to{opacity:.62;filter:brightness(1.24)}}
+.hero-scene .scene-top{filter:drop-shadow(0 2px 7px #000)}
+.scene-title{color:#f0ead9;text-shadow:2px 3px 0 #111a}
+.scene-title span{color:#d5bd8e}
+.scene-status{color:#d4e4c8}
+.scene-plant{
+ filter:drop-shadow(0 10px 18px #000e);
+ transform-origin:50% 100%;
+ animation:plantBreath 5.8s ease-in-out infinite;
+}
+@keyframes plantBreath{0%,100%{transform:rotate(-.4deg) translateY(0)}50%{transform:rotate(.65deg) translateY(-3px)}}
+.hero-scene .scene-plant:after{
+ content:"";position:absolute;inset:10% -18% 0 -18%;pointer-events:none;
+ background:linear-gradient(110deg,transparent 35%,#c4e2c12b 49%,transparent 62%);
+ transform:translateX(-120%);animation:leafShimmer 8s ease-in-out infinite;
+}
+@keyframes leafShimmer{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.stage-card{background:#111b17e8;border-color:#71806e}
+.stage-card.active{border-color:#d6c18f;background:#28382c;box-shadow:0 0 0 1px #d6c18f44,0 0 18px #d6c18f25}
+.stage-card:hover{border-color:#d6c18f}
+.stage-card b{color:#f2eee2}
+.panel{background:linear-gradient(145deg,#222d28,#151d19 82%);border-color:#46594d;box-shadow:0 12px 28px #0006,inset 0 1px #ffffff0a}
+.panel-heading strong{color:#eee9d9}
+.panel-heading span,.eyebrow{color:#bdc7b7}
+.big-stage,.scene-meta strong{color:#d0dcb8}
+.stat,.metric,.readout,.history-item,.calendar-day,.task-item,.journal-entry{
+ background:#101915;border-color:#3c4d42;
+}
+input,select,textarea{background:#101915!important;border-color:#526458!important;color:#f2eee2!important}
+button,.panel,.metric,.stat,.readout{transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease}
+.panel:hover,.metric:hover{border-color:#71866f;box-shadow:0 14px 32px #0008}
+button:active{transform:translateY(1px) scale(.99)}
+.metric strong,.stat strong{color:#e5d2a8}
+.alert,.danger{border-color:#a66d61}
+.view.active{animation:comicEnter .3s ease both}
+@keyframes comicEnter{from{opacity:0;transform:translateY(8px);filter:blur(1px)}to{opacity:1;transform:none;filter:none}}
+/* Atmospheric drifting haze and animated ventilation, confined to the hero artwork */
+.hero-scene{--haze:rgba(195,220,205,.09)}
+.hero-scene .scene-top:before{
+ content:"";position:absolute;left:0;right:0;top:64px;height:2px;
+ background:linear-gradient(90deg,transparent,#d2bd8a99,#9fc5d455,transparent);
+ box-shadow:0 0 14px #d2bd8a55;opacity:.65;animation:lampFlicker 6s ease-in-out infinite;
+}
+@keyframes lampFlicker{0%,100%{opacity:.45}45%{opacity:.85}50%{opacity:.62}55%{opacity:.9}}
+.hero-scene .scene-bottom:before{
+ content:"";position:absolute;z-index:-1;left:-8%;right:-8%;bottom:60px;height:110px;
+ background:radial-gradient(ellipse at 25% 65%,#c3d8d022,transparent 58%),radial-gradient(ellipse at 72% 35%,#b8c9d022,transparent 60%);
+ filter:blur(12px);animation:hazeDrift 13s ease-in-out infinite alternate;pointer-events:none;
+}
+@keyframes hazeDrift{from{transform:translateX(-2%) translateY(5px);opacity:.35}to{transform:translateX(3%) translateY(-8px);opacity:.85}}
+/* Accessible and responsive: atmospheric effects pause when reduced motion is requested */
+@media(max-width:760px){
+ .brand-logo{width:70px;height:70px}
+ .hero-scene{min-height:420px}
+ .scene-title{font-size:clamp(28px,8vw,42px)}
+ .stage-card b{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .state-dot,.hero-scene:after,.scene-plant,.hero-scene .scene-plant:after,
+ .hero-scene .scene-top:before,.hero-scene .scene-bottom:before,.view.active{animation:none!important}
+}
+
 </style>
 </head>
 <body>
