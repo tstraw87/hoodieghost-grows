@@ -872,6 +872,138 @@ footer,.footer{border-top:1px solid #385237!important}
  .panel,.metric,.gauge,.tile,.card{box-shadow:inset 0 1px #ffffff10,2px 2px 0 #020403!important}
 }
 
+
+/* === FUTURISTIC GLOW LAB — visual system layer === */
+:root{
+ --bg:#050a0d;--surface:#0b1519;--surface2:#102128;--line:#15505a;
+ --green:#8cff00;--green2:#c5ff69;--cyan:#37eaff;--white:#effcff;
+ --muted:#8baab0;--red:#ff496c;--amber:#ffc65c;--blue:#62dfff;
+}
+html{background:#050a0d}
+body{
+ background:
+  radial-gradient(ellipse at 50% -10%,#123b43 0,transparent 42%),
+  radial-gradient(ellipse at 0% 40%,#142c25 0,transparent 34%),
+  radial-gradient(ellipse at 100% 80%,#102d3b 0,transparent 38%),#050a0d!important;
+ color:var(--white);
+}
+.shell{max-width:1800px!important;padding:clamp(12px,2vw,28px) clamp(12px,2.2vw,34px) 48px!important}
+.topbar{
+ border:1px solid #1c6570!important;border-radius:16px;padding:12px 18px!important;
+ background:linear-gradient(105deg,#071116eF,#0d2026eF 55%,#071116ef)!important;
+ box-shadow:0 0 28px #00d9ff16,inset 0 1px #bafaff12,0 14px 36px #0008;
+}
+.brand{gap:16px!important}
+.brand img{
+ width:clamp(84px,11vw,142px)!important;height:clamp(84px,11vw,142px)!important;
+ object-fit:contain!important;border-radius:12px!important;background:transparent!important;
+ border:1px solid #43eaff55!important;box-shadow:0 0 24px #24eaff28,0 0 0 4px #071319!important;
+}
+.brandname{font-size:clamp(22px,3vw,34px)!important;letter-spacing:1.4px!important;text-shadow:0 0 16px #8cff0040}
+.brandname span{color:var(--green)!important}
+.eyebrow{color:#83bdc4!important}
+.live{color:var(--green2)!important}
+.live:before{box-shadow:0 0 15px var(--green),0 0 28px #8cff00}
+.topright{padding:12px 15px;border:1px solid #1e6872;border-radius:10px;background:#07151b}
+.tabs{gap:8px!important;padding:15px 0 18px!important}
+.tabs button,.tentpick button{
+ color:#b7d8dc!important;border:1px solid #1d626c!important;border-radius:10px!important;
+ background:linear-gradient(180deg,#10232a,#081319)!important;
+ box-shadow:inset 0 1px #c4ffff12,0 6px 16px #0006!important;
+}
+.tabs button.active,.tentpick button.active{
+ color:#07120a!important;background:linear-gradient(120deg,#9dff00,#45edbd)!important;
+ border-color:#b7ff58!important;box-shadow:0 0 20px #8cff0066,0 0 34px #26eaff24!important;
+}
+.hero{grid-template-columns:minmax(0,1.72fr) minmax(280px,.82fr)!important;gap:14px!important}
+.scene{
+ min-height:500px!important;isolation:isolate!important;overflow:hidden!important;
+ border:1px solid #28cfe0!important;border-radius:17px!important;
+ background:
+  linear-gradient(180deg,#03101735,#041014a8),
+  url('./02-grow-room-tent-background.webp') center center/cover no-repeat,
+  radial-gradient(ellipse at 50% 75%,#1d5a3d,#061016 70%)!important;
+ box-shadow:0 0 0 1px #8cff0022,0 0 32px #14eaff1c,inset 0 0 80px #000c!important;
+}
+.scene:before{
+ z-index:1!important;opacity:.75;
+ background:
+  linear-gradient(90deg,#031015b8 0%,#0310151c 48%,#031015a6 100%),
+  linear-gradient(0deg,#02080bd9 0%,transparent 45%),
+  repeating-linear-gradient(90deg,transparent 0 74px,#4defff09 75px 76px)!important;
+}
+.scene:after{z-index:1!important;pointer-events:none;opacity:.7;animation:glowLabPulse 6s ease-in-out infinite alternate}
+.scenehead,.scenefoot{z-index:5!important}
+.scenehead h1{font-size:clamp(30px,4vw,48px)!important;text-shadow:0 0 20px #000,0 0 22px #36eaff30!important}
+.scenehead h1 em{color:var(--green)!important;text-shadow:0 0 20px #8cff0077}
+.scenehead .status{border-color:#27d7e4!important;color:#a7ff66!important;background:#041116dd!important;box-shadow:0 0 14px #2befff22}
+.tentpick{justify-content:center}
+.tent-art{display:block!important;z-index:3!important;width:min(76%,690px)!important;height:315px!important;bottom:28px!important;filter:drop-shadow(0 0 22px #36edff22)!important}
+.tent-back{background:repeating-linear-gradient(90deg,#37eaff0a 0 1px,transparent 1px 48px),linear-gradient(145deg,#1c4850,#0a1b22 70%)!important;border-color:#48cbd5!important;box-shadow:inset 0 0 42px #000e,0 0 20px #1deaff22!important}
+.tent-side{background:linear-gradient(90deg,#32808a,#133039 55%,#08161b)!important;border-color:#4fcbd4!important}
+.tent-roof{background:linear-gradient(180deg,#78aeb2,#24505a 50%,#102a31)!important;border-color:#8beeff!important}
+.tent-floor{background:repeating-linear-gradient(90deg,#6cefff12 0 1px,transparent 1px 30px),linear-gradient(180deg,#23515a,#07151b)!important}
+.led{background:#e4ffb2!important;box-shadow:0 0 15px 6px #b5ff4d,0 0 60px 22px #8cff0077,0 0 95px 28px #30eaff22!important}
+.fan{border-color:#51d7e2!important;box-shadow:0 0 18px #24dfff33!important}
+.fan:before,.fan:after{background:#53d5de!important}
+.leaf{background:linear-gradient(90deg,#267f47,#a8ff42)!important;box-shadow:0 0 12px #8cff0066!important}
+.plantpot{background:linear-gradient(90deg,#0c2930,#3e7d78,#0a2028)!important;border-top-color:#6af4e6!important}
+.scenefoot{color:#b5dce0!important;text-shadow:0 2px 10px #000!important}
+.sidepanel{gap:12px!important}
+.panel,.metric,.growstat,.dash-widget{
+ background:linear-gradient(145deg,#10252b 0%,#0a171d 58%,#071116 100%)!important;
+ border:1px solid #1c6670!important;border-radius:12px!important;
+ box-shadow:inset 0 1px #c7ffff12,0 9px 24px #0007,0 0 16px #20dfff0a!important;
+}
+.paneltitle strong,.sectionhead h2{color:#baff45!important;text-shadow:0 0 14px #8cff0030}
+.stage{color:var(--green)!important;text-shadow:0 0 14px #8cff0040}
+.growstat,.metric{border-color:#18515b!important}
+.growstat b,.metric b{color:#f0ffff!important;text-shadow:0 0 14px #37eaff20}
+.metric label,.growstat label{color:#91c2c8!important}
+.metric small,.growstat small{color:#83aab0!important}
+.gauge{filter:drop-shadow(0 0 10px #8cff0030)}
+input,select,textarea{
+ background:#061116!important;border:1px solid #1e6671!important;color:#edffff!important;
+ border-radius:8px!important;box-shadow:inset 0 2px 8px #0008!important;
+}
+input:focus,select:focus,textarea:focus{border-color:#8cff00!important;box-shadow:0 0 0 2px #8cff0024,0 0 16px #21eaff20!important}
+.btn{border:1px solid #24838b!important;background:linear-gradient(140deg,#12343b,#0a1b21)!important;color:#c4faff!important;box-shadow:0 5px 15px #0007,0 0 12px #24dfff12!important}
+.btn.primary{background:linear-gradient(110deg,#a6ff00,#55e9a5)!important;border-color:#baff4b!important;color:#07140a!important;box-shadow:0 0 18px #8cff0040,0 6px 15px #0007!important}
+.btn.danger{border-color:#a13c5b!important;color:#ff8ba0!important}
+.notice{background:#0d2b26!important;border-left-color:var(--green)!important;color:#d5f4dc!important}
+.notice.warn,.pro-alert{background:#302519!important;border-left-color:var(--amber)!important}
+.notice.bad{background:#321923!important;border-left-color:var(--red)!important}
+.day{background:#09181e!important;border-color:#1a5962!important}
+.day.today,.day.selected{border-color:var(--green)!important;background:#17372c!important;box-shadow:0 0 12px #8cff0026}
+th{color:#82c2c8!important}td{color:#ddf4f5!important}
+.plantchip,.pro-badge{border-color:#23727b!important;background:#0b292c!important;color:#bdff63!important}
+.dash-widget{border-radius:12px!important}
+.dash-widget-head{color:#baff45!important}
+.dash-link{color:#6df4ff!important}
+.stage-card,.stage-thumb{border-color:#23656c!important}
+.stage-card.active,.stage-card:focus{border-color:var(--green)!important;box-shadow:0 0 18px #8cff0060!important}
+.footer{color:#67949a!important}
+@keyframes glowLabPulse{from{opacity:.35;filter:brightness(.92)}to{opacity:.82;filter:brightness(1.12)}}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr!important}
+ .scene{min-height:430px!important}
+ .sidepanel{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+ .shell{padding:10px 10px 30px!important}
+ .topbar{padding:9px!important;gap:8px!important}
+ .brand img{width:68px!important;height:68px!important}
+ .brandname{font-size:20px!important}
+ .topright{font-size:10px;padding:8px!important}
+ .tabs{margin-right:-10px!important}
+ .scene{min-height:360px!important}
+ .tent-art{width:94%!important;height:245px!important;bottom:30px!important}
+ .scenehead h1{font-size:29px!important}
+ .sidepanel{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){.scene:after{animation:none!important}.plant,.fan:before,.fan:after,.led{animation:none!important}}
+/* === end Glow Lab visual system === */
+
 </style>
 </head>
 <body>
