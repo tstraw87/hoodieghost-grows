@@ -1059,6 +1059,42 @@ th{color:#82c2c8!important}td{color:#ddf4f5!important}
  .scene .scenefoot span:nth-child(2){display:none}
 }
 
+
+/* === DESKTOP CONTROL-RAIL LAYOUT / RESPONSIVE MOBILE NAV === */
+@media(min-width:901px){
+ .shell{
+  display:grid!important;
+  grid-template-columns:196px minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  column-gap:16px!important;row-gap:14px!important;
+  align-items:start!important;
+ }
+ .topbar{grid-column:1/-1!important;grid-row:1!important}
+ .tabs{
+  grid-column:1!important;grid-row:2!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  position:sticky!important;top:14px!important;align-self:start!important;
+  max-height:calc(100vh - 28px)!important;overflow-y:auto!important;overflow-x:hidden!important;
+  padding:0 4px 0 0!important;margin:0!important;gap:8px!important;
+  scrollbar-width:thin!important;
+ }
+ .tabs button{
+  width:100%!important;min-height:46px!important;text-align:left!important;
+  white-space:normal!important;padding:12px 13px!important;
+ }
+ main{grid-column:2!important;grid-row:2!important;min-width:0!important}
+ .footer{grid-column:2!important;grid-row:3!important}
+}
+@media(max-width:900px){
+ .shell{display:block!important}
+ .tabs{
+  display:flex!important;flex-direction:row!important;position:static!important;
+  max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:14px 0 18px!important;margin:0!important;
+ }
+ .tabs button{width:auto!important;min-height:42px!important;text-align:center!important;white-space:nowrap!important}
+}
+
 </style>
 </head>
 <body>
