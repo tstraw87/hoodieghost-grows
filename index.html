@@ -56,7 +56,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .scene-title span{display:block;color:var(--green)}
 .scene-status{padding:8px 10px;border:1px solid #83b56c;border-radius:5px;background:#08100bd9;color:var(--green2);font:9px 'DM Mono';letter-spacing:1px;white-space:nowrap}
 .scene-mascot{position:absolute;z-index:1;left:20px;bottom:44px;width:clamp(135px,24%,245px);max-height:56%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 10px 20px #000e);pointer-events:none}
-.scene-plant{position:absolute;z-index:1;right:7%;bottom:105px;width:min(32%,260px);height:180px;background-image:url('./stage-art-strip.webp');background-repeat:no-repeat;background-size:900% auto;background-position:12.5% top;filter:drop-shadow(0 8px 18px #000d);pointer-events:none}
+.scene-plant{position:absolute;z-index:1;right:7%;bottom:105px;width:min(32%,260px);height:180px;background-image:url('./stage-art-strip.webp');background-repeat:no-repeat;background-size:400% auto;background-position:0% top;filter:drop-shadow(0 8px 18px #000d);pointer-events:none}
 .scene-bottom{position:absolute;z-index:3;left:20px;right:20px;bottom:15px}
 .scene-meta{display:flex;justify-content:space-between;gap:12px;color:#c8d5cc;font:9px 'DM Mono';letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
 .scene-meta strong{color:var(--green2);font-weight:500}
@@ -64,7 +64,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .stage-card{min-width:0;padding:6px 6px 8px;border:1px solid #53665a;border-radius:7px;background:#0a100edb;color:#fff;text-align:center;transition:.18s}
 .stage-card:hover{border-color:#a7ff7b;transform:translateY(-2px)}
 .stage-card.active{border:1px solid var(--green);background:#152319ed;box-shadow:0 0 16px #78ff3b35}
-.stage-thumb{display:block;height:48px;margin-bottom:5px;border-radius:4px;background-image:url('./stage-art-strip.webp');background-repeat:no-repeat;background-size:900% auto;background-position:12.5% top}
+.stage-thumb{display:block;height:48px;margin-bottom:5px;border-radius:4px;background-image:url('./stage-art-strip.webp');background-repeat:no-repeat;background-size:400% auto;background-position:0% top}
 .stage-card b{display:block;font:800 11px 'Barlow Condensed';letter-spacing:.45px}
 .stage-card small{display:block;margin-top:2px;color:#aab7ad;font:8px 'DM Mono'}
 .hero-side{display:flex;flex-direction:column;gap:12px}
@@ -169,9 +169,9 @@ td input{min-width:65px;padding:7px;font-size:11px}
    <div class="scene-plant" id="scenePlant" aria-hidden="true"></div>
    <div class="scene-bottom"><div class="scene-meta"><span>Current stage <strong id="sceneStage">Seed / Germination</strong></span><span id="scenePlantCount">00 PLANTS</span></div>
     <div class="stage-gallery" aria-label="Quick growth stage selection">
-     <button class="stage-card active" data-artstage="Seedling"><span class="stage-thumb" style="background-position:12.5% top"></span><b>SEEDLING</b><small>Early growth</small></button>
-     <button class="stage-card" data-artstage="Vegetative"><span class="stage-thumb" style="background-position:37.5% top"></span><b>VEGETATIVE</b><small>Leaf growth</small></button>
-     <button class="stage-card" data-artstage="Flowering"><span class="stage-thumb" style="background-position:75% top"></span><b>FLOWERING</b><small>Bloom stage</small></button>
+     <button class="stage-card active" data-artstage="Seedling"><span class="stage-thumb" style="background-position:0% top"></span><b>SEEDLING</b><small>Early growth</small></button>
+     <button class="stage-card" data-artstage="Vegetative"><span class="stage-thumb" style="background-position:33.333% top"></span><b>VEGETATIVE</b><small>Leaf growth</small></button>
+     <button class="stage-card" data-artstage="Flowering"><span class="stage-thumb" style="background-position:66.667% top"></span><b>FLOWERING</b><small>Bloom stage</small></button>
      <button class="stage-card" data-artstage="Harvest & Drying"><span class="stage-thumb" style="background-position:100% top"></span><b>HARVEST</b><small>Finish & dry</small></button>
     </div>
    </div>
@@ -402,7 +402,7 @@ function save(){
 function setText(id,value){const el=$(id);if(el)el.textContent=value}
 function setValue(id,value){const el=$(id);if(el)el.value=value??''}
 function stageArtKey(stage){if(stage==='Seed / Germination'||stage==='Seedling')return 'Seedling';if(stage==='Vegetative')return 'Vegetative';if(['Early Flower','Mid Flower','Late Flower','Flowering'].includes(stage))return 'Flowering';return 'Harvest & Drying'}
-function stagePosition(stage){return stage==='Seedling'?'12.5%':stage==='Vegetative'?'37.5%':stage==='Flowering'?'75%':'100%'}
+function stagePosition(stage){return stage==='Seedling'?'0%':stage==='Vegetative'?'33.333%':stage==='Flowering'?'66.667%':'100%'}
 function renderTentStrip(){
  document.querySelectorAll('[data-tent]').forEach((button,index)=>{button.classList.toggle('active',index===activeTent);const label=$('tentStage'+index);if(label)label.textContent=data.tents[index].stage||'Not started'});
 }
