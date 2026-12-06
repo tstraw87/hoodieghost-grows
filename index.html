@@ -1295,22 +1295,22 @@ paintStageArtwork();
 function removePlant(i){if(confirm('Remove this plant?')){t().plants.splice(i,1);save()}}
 $('saveProfile').onclick=()=>{Object.assign(t(),{type:$('growType').value,stage:$('stage').value,startDate:$('startDate').value,medium:$('medium').value});save()};
 $('addPlant').onclick=()=>{let name=$('plantName').value.trim();if(!name){alert('Enter a plant name first.');return}t().plants.push({name,strain:$('plantStrain').value.trim()});$('plantName').value='';$('plantStrain').value='';save()};
-$('saveEnvironment').onclick=()=>{let x=t();x.env={temp:$('airTemp').value,rh:$('humidity').value,leaf:$('leafTemp').value,offset:$('leafOffset').value};let v=vpdCalc(x.env.temp,x.env.rh,x.env.leaf,x.env.offset);if(v!==null)x.envHistory.push({date:new Date().toISOString().slice(0,10),temp:x.env.temp,rh:x.env.rh,vpd:v.toFixed(2)});save()};
+$('saveEnvironment').onclick=()=>{let x=t();x.env={temp:$('airTemp').value,rh:$('humidity').value,leaf:$('leafTemp').value,offset:$('leafOffset').value};let v=vpdCalc(x.env.temp,x.env.rh,x.env.leaf,x.env.offset);if(v!==null)x.envHistory.push({date:GrowEngine.localDateKey(new Date()),temp:x.env.temp,rh:x.env.rh,vpd:v.toFixed(2)});save()};
 $('saveReservoir').onclick=()=>{t().res={volume:$('resVolume').value,unit:$('resUnit').value,source:$('waterSource').value,sourcePpm:$('sourcePpm').value,feedPpm:$('feedPpm').value,ph:$('feedPh').value};save()};
-$('addFeedLog').onclick=()=>{t().feedLogs.push({date:new Date().toISOString().slice(0,10),feed:$('logFeed').value||t().res.feedPpm,runoff:$('runoffPpm').value,ph:$('runoffPh').value,notes:$('feedNotes').value});$('feedNotes').value='';save()};
+$('addFeedLog').onclick=()=>{t().feedLogs.push({date:GrowEngine.localDateKey(new Date()),feed:$('logFeed').value||t().res.feedPpm,runoff:$('runoffPpm').value,ph:$('runoffPh').value,notes:$('feedNotes').value});$('feedNotes').value='';save()};
 $('baseSystem').onchange=()=>{$('threePart').style.display=$('baseSystem').value==='3'?'grid':'none'};
 let lastMix='';
 $('calculateMix').onclick=()=>{let vol=+$('mixVolume').value,unit=$('mixUnit').value,factor=unit==='gal'?vol:vol/3.78541;if(!(vol>0)){alert('Enter a reservoir volume.');return}let lines=[];if($('baseSystem').value==='1'){lines.push('Base: '+(factor*(+$('baseRate').value||0)).toFixed(1)+' ml')}else{['A','B','C'].forEach(k=>lines.push('Part '+k+': '+(factor*(+$('part'+k).value||0)).toFixed(1)+' ml'))}let adds=$('additives').value.split('\n').map(s=>s.trim()).filter(Boolean);adds.forEach(s=>{let p=s.split(':');if(p.length>1)lines.push(p[0].trim()+': '+(factor*(parseFloat(p[1])||0)).toFixed(1)+' ml')});lastMix=lines.join(' · ');$('mixResult').textContent='For '+vol+' '+unit+': '+lastMix};
 $('saveRecipe').onclick=()=>{if(!lastMix){alert('Calculate the mix first.');return}t().recipes.push({name:$('recipeName').value||'Untitled recipe',summary:lastMix+' — '+$('recipeNotes').value});save()};
-$('saveEntry').onclick=()=>{let text=$('entryText').value.trim();if(!text){alert('Write a journal entry first.');return}t().journal.push({date:$('entryDate').value||new Date().toISOString().slice(0,10),type:$('entryType').value,text});$('entryText').value='';save()};
-function renderCalendar(){let y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=new Date().toISOString().slice(0,10);setText('monthLabel',calendarMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'}));setText('selectedDateLabel',selectedDate.toISOString().slice(0,10));let out=['M','T','W','T','F','S','S'].map(d=>'<div class="eyebrow" style="text-align:center;padding:6px">'+d+'</div>').join('');for(let i=0;i<start;i++)out+='<div></div>';for(let d=1;d<=days;d++){let date=new Date(y,m,d),key=date.toISOString().slice(0,10);out+='<button class="day '+(key===today?'today ':'')+(key===selectedDate.toISOString().slice(0,10)?'selected':'')+'" data-date="'+key+'">'+d+(t().journal.some(j=>j.date===key)?'<small>● log</small>':'')+'</button>'}$('calendarGrid').innerHTML=out;$('calendarGrid').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{selectedDate=new Date(b.dataset.date+'T12:00:00');renderCalendar()})}
+$('saveEntry').onclick=()=>{let text=$('entryText').value.trim();if(!text){alert('Write a journal entry first.');return}t().journal.push({date:$('entryDate').value||GrowEngine.localDateKey(new Date()),type:$('entryType').value,text});$('entryText').value='';save()};
+function renderCalendar(){let y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=GrowEngine.localDateKey(new Date());setText('monthLabel',calendarMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'}));setText('selectedDateLabel',GrowEngine.localDateKey(selectedDate));let out=['M','T','W','T','F','S','S'].map(d=>'<div class="eyebrow" style="text-align:center;padding:6px">'+d+'</div>').join('');for(let i=0;i<start;i++)out+='<div></div>';for(let d=1;d<=days;d++){let date=new Date(y,m,d),key=GrowEngine.localDateKey(date);out+='<button class="day '+(key===today?'today ':'')+(key===GrowEngine.localDateKey(selectedDate)?'selected':'')+'" data-date="'+key+'">'+d+(t().journal.some(j=>j.date===key)?'<small>● log</small>':'')+'</button>'}$('calendarGrid').innerHTML=out;$('calendarGrid').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{selectedDate=new Date(b.dataset.date+'T12:00:00');renderCalendar()})}
 $('prevMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);renderCalendar()};
-$('useDateStart').onclick=()=>{$('startDate').value=selectedDate.toISOString().slice(0,10);showView('plants')};$('useDateJournal').onclick=()=>{$('entryDate').value=selectedDate.toISOString().slice(0,10);showView('journal')};
+$('useDateStart').onclick=()=>{$('startDate').value=GrowEngine.localDateKey(selectedDate);showView('plants')};$('useDateJournal').onclick=()=>{$('entryDate').value=GrowEngine.localDateKey(selectedDate);showView('journal')};
 $('saveOffset').onclick=()=>{data.offset=+$('settingOffset').value;t().env.offset=data.offset;save()};
 $('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hoodieghost-grow-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.tents)||d.tents.length!==3)throw Error();data=d;save();alert('Backup imported.')}catch(err){alert('That backup file could not be read.')}};
 $('resetData').onclick=()=>{if(confirm('This permanently clears all three tent records in this browser. Continue?')){data={tents:[blankTent(),blankTent(),blankTent()],offset:-2};save()}};
-$('entryDate').value=new Date().toISOString().slice(0,10);render();
+$('entryDate').value=GrowEngine.localDateKey(new Date());render();
 
 /* Grow Intelligence extension */
 const proStages=['Seed / Germination','Seedling','Vegetative','Early Flower','Mid Flower','Late Flower','Harvest'];
@@ -1429,11 +1429,10 @@ proRender();
  const calendarScript=[...document.scripts].find(x=>x.textContent.includes('function renderCalendar'));
  if(calendarScript){
   calendarScript.textContent=calendarScript.textContent
-   .replaceAll("new Date().toISOString().slice(0,10)","GrowEngine.localDateKey(new Date())")
-   .replaceAll("date.toISOString().slice(0,10)","GrowEngine.localDateKey(date)")
-   .replaceAll("selectedDate.toISOString().slice(0,10)","GrowEngine.localDateKey(selectedDate)");
+   .replaceAll("GrowEngine.localDateKey(new Date())","GrowEngine.localDateKey(new Date())")
+   .replaceAll("GrowEngine.localDateKey(date)","GrowEngine.localDateKey(date)")
+   .replaceAll("GrowEngine.localDateKey(selectedDate)","GrowEngine.localDateKey(selectedDate)");
  }
- const originalExport=$('exportData').onclick;
  $('exportData').onclick=()=>{const blob=new Blob([GrowEngine.serialize(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hoodieghost-grow-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
  $('importFile').onchange=async e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;
