@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101311"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>HOODIEGHOST GROWS — Grow Lab</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
 :root{--bg:#141617;--panel:#1d1f21;--panel2:#25292a;--edge:#3c4541;--green:#66ff33;--green-soft:#b8ff9c;--purple:#a875ff;--cyan:#6bd9df;--gold:#e9bd72;--white:#f7f8f4;--muted:#a3ada6;--red:#ff777c;--shadow:0 22px 60px #0009}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 0%,#633c8d24,transparent 34%),radial-gradient(ellipse at 8% 30%,#3a7c3a18,transparent 35%),var(--bg);color:var(--white);font:14px Inter,system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .shell{max-width:1600px;margin:auto;padding:18px 22px 60px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:6px 0 17px;border-bottom:1px solid #39413d}.brand{display:flex;align-items:center;gap:16px;min-width:0}.brand img{width:94px;height:94px;object-fit:cover;border-radius:17px;border:1px solid var(--green);box-shadow:0 0 0 4px #66ff3318,0 0 32px #66ff3330}.brand-title{font:900 clamp(27px,4vw,42px)/.9 'Barlow Condensed',sans-serif;letter-spacing:2px}.brand-title span{color:var(--green)}.brand-sub{margin-top:8px;color:#aeb8af;font:10px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase}.live{display:flex;align-items:center;gap:9px;color:var(--green-soft);font:10px 'DM Mono',monospace;letter-spacing:1.5px}.live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);animation:blink 2s infinite}@keyframes blink{50%{opacity:.35;box-shadow:0 0 3px var(--green)}}
@@ -29,6 +29,199 @@
 @media(max-width:900px){.span-3,.span-4{grid-column:span 6}.hero{min-height:515px}.hero-title{font-size:54px}}
 @media(max-width:620px){.shell{padding:12px 12px 45px}.brand img{width:68px;height:68px}.brand{gap:10px}.brand-title{font-size:27px}.brand-sub{font-size:8px;letter-spacing:1px}.live{font-size:8px}.tents{gap:6px}.tent{padding:10px;min-height:60px}.tent b{font-size:17px}.tent strong{font-size:22px}.nav button{padding:10px 11px}.heading{align-items:flex-start}.heading h1{font-size:25px}.hero{min-height:490px;background-size:auto 100%;background-position:42% center}.hero-head{padding:16px}.hero-title{font-size:43px}.online{font-size:8px;padding:7px}.mascot{width:31%;left:3%;bottom:113px}.fan{width:49px;height:49px;top:28%}.hero-foot{left:9px;right:9px;bottom:9px}.stages{gap:5px}.stage{padding:5px}.stage img{height:48px}.stage b{font-size:11px}.stage small{font-size:7px}.grid{gap:9px}.card{padding:12px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.metric-grid{grid-template-columns:repeat(2,1fr)}.field-grid{grid-template-columns:1fr}.footer{font-size:8px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+/* === HOODIEGHOST VISUAL FINISH PASS — original artwork preserved === */
+:root{
+ --ink:#090d0c;
+ --forest:#14241b;
+ --slate:#202b31;
+ --cream:#f2e5c9;
+ --electric:#70d9ee;
+ --ember:#e9bd72;
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% -10%,#70d9ee18,transparent 38%),
+  radial-gradient(ellipse at 88% 20%,#66ff3318,transparent 32%),
+  radial-gradient(ellipse at 5% 65%,#a875ff16,transparent 34%),
+  linear-gradient(145deg,#0c1111,#14191a 55%,#0c1111);
+}
+.masthead{
+ padding:10px 0 20px;
+ border-bottom:1px solid #61756b66;
+ box-shadow:0 12px 30px -26px #70d9ee;
+}
+.brand{gap:18px}
+.brand img{
+ width:clamp(108px,12vw,150px);
+ height:clamp(108px,12vw,150px);
+ object-fit:contain;
+ border:0;
+ border-radius:10px;
+ background:transparent;
+ box-shadow:0 0 28px #66ff3328,0 12px 30px #0009;
+}
+.brand-title{
+ font-family:Creepster,'Barlow Condensed',sans-serif;
+ font-size:clamp(30px,4.3vw,54px);
+ line-height:.92;
+ letter-spacing:1.3px;
+ color:var(--cream);
+ text-shadow:2px 3px 0 #090b09,0 0 20px #66ff3333;
+}
+.brand-title span{color:var(--green);text-shadow:0 0 18px #66ff3370}
+.brand-sub{
+ color:#a9c2bb;
+ font-size:10px;
+ letter-spacing:2.2px;
+}
+.tents{gap:14px;margin:20px 0 15px}
+.tent{
+ min-height:76px;
+ border-color:#52645d;
+ border-radius:10px;
+ background:linear-gradient(135deg,#26332f 0%,#151d1c 48%,#111719 100%);
+ box-shadow:inset 0 1px #ffffff0a,0 9px 22px #0005;
+}
+.tent.active{
+ border-color:var(--green);
+ background:linear-gradient(125deg,#29442e,#1b2922 58%,#151e1d);
+ box-shadow:0 0 0 1px #66ff3344,0 0 28px #66ff3322,inset 0 1px #ffffff14;
+}
+.nav{gap:9px;padding-bottom:15px}
+.nav button{
+ border-color:#53615c;
+ background:linear-gradient(135deg,#242c2a,#151b1b);
+ box-shadow:inset 0 1px #ffffff0a;
+}
+.nav button.active{
+ background:linear-gradient(120deg,#b9ff9c,#66ff33);
+ box-shadow:0 0 22px #66ff3345, inset 0 1px #ffffffaa;
+}
+.hero{
+ min-height:590px;
+ border:1px solid #839c7b;
+ border-radius:17px;
+ background-size:cover;
+ background-color:#101713;
+ box-shadow:0 26px 65px #000b,0 0 0 3px #66ff3310,0 0 38px #70d9ee12;
+}
+.hero:before{
+ background:
+  linear-gradient(90deg,#050a08e8 0%,#07100bb0 32%,#07100b35 72%,#050a0878 100%),
+  linear-gradient(0deg,#050a08f2 0%,transparent 46%,#050a0866 100%),
+  repeating-linear-gradient(0deg,transparent 0 3px,#ffffff08 4px);
+}
+.hero:after{
+ background:
+  radial-gradient(ellipse at 72% 72%,#66ff3340,transparent 43%),
+  radial-gradient(ellipse at 90% 17%,#70d9ee35,transparent 39%),
+  radial-gradient(ellipse at 20% 35%,#a875ff24,transparent 42%),
+  repeating-linear-gradient(135deg,transparent 0 12px,#ffffff05 13px,transparent 14px 26px);
+ mix-blend-mode:screen;
+ animation:neonBreath 7s ease-in-out infinite alternate;
+}
+.hero-title{
+ color:var(--cream);
+ text-shadow:3px 4px 0 #050806,0 0 26px #000;
+}
+.hero-title span{
+ color:var(--green);
+ text-shadow:0 0 25px #66ff3380,2px 3px 0 #050806;
+}
+.mascot{
+ width:clamp(205px,26%,315px);
+ height:auto;
+ aspect-ratio:auto;
+ max-height:55%;
+ object-fit:contain;
+ object-position:left bottom;
+ border:0;
+ border-radius:8px;
+ background:transparent;
+ box-shadow:none;
+ filter:drop-shadow(0 12px 22px #000e) drop-shadow(0 0 20px #66ff3340);
+ animation:mascotHover 5.5s ease-in-out infinite;
+}
+@keyframes mascotHover{
+ 0%,100%{transform:translateY(0) rotate(-.35deg)}
+ 50%{transform:translateY(-9px) rotate(.35deg)}
+}
+.fan{
+ border-color:#c5d4d0;
+ background:radial-gradient(circle,#70d9ee 0 6%,#111918 8% 18%,#35423e 20% 100%);
+ box-shadow:0 0 0 4px #050907aa,0 0 25px #70d9ee55;
+}
+.fan:before{animation:spin 1.35s linear infinite}
+.fan:after{background:var(--electric);box-shadow:0 0 14px var(--electric)}
+.air{
+ opacity:.68;
+ background:
+  repeating-linear-gradient(165deg,transparent 0 27px,#70d9ee12 28px,#70d9ee9a 30px,#70d9ee12 32px,transparent 34px 65px),
+  repeating-linear-gradient(8deg,transparent 0 49px,#66ff3312 50px,#66ff3370 51px,transparent 53px 96px);
+ animation:flow 5.5s linear infinite;
+}
+.hero-foot{
+ padding:13px 14px 11px;
+ border:1px solid #9cb58a55;
+ border-radius:10px;
+ background:linear-gradient(100deg,#07100de8,#0a1512c9 58%,#11171bd9);
+ box-shadow:0 10px 30px #0008,inset 0 1px #ffffff12;
+ backdrop-filter:blur(7px);
+}
+.stage{
+ border-color:#758a7a;
+ background:linear-gradient(145deg,#1b2922ed,#101817ed);
+ transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+.stage:hover{transform:translateY(-3px);border-color:var(--electric);box-shadow:0 0 18px #70d9ee30}
+.stage.active{
+ border-color:var(--green);
+ background:linear-gradient(145deg,#29472ded,#17261ced);
+ box-shadow:0 0 20px #66ff3333,inset 0 1px #ffffff18;
+}
+.grid{gap:15px}
+.card{
+ position:relative;
+ overflow:hidden;
+ border-color:#52615b;
+ background:
+  linear-gradient(145deg,#29312f 0%,#1d2525 45%,#151b1c 100%);
+ box-shadow:0 16px 34px #0007,inset 0 1px #ffffff0b;
+}
+.card:before{
+ content:"";
+ position:absolute;
+ inset:0 0 auto;
+ height:2px;
+ background:linear-gradient(90deg,transparent,#70d9ee88,#66ff3388,transparent);
+ opacity:.75;
+ pointer-events:none;
+}
+.metric{
+ border-color:#52645b;
+ background:linear-gradient(145deg,#17221e,#101718);
+ box-shadow:inset 0 1px #ffffff0a;
+}
+.metric strong{color:#c9ffb4;text-shadow:0 0 15px #66ff3326}
+.notice{box-shadow:inset 0 1px #ffffff0a}
+.btn,.stage,.tent,.nav button{touch-action:manipulation}
+@media(max-width:620px){
+ .masthead{align-items:center;gap:10px}
+ .brand{gap:10px}
+ .brand img{width:82px;height:82px}
+ .brand-title{font-size:clamp(25px,7vw,34px);letter-spacing:.8px}
+ .brand-sub{font-size:8px;letter-spacing:1.2px}
+ .hero{min-height:555px;background-size:auto 100%}
+ .mascot{width:37%;max-height:43%;bottom:125px}
+ .hero-foot{left:8px;right:8px;bottom:8px;padding:9px}
+ .stage img{height:52px}
+ .tent{min-height:66px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mascot,.fan:before,.air,.hero:after,.live i{animation:none!important}
+}
+
 </style>
 </head>
 <body><main class="shell">
