@@ -374,11 +374,11 @@ const GrowEngine={
  removeTask(index,taskIndex){const list=data.tents[index].proTasks;if(!Number.isInteger(taskIndex)||taskIndex<0||taskIndex>=list.length)return false;list.splice(taskIndex,1);return true},
  saveTargets(index,targets){data.tents[index].proTargets=targets},
  alerts(index){
-  const q=data.tents[index],v=vpdCalc(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset),stages=[...new Set(q.proPlants.map(p=>p.stage).concat([q.stage]))],alerts=[];
+  const q=data.tents[index],v=vpdCalc(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset),stages=[...new Set(q.plants.map(p=>p.stage).filter(Boolean).concat(q.proPlants.map(p=>p.stage).filter(Boolean),[q.stage]))],alerts=[];
   stages.forEach(stage=>{const band=q.proTargets[stage]||{};[['Temperature',q.env.temp,band.tmin,band.tmax],['Humidity',q.env.rh,band.rhmin,band.rhmax],['VPD',v,band.vmin,band.vmax]].forEach(([name,value,min,max])=>{if(value!==''&&value!==null&&value!==undefined&&min!==''&&max!==''&&min!==undefined&&max!==undefined&&Number.isFinite(Number(value))&&(Number(value)<Number(min)||Number(value)>Number(max)))alerts.push({stage,name,value:Number(value),min:Number(min),max:Number(max)})})});return alerts;
  },
  activity(index,date){
-  const q=data.tents[index],out=[];if(q.startDate===date)out.push('grow start');if(q.proPlants.some(p=>p.date===date))out.push('plant start');if(q.journal.some(x=>x.date===date))out.push('journal');if(q.feedLogs.some(x=>x.date===date))out.push('feed');if(q.resHistory.some(x=>x.date===date))out.push('reservoir');if(q.envHistory.some(x=>x.date===date))out.push('environment');if(q.proTasks.some(x=>x.date===date))out.push('task');return out;
+  const q=data.tents[index],out=[];if(q.startDate===date)out.push('grow start');if(q.plants.some(p=>p.date===date)||q.proPlants.some(p=>p.date===date))out.push('plant start');if(q.journal.some(x=>x.date===date))out.push('journal');if(q.feedLogs.some(x=>x.date===date))out.push('feed');if(q.resHistory.some(x=>x.date===date))out.push('reservoir');if(q.envHistory.some(x=>x.date===date))out.push('environment');if(q.proTasks.some(x=>x.date===date))out.push('task');return out;
  },
  activityDetails(index,date){
   const q=data.tents[index],items=[];
