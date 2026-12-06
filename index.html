@@ -1004,6 +1004,61 @@ th{color:#82c2c8!important}td{color:#ddf4f5!important}
 @media(prefers-reduced-motion:reduce){.scene:after{animation:none!important}.plant,.fan:before,.fan:after,.led{animation:none!important}}
 /* === end Glow Lab visual system === */
 
+
+/* === BRAND LOCKUP + GLOW LAB ROOM ARTWORK FINISH === */
+.topbar{
+ min-height:0!important;align-items:center!important;gap:18px!important;
+ padding:12px 18px!important;
+ background:
+  radial-gradient(ellipse at 15% 50%,#123d39aa,transparent 42%),
+  linear-gradient(110deg,#061116f5,#0b2025ed 55%,#071116f5)!important;
+}
+.brand{align-items:center!important;min-width:0!important}
+.brand img{
+ display:block!important;flex:0 0 auto!important;
+ width:clamp(142px,16vw,205px)!important;
+ height:clamp(178px,20vw,256px)!important;
+ object-fit:contain!important;object-position:center!important;
+ border:0!important;border-radius:8px!important;background:transparent!important;
+ box-shadow:0 0 28px #31eaff2b,0 0 42px #8cff0018!important;
+}
+.brand>div{display:none!important}
+.topright{margin-left:auto!important;align-self:center!important}
+.scene{
+ min-height:530px!important;
+ background-color:#061117!important;
+ background-image:
+  linear-gradient(180deg,#03101622,#0310168c),
+  url('./02-grow-room-tent-background.webp')!important;
+ background-size:100% 100%,200% 100%!important;
+ background-position:center,left center!important;
+ background-repeat:no-repeat!important;
+}
+.scene[data-tent="2"]{
+ background-position:center,right center!important;
+}
+.scene[data-tent="3"]{
+ background-image:linear-gradient(180deg,#03101622,#0310168c),url('./open-grow-tent.jpg')!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+}
+.scene .scenehead h1{max-width:420px}
+.scene .scenehead .eyebrow{color:#b5e8ec!important}
+.scene .scenefoot span{padding:6px 9px;border:1px solid #36cbd355;border-radius:6px;background:#041116a8;backdrop-filter:blur(8px)}
+@media(max-width:700px){
+ .topbar{padding:8px!important;min-height:0!important}
+ .brand img{width:116px!important;height:145px!important}
+ .topright{font-size:10px!important;padding:8px!important}
+ .scene{min-height:410px!important}
+ .scene .scenehead h1{max-width:260px}
+ .scene .scenefoot span{padding:4px 5px;font-size:7px}
+}
+@media(max-width:390px){
+ .brand img{width:94px!important;height:118px!important}
+ .scene{min-height:370px!important}
+ .scene .scenefoot span:nth-child(2){display:none}
+}
+
 </style>
 </head>
 <body>
