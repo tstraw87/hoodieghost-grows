@@ -235,14 +235,15 @@ body{
 @keyframes plantSway{0%,100%{transform:rotate(-.7deg) translateY(0)}50%{transform:rotate(.8deg) translateY(-5px)}}
 .hero:after{
  background-image:
-  url('./08-brand-smoke-and-accents.webp'),
-  radial-gradient(ellipse at 72% 72%,#66ff3340,transparent 43%),
-  radial-gradient(ellipse at 90% 17%,#70d9ee35,transparent 39%),
+  radial-gradient(ellipse at 72% 72%,#66ff3348,transparent 43%),
+  radial-gradient(ellipse at 90% 17%,#70d9ee48,transparent 39%),
+  radial-gradient(ellipse at 24% 34%,#a875ff2b,transparent 45%),
   repeating-linear-gradient(135deg,transparent 0 12px,#ffffff05 13px,transparent 14px 26px);
  background-position:center,center,center,center;
  background-size:cover,cover,cover,cover;
  background-repeat:no-repeat;
- background-blend-mode:screen,normal,normal,normal;
+ background-blend-mode:screen,screen,screen,normal;
+ filter:blur(5px);
  animation:smokeDrift 24s ease-in-out infinite;
 }
 @keyframes smokeDrift{
