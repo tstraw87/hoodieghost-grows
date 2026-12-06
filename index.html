@@ -1414,6 +1414,19 @@ proRender();
  function validateBackup(value){ return isRecord(value)&&Array.isArray(value.tents)&&value.tents.length===3&&value.tents.every(isRecord); }
  function serialize(value){ return JSON.stringify(normalizeData(value),null,2); }
  window.GrowEngine=Object.freeze({stages,normalizeTent,normalizeData,localDateKey,daysSince,vpd,netPpm,validateBackup,serialize});
+ const selfTests=[
+  ['same-day age',daysSince('2026-12-06',new Date('2026-12-06T12:00:00Z'))===1],
+  ['future start date',daysSince('2026-12-07',new Date('2026-12-06T12:00:00Z'))===0],
+  ['net PPM subtraction',netPpm(700,100)===600],
+  ['invalid humidity rejected',vpd(78,120,'',-2)===null],
+  ['three-tent backup validation',validateBackup({tents:[{},{},{}]})],
+  ['unknown tent fields preserved',normalizeTent({customField:'kept'}).customField==='kept'],
+  ['missing tent arrays restored',Array.isArray(normalizeTent({}).feedLogs)]
+ ];
+ const failed=selfTests.filter(test=>!test[1]);
+ document.documentElement.dataset.engineSelfTest=failed.length?'failed':'passed';
+ if(failed.length) console.error('Grow engine self-tests failed:',failed.map(x=>x[0]));
+
  /* Keep legacy data in-place while upgrading missing fields; unknown saved fields survive. */
  data=normalizeData(data);
  /* Replace the fragile save routine with an error-aware save while retaining its UI contract. */
@@ -1425,14 +1438,7 @@ proRender();
  age=function(){return GrowEngine.daysSince(t().startDate)};
  vpdCalc=function(temp,rh,leaf,offset){return GrowEngine.vpd(temp,rh,leaf,offset)};
  netPpm=function(){const r=t().res;return GrowEngine.netPpm(r.feedPpm,r.sourcePpm)};
- /* Local calendar keys avoid UTC date shifts on iPhone/iPad time zones. */
- const calendarScript=[...document.scripts].find(x=>x.textContent.includes('function renderCalendar'));
- if(calendarScript){
-  calendarScript.textContent=calendarScript.textContent
-   .replaceAll("GrowEngine.localDateKey(new Date())","GrowEngine.localDateKey(new Date())")
-   .replaceAll("GrowEngine.localDateKey(date)","GrowEngine.localDateKey(date)")
-   .replaceAll("GrowEngine.localDateKey(selectedDate)","GrowEngine.localDateKey(selectedDate)");
- }
+ /* Calendar, journal and log dates now use local calendar-day keys. */
  $('exportData').onclick=()=>{const blob=new Blob([GrowEngine.serialize(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hoodieghost-grow-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
  $('importFile').onchange=async e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;
