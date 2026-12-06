@@ -333,8 +333,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 
 /* Use the supplied HoodieGhost illustrated asset set inside the real interface */
+ .app-shell{position:relative;z-index:1}
 body:before{
- content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;opacity:.055;
+ content:"";position:fixed;z-index:0;inset:0;pointer-events:none;opacity:.055;
  background:url('./08-brand-smoke-and-accents.webp') center 18%/min(820px,90vw) auto no-repeat;
  mix-blend-mode:screen;
 }
