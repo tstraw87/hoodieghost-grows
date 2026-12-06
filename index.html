@@ -1460,7 +1460,9 @@ proRender();
   ['local date key stays calendar-local',localDateKey(new Date(2026,11,6))==='2026-12-06'],
   ['valid VPD reading returns a number',Number.isFinite(vpd(78,60,76,-2))],
   ['stage target alerts detect out-of-band readings',(()=>{const original=data;try{data={tents:[{stage:'Vegetative',env:{temp:'90',rh:'50',leaf:'',offset:-2},proPlants:[],proTargets:{Vegetative:{tmin:70,tmax:80}}},{},{}]};return stageAlerts(0).some(x=>x.name==='Temperature')}finally{data=original}})()],
-  ['calendar recognizes feed and task activity',(()=>{const original=data;try{data={tents:[{startDate:'',plants:[],env:{},res:{},envHistory:[],feedLogs:[{date:'2026-12-06'}],journal:[],proTasks:[{date:'2026-12-06'}]},{},{}]};const a=activityOnDate(0,'2026-12-06');return a.includes('feed')&&a.includes('task')}finally{data=original}})()]
+  ['calendar recognizes feed and task activity',(()=>{const original=data;try{data={tents:[{startDate:'',plants:[],env:{},res:{},envHistory:[],feedLogs:[{date:'2026-12-06'}],journal:[],proTasks:[{date:'2026-12-06'}]},{},{}]};const a=activityOnDate(0,'2026-12-06');return a.includes('feed')&&a.includes('task')}finally{data=original}})()],
+  ['artwork stage aliases resolve to detailed stages',(()=>{const original=data;try{data={tents:[{},{},{}],offset:-2};return setStage(0,'Flowering')==='Early Flower'&&setStage(0,'Harvest & Drying')==='Harvest'}finally{data=original}})()],
+  ['dashboard counts both plant lists',(()=>{const original=data;try{data={tents:[{plants:[{name:'A'}],proPlants:[{name:'B'}]},{},{}],offset:-2};return plantCount(0)===2}finally{data=original}})()]
  ];
  const failed=selfTests.filter(test=>!test[1]);
  document.documentElement.dataset.engineSelfTest=failed.length?'failed':'passed';
