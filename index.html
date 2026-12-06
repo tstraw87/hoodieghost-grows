@@ -411,7 +411,7 @@ function renderOverview(){
  setText('latestActivity',q.journal.length?q.journal[q.journal.length-1].date+' · '+q.journal[q.journal.length-1].type+': '+q.journal[q.journal.length-1].text:'Your grow journal is ready when you are.');
 }
 function renderProfile(){
- const q=tent();setValue('growType',q.type);setValue('stage',q.stage);setValue('startDate',q.startDate);setValue('medium',q.medium);setText('ageReadout',daysSince(q.startDate)?'Current age: Day '+daysSince(q.startDate):'Age: not started');setText('plantTentTag','TENT 0'+(activeTent+1));setText('journalTentTag','TENT 0'+(activeTent+1));setText('calendarTentTag','TENT 0'+(activeTent+1));
+ const q=tent();setValue('growType',q.type);setValue('stage',q.stage);setValue('startDate',q.startDate);setValue('medium',q.medium);setValue('plantStage',q.stage);if(!$('plantDate').value)setValue('plantDate',localDateKey());setText('ageReadout',daysSince(q.startDate)?'Current age: Day '+daysSince(q.startDate):'Age: not started');setText('plantTentTag','TENT 0'+(activeTent+1));setText('journalTentTag','TENT 0'+(activeTent+1));setText('calendarTentTag','TENT 0'+(activeTent+1));
  const plants=GrowEngine.plantList(activeTent);setText('plantInventoryCount',plants.length+' RECORDS');
  $('plantInventory').innerHTML=plants.length?plants.map(p=>'<div class="data-row"><div class="data-row-main"><strong>'+esc(p.name)+(p.strain?' · '+esc(p.strain):'')+'</strong><small>'+esc(p.stage||q.stage)+' · '+(p.date?'Started '+esc(p.date):'Start date not set')+(p.date?' · '+(daysSince(p.date)||'0')+' days':'')+'</small></div><span class="pill">'+(p.source==='tracked'?'PLANT':'LEGACY')+'</span><button class="button danger small" type="button" data-remove-source="'+p.source+'" data-remove-index="'+p.index+'">Remove</button></div>').join(''):'<div class="empty">No plants added to this tent yet.</div>';
 }
@@ -438,7 +438,7 @@ function renderTrend(id,values){
  el.innerHTML=vals.map(v=>'<span class="trend-bar" title="'+v+'" style="height:'+Math.max(8,20+(v-min)/range*70)+'%"></span>').join('');
 }
 function renderJournal(){
- const q=tent();setValue('entryDate',localDateKey());$('journalEntries').innerHTML=q.journal.length?q.journal.slice().reverse().map(x=>'<div class="data-row"><div class="data-row-main"><small>'+esc(x.date)+' · '+esc(x.type)+'</small><strong style="margin-top:5px;white-space:pre-wrap">'+esc(x.text)+'</strong></div></div>').join(''):'<div class="empty">No journal entries yet.</div>';
+ const q=tent();if(!$('entryDate').value)setValue('entryDate',localDateKey());$('journalEntries').innerHTML=q.journal.length?q.journal.slice().reverse().map(x=>'<div class="data-row"><div class="data-row-main"><small>'+esc(x.date)+' · '+esc(x.type)+'</small><strong style="margin-top:5px;white-space:pre-wrap">'+esc(x.text)+'</strong></div></div>').join(''):'<div class="empty">No journal entries yet.</div>';
  setText('journalSummary',q.journal.length?q.journal[q.journal.length-1].date+' · '+q.journal[q.journal.length-1].text:'No journal activity yet.');
 }
 function renderCalendar(){
