@@ -342,8 +342,11 @@ function normalizeTent(x){
  const plants=[...(Array.isArray(q.plants)?q.plants:[]),...(Array.isArray(proPlants)?proPlants:[])];
  const recipes=Array.isArray(q.recipes)?q.recipes.map(r=>obj(r)?{...r,amount:r.amount??r.summary??''}:r):[];
  const targets={...(obj(proTargets)?proTargets:{}),...(obj(q.targets)?q.targets:{})};
+ if(!targets['Early Flower']&&targets.Flowering)targets['Early Flower']=targets.Flowering;
+ if(!targets.Harvest&&targets['Harvest & Drying'])targets.Harvest=targets['Harvest & Drying'];
  const tasks=[...(Array.isArray(proTasks)?proTasks:[]),...(Array.isArray(q.tasks)?q.tasks:[])];
- return {...b,...rest,stage:q.stage==='Not started'?'Seed / Germination':q.stage||b.stage,
+ const stage=q.stage==='Not started'?'Seed / Germination':q.stage==='Flowering'?'Early Flower':q.stage==='Harvest & Drying'?'Harvest':q.stage||b.stage;
+ return {...b,...rest,type:q.type==='Auto'?'Autoflower':q.type||b.type,stage,
   env:{...b.env,...(obj(q.env)?q.env:{})},res:{...b.res,...(obj(q.res)?q.res:{})},
   plants,envHistory:Array.isArray(q.envHistory)?q.envHistory:[],
   resHistory:Array.isArray(q.resHistory)?q.resHistory:[],feedLogs:Array.isArray(q.feedLogs)?q.feedLogs:[],
