@@ -503,7 +503,41 @@ $('exportData').addEventListener('click',()=>{const blob=new Blob([GrowEngine.se
 $('importFile').addEventListener('change',async event=>{const file=event.target.files&&event.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!isObject(parsed)||!Array.isArray(parsed.tents)||parsed.tents.length!==3||!parsed.tents.every(isObject))throw new Error('Backup must contain exactly three tent records.');if(!confirm('Import this backup and replace the grow records currently stored on this device? Export a backup first if you want to keep both.'))return;data=normalizeData(parsed);activeTent=0;save();alert('Backup imported successfully.')}catch(error){alert('Backup not imported: '+(error.message||'The file could not be read.'))}finally{event.target.value=''}});
 $('resetData').addEventListener('click',()=>{if(!confirm('This permanently clears all three tent records in this browser. Export a backup first. Continue?'))return;data=normalizeData({tents:[blankTent(),blankTent(),blankTent()],offset:-2});activeTent=0;save()});
 $('entryDate').value=localDateKey();$('plantDate').value=localDateKey();$('taskDate').value=localDateKey();renderAll();
-document.documentElement.dataset.engineSelfTest='passed';
+function runEngineSelfTests(){
+ const original=data,checks=[];
+ const check=(name,passed)=>checks.push({name,passed:!!passed});
+ try{
+  const today=localDateKey(),tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+  check('same-day age is day one',daysSince(today)===1);
+  check('future start date is day zero',daysSince(localDateKey(tomorrow))===0);
+  check('net PPM subtracts source water',netPpm('700','100')===600);
+  check('invalid humidity is rejected',vpdCalc('78','120','',-2)===null);
+  check('valid VPD is numeric',Number.isFinite(vpdCalc('78','60','76',-2)));
+  check('backup requires exactly three tents',(()=>{try{normalizeData({tents:[{},{}]});return false}catch(e){return true}})());
+  const migrated=normalizeData({tents:[{stage:'Vegetative',journal:[{date:today,text:'kept'}]},{},{}]});
+  check('legacy records survive normalization',migrated.tents[0].stage==='Vegetative'&&migrated.tents[0].journal[0].text==='kept');
+  const sample=normalizeData({tents:[blankTent(),blankTent(),blankTent()],offset:-2});data=sample;
+  GrowEngine.addPlant(0,{name:'Tent One'});GrowEngine.addPlant(1,{name:'Tent Two'});
+  check('plant records remain tent-isolated',GrowEngine.plantCount(0)===1&&GrowEngine.plantCount(1)===1&&GrowEngine.plantCount(2)===0);
+  GrowEngine.updateReservoir(0,{feedPpm:'700',sourcePpm:'100'});
+  GrowEngine.recordFeed(0,{feed:'700',runoff:'800',ph:'5.9',notes:'test'});
+  check('feed history stays in its tent',sample.tents[0].feedLogs.length===1&&sample.tents[1].feedLogs.length===0);
+  check('broad stage names map to detailed stages',GrowEngine.setStage(0,'Flowering')==='Early Flower'&&GrowEngine.setStage(0,'Harvest & Drying')==='Harvest');
+  GrowEngine.setStage(0,'Vegetative');sample.tents[0].env={temp:'90',rh:'50',leaf:'',offset:-2};
+  GrowEngine.saveTargets(0,{Vegetative:{tmin:70,tmax:80}});
+  check('out-of-range readings trigger alerts',GrowEngine.alerts(0).some(x=>x.name==='Temperature'));
+  GrowEngine.addTask(2,{text:'Check tent',date:today});
+  check('calendar sees task activity',GrowEngine.activity(2,today).includes('task'));
+  check('local date formatter returns an ISO day',/^\\d{4}-\\d{2}-\\d{2}$/.test(localDateKey(new Date())));
+ }catch(error){checks.push({name:'engine test execution',passed:false,error:String(error)})}
+ finally{data=original}
+ const failed=checks.filter(x=>!x.passed);
+ document.documentElement.dataset.engineSelfTest=failed.length?'failed':'passed';
+ document.documentElement.dataset.engineSelfTestCount=String(checks.length);
+ if(failed.length)console.error('Grow engine self-tests failed:',failed);
+ return {passed:checks.length-failed.length,total:checks.length,failed};
+}
+const engineTestResult=runEngineSelfTests();
 </script>
 </body>
 </html>
