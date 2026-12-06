@@ -56,7 +56,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .scene-title span{display:block;color:var(--green)}
 .scene-status{padding:8px 10px;border:1px solid #83b56c;border-radius:5px;background:#08100bd9;color:var(--green2);font:9px 'DM Mono';letter-spacing:1px;white-space:nowrap}
 .scene-mascot{position:absolute;z-index:1;left:20px;bottom:44px;width:clamp(135px,24%,245px);max-height:56%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 10px 20px #000e);pointer-events:none}
-.scene-plant{position:absolute;z-index:1;right:7%;bottom:105px;width:min(32%,260px);height:180px;background-image:url('./stage-art-strip.webp');background-repeat:no-repeat;background-size:400% auto;background-position:0% top;filter:drop-shadow(0 8px 18px #000d);pointer-events:none}
+.scene-plant{position:absolute;z-index:1;right:7%;bottom:105px;width:min(32%,260px);height:180px;background-image:url('./03-plant-stage-progression.webp');background-repeat:no-repeat;background-size:900% auto;background-position:12.5% center;filter:drop-shadow(0 8px 18px #000d);pointer-events:none}
 .scene-bottom{position:absolute;z-index:3;left:20px;right:20px;bottom:15px}
 .scene-meta{display:flex;justify-content:space-between;gap:12px;color:#c8d5cc;font:9px 'DM Mono';letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
 .scene-meta strong{color:var(--green2);font-weight:500}
@@ -365,6 +365,42 @@ input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2p
 @media(max-width:680px){.brand-name{font-size:24px}.scene-mascot{left:2%;bottom:130px;width:31%;max-height:40%;padding:4px}.scene-fan{width:48px;height:48px;top:26%}.scene-airflow{inset:20% 0 32%}}
 @media(prefers-reduced-motion:reduce){.scene-mascot,.scene-fan:before,.scene-airflow,.hero-scene:after,.scene-status{animation:none!important}}
 
+
+/* ARTWORK-FIRST LAYOUT: use the approved repository illustrations as real UI assets */
+.stage-thumb{background-image:url('./03-plant-stage-progression.webp')!important;background-size:900% auto!important;background-repeat:no-repeat!important}
+.scene-plant{
+ display:block!important;right:5%;bottom:154px;width:min(39%,330px);height:220px;
+ background-image:url('./03-plant-stage-progression.webp')!important;
+ background-size:900% auto!important;background-repeat:no-repeat!important;
+ background-position:12.5% center;filter:drop-shadow(0 12px 20px #000e) drop-shadow(0 0 18px #66ff3355);
+ border:0!important;border-radius:0!important;
+ animation:plantArtworkFloat 5.5s ease-in-out infinite
+}
+@keyframes plantArtworkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.art-ribbon{
+ width:100%;margin:0 0 16px;padding:8px 12px;overflow:hidden;
+ border:1px solid #66ff335c;border-radius:10px;
+ background:linear-gradient(90deg,#101716,#1b2220 50%,#101716);
+ box-shadow:inset 0 0 24px #66ff3310,0 10px 28px #0005
+}
+.art-ribbon img{display:block;width:100%;max-height:135px;object-fit:contain;object-position:center}
+.art-ribbon.compact img{max-height:105px}
+#view-plants .art-ribbon img{max-height:112px}
+#view-reservoir .art-ribbon img{max-height:115px}
+#view-environment .art-ribbon img{max-height:100px}
+#view-intelligence .art-ribbon img{max-height:100px}
+#view-calendar .art-ribbon img,#view-settings .art-ribbon img{max-height:90px}
+.scene-mascot{z-index:3}
+.scene-plant{z-index:2}
+.scene-fan{z-index:2}
+.scene-airflow{z-index:1}
+@media(max-width:680px){
+ .scene-plant{right:1%;bottom:132px;width:39%;height:145px}
+ .art-ribbon{padding:5px 7px;margin-bottom:11px}
+ .art-ribbon img{max-height:86px}
+ .art-ribbon.compact img{max-height:75px}
+}
+
 </style>
 </head>
 <body>
@@ -399,10 +435,10 @@ input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2p
    <div class="scene-plant" id="scenePlant" aria-hidden="true"></div>
    <div class="scene-bottom"><div class="scene-meta"><span>Current stage <strong id="sceneStage">Seed / Germination</strong></span><span id="scenePlantCount">00 PLANTS</span></div>
     <div class="stage-gallery" aria-label="Quick growth stage selection">
-     <button class="stage-card active" data-artstage="Seedling"><span class="stage-thumb" style="background-position:0% top"></span><b>SEEDLING</b><small>Early growth</small></button>
-     <button class="stage-card" data-artstage="Vegetative"><span class="stage-thumb" style="background-position:33.333% top"></span><b>VEGETATIVE</b><small>Leaf growth</small></button>
-     <button class="stage-card" data-artstage="Flowering"><span class="stage-thumb" style="background-position:66.667% top"></span><b>FLOWERING</b><small>Bloom stage</small></button>
-     <button class="stage-card" data-artstage="Harvest & Drying"><span class="stage-thumb" style="background-position:100% top"></span><b>HARVEST</b><small>Finish & dry</small></button>
+     <button class="stage-card active" data-artstage="Seedling"><span class="stage-thumb" style="background-position:12.5% center"></span><b>SEEDLING</b><small>Early growth</small></button>
+     <button class="stage-card" data-artstage="Vegetative"><span class="stage-thumb" style="background-position:37.5% center"></span><b>VEGETATIVE</b><small>Leaf growth</small></button>
+     <button class="stage-card" data-artstage="Flowering"><span class="stage-thumb" style="background-position:62.5% center"></span><b>FLOWERING</b><small>Bloom stage</small></button>
+     <button class="stage-card" data-artstage="Harvest & Drying"><span class="stage-thumb" style="background-position:100% center"></span><b>HARVEST</b><small>Finish & dry</small></button>
     </div>
    </div>
   </div>
@@ -424,7 +460,8 @@ input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2p
 </section>
 
 <section class="view" id="view-plants">
- <div class="section-heading"><div><h1>Plants & grow profile</h1><p>Manage the selected tent, individual plants, start dates, grow type and medium.</p></div><span class="pill" id="plantTentTag">TENT 01</span></div>
+ <div class="section-heading"><div><h1>Plants & grow profile</h1><p>Manage the selected tent, individual plants, start dates, grow type and medium.</p></div>
+ <div class="art-ribbon"><img src="./03-plant-stage-progression.webp" alt="Illustrated plant growth stages"></div><span class="pill" id="plantTentTag">TENT 01</span></div>
  <div class="content-grid">
   <div class="panel"><div class="panel-heading"><strong>Tent grow profile</strong><span>ONE PROFILE PER TENT</span></div>
    <form id="profileForm">
@@ -449,7 +486,8 @@ input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2p
 </section>
 
 <section class="view" id="view-environment">
- <div class="section-heading"><div><h1>Environment control</h1><p>Manual room readings, leaf-temperature offset, VPD calculation and history.</p></div><span class="pill">MANUAL READINGS</span></div>
+ <div class="section-heading"><div><h1>Environment control</h1><p>Manual room readings, leaf-temperature offset, VPD calculation and history.</p></div>
+ <div class="art-ribbon compact"><img src="./07-environment-and-root-zone-art.webp" alt="Illustrated leaf and root-zone environmental art"></div><span class="pill">MANUAL READINGS</span></div>
  <div class="content-grid">
   <div class="panel"><div class="panel-heading"><strong>Room readings</strong><span>SELECTED TENT</span></div>
    <form id="environmentForm"><div class="field-grid"><label class="field">Air temperature (°F)<input id="airTemp" type="number" step=".1" placeholder="78"></label><label class="field">Relative humidity (%)<input id="humidity" type="number" step=".1" min="0" max="100" placeholder="60"></label><label class="field">Leaf temperature (°F)<input id="leafTemp" type="number" step=".1" placeholder="Auto from offset"></label><label class="field">Leaf temperature offset (°F)<input id="leafOffset" type="number" step=".1" value="-2"></label></div><div class="actions"><button class="button primary" type="submit">Save environment reading</button></div></form>
@@ -464,7 +502,8 @@ input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2p
 </section>
 
 <section class="view" id="view-reservoir">
- <div class="section-heading"><div><h1>Reservoir & feed lab</h1><p>Water source, reservoir volume, source PPM, feed strength, mixing and runoff history.</p></div><span class="pill">WATER + NUTRIENTS</span></div>
+ <div class="section-heading"><div><h1>Reservoir & feed lab</h1><p>Water source, reservoir volume, source PPM, feed strength, mixing and runoff history.</p></div>
+ <div class="art-ribbon"><img src="./04-reservoir-and-nutrient-system.webp" alt="Illustrated reservoir and nutrient system"></div><span class="pill">WATER + NUTRIENTS</span></div>
  <div class="content-grid">
   <div class="panel"><div class="panel-heading"><strong>Reservoir setup</strong><span>SELECTED TENT</span></div>
    <form id="reservoirForm"><div class="field-grid"><label class="field">Reservoir volume<input id="resVolume" type="number" step=".1" placeholder="5"></label><label class="field">Volume unit<select id="resUnit"><option>Gallons</option><option>Liters</option></select></label><label class="field">Water source<select id="waterSource"><option>RO</option><option>Tap</option></select></label><label class="field">Source-water PPM<input id="sourcePpm" type="number" step="1" placeholder="0"></label><label class="field">Feed PPM<input id="feedPpm" type="number" step="1" placeholder="700"></label><label class="field">Reservoir pH<input id="feedPh" type="number" step=".01" placeholder="5.8"></label></div><div class="actions"><button class="button primary" type="submit">Save reservoir</button></div></form><div id="reservoirHistory" style="margin-top:13px"></div>
@@ -498,7 +537,8 @@ input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2p
 </section>
 
 <section class="view" id="view-calendar">
- <div class="section-heading"><div><h1>Grow calendar</h1><p>Select a day to revisit grow activity, feed logs, environment readings and journal entries.</p></div><span class="pill" id="calendarTentTag">TENT 01</span></div>
+ <div class="section-heading"><div><h1>Grow calendar</h1><p>Select a day to revisit grow activity, feed logs, environment readings and journal entries.</p></div>
+ <div class="art-ribbon compact"><img src="./08-brand-smoke-and-accents.webp" alt="HoodieGhost brand smoke and visual accents"></div><span class="pill" id="calendarTentTag">TENT 01</span></div>
  <div class="content-grid">
   <div class="panel"><div class="calendar-head"><button class="button secondary small" id="prevMonth" type="button">← Previous</button><strong id="monthLabel">Month Year</strong><button class="button secondary small" id="nextMonth" type="button">Next →</button></div><div class="calendar-grid" id="calendarGrid"></div></div>
   <div class="panel"><div class="panel-heading"><strong>Selected day</strong><span id="selectedDateLabel">—</span></div><div id="selectedDayActivity" class="empty">Choose a date to view activity.</div><div class="actions"><button class="button secondary" id="useDateStart" type="button">Use as tent start date</button><button class="button secondary" id="useDateJournal" type="button">Write journal entry</button></div></div>
@@ -506,7 +546,8 @@ input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2p
 </section>
 
 <section class="view" id="view-intelligence">
- <div class="section-heading"><div><h1>Grow intelligence</h1><p>Individual stage targets, color-coded monitoring alerts, trends and tent reminders.</p></div><span class="pill">CUSTOM TARGETS</span></div>
+ <div class="section-heading"><div><h1>Grow intelligence</h1><p>Individual stage targets, color-coded monitoring alerts, trends and tent reminders.</p></div>
+ <div class="art-ribbon"><img src="./05-grow-equipment.webp" alt="Illustrated grow equipment"></div><span class="pill">CUSTOM TARGETS</span></div>
  <div class="content-grid">
   <div class="panel"><div class="panel-heading"><strong>Stage target bands</strong><span>EDITABLE BY TENT</span></div><div class="notice">Set the min and max values you want to monitor for each stage. Blank limits are not graded. Targets are personal monitoring settings, not automatic controls.</div><div class="table-wrap" style="margin-top:12px"><table id="targetTable"><thead><tr><th>Stage</th><th>Temp min °F</th><th>Temp max °F</th><th>RH min %</th><th>RH max %</th><th>VPD min kPa</th><th>VPD max kPa</th></tr></thead><tbody></tbody></table></div><div class="actions"><button class="button primary" id="saveTargets" type="button">Save stage targets</button></div></div>
   <div class="panel"><div class="panel-heading"><strong>Current alerts</strong><span>SELECTED TENT</span></div><div id="alertList"><div class="alert-item good">No target violations detected. Set complete min/max bands to activate alerts.</div></div><div class="notice warn" style="margin-top:12px">Alerts compare saved environment readings with the ranges you enter. The app does not control fans, lights, pumps or other equipment.</div></div>
@@ -519,7 +560,8 @@ input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2p
 </section>
 
 <section class="view" id="view-settings">
- <div class="section-heading"><div><h1>Settings & backup</h1><p>Local data storage, portable backups and grow room information.</p></div><span class="pill">DATA CONTROL</span></div>
+ <div class="section-heading"><div><h1>Settings & backup</h1><p>Local data storage, portable backups and grow room information.</p></div>
+ <div class="art-ribbon compact"><img src="./06-dashboard-navigation-icons.webp" alt="Illustrated dashboard navigation icons"></div><span class="pill">DATA CONTROL</span></div>
  <div class="content-grid">
   <div class="panel"><div class="panel-heading"><strong>Backup & restore</strong><span>LOCAL DATA</span></div><p class="muted">Export all three tents, plant records, environment history, feed logs, recipes, journals, stage targets and reminders to a JSON backup.</p><div class="actions"><button class="button primary" id="exportData" type="button">Export backup</button><label class="button secondary" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json" style="display:none"></div><div id="storageMessage" class="notice" style="margin-top:13px">Your data is stored in this browser. Export backups before changing devices or clearing browser data.</div></div>
   <div class="panel"><div class="panel-heading"><strong>Data protection</strong><span>THREE-TENT ISOLATION</span></div><div class="stat-grid"><div class="stat"><label>Storage mode</label><strong style="font-size:17px">Local</strong><small>Browser storage</small></div><div class="stat"><label>Grow spaces</label><strong>03</strong><small>Independent tents</small></div></div><p class="muted" style="margin-top:12px">Cloud sync and sensor integrations are not enabled. Your records remain in this browser until you export or clear them.</p></div>
@@ -632,7 +674,7 @@ function save(){
 function setText(id,value){const el=$(id);if(el)el.textContent=value}
 function setValue(id,value){const el=$(id);if(el)el.value=value??''}
 function stageArtKey(stage){if(stage==='Seed / Germination'||stage==='Seedling')return 'Seedling';if(stage==='Vegetative')return 'Vegetative';if(['Early Flower','Mid Flower','Late Flower','Flowering'].includes(stage))return 'Flowering';return 'Harvest & Drying'}
-function stagePosition(stage){return stage==='Seedling'?'0%':stage==='Vegetative'?'33.333%':stage==='Flowering'?'66.667%':'100%'}
+function stagePosition(stage){return stage==='Seedling'?'12.5%':stage==='Vegetative'?'37.5%':stage==='Flowering'?'62.5%':'100%'}
 function renderTentStrip(){
  document.querySelectorAll('[data-tent]').forEach((button,index)=>{button.classList.toggle('active',index===activeTent);const label=$('tentStage'+index);if(label)label.textContent=data.tents[index].stage||'Not started'});
 }
