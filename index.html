@@ -1251,7 +1251,6 @@ function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='calendar')renderCalendar();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 document.querySelectorAll('.tentpick [data-tent]').forEach(b=>b.addEventListener('click',()=>{activeTent=+b.dataset.tent;document.querySelectorAll('.tentpick [data-tent]').forEach(x=>x.classList.toggle('active',x===b));render()}));
-document.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>{t().stage=b.dataset.stage;save()}));
 function age(){if(!t().startDate)return null;let start=new Date(t().startDate+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);return Math.max(0,Math.floor((now-start)/86400000)+1)}
 function vpdCalc(temp,rh,leaf,offset){if(temp===''||rh===''||!isFinite(+temp)||!isFinite(+rh))return null;let air=+temp,rel=+rh,leafT=leaf===''?air+(+offset||0):+leaf;let svp=x=>0.6108*Math.exp((17.27*x)/(x+237.3));let c=x=>(x-32)*5/9;let result=svp(c(leafT))-(rel/100)*svp(c(air));return Math.max(0,result)}
 function netPpm(){let r=t().res;if(r.feedPpm===''||r.sourcePpm==='')return null;return +r.feedPpm-(+r.sourcePpm)}
