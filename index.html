@@ -1,863 +1,120 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b0e">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.webmanifest">
-<title>HOODIEGHOST GROWS — Grow Room</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101311"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>HOODIEGHOST GROWS — Grow Lab</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
-:root{--bg:#090b0e;--panel:#13171d;--panel2:#1a2028;--line:#303b47;--green:#78ff3b;--green2:#c4ffa2;--purple:#a875ff;--cyan:#63e6e2;--text:#f5f7fb;--muted:#9aa7b4;--red:#ff707b;--amber:#ffc66e;--shadow:0 18px 48px #0008}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 75% -8%,#402b6338,transparent 34%),radial-gradient(ellipse at 8% 30%,#17442b2b,transparent 38%),var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif;min-height:100vh}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.app-shell{max-width:1540px;margin:0 auto;padding:18px 22px 52px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:4px 0 18px;border-bottom:1px solid #35413f}
-.brand{display:flex;align-items:center;gap:14px;min-width:0}
-.brand-logo{width:68px;height:68px;object-fit:contain;border-radius:14px;background:#0c1013;border:1px solid #425044;box-shadow:0 0 24px #78ff3b20}
-.brand-copy{min-width:0}
-.brand-name{font:900 30px/.9 'Barlow Condensed',sans-serif;letter-spacing:1.9px;text-transform:uppercase}
-.brand-name span{color:var(--green)}
-.brand-tag{margin-top:7px;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase}
-.system-state{display:flex;align-items:center;gap:10px;color:var(--green2);font:10px 'DM Mono',monospace;letter-spacing:1.1px;text-transform:uppercase}
-.state-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:blink 2s ease-in-out infinite}
-@keyframes blink{50%{opacity:.45;box-shadow:0 0 3px var(--green)}}
-.tent-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 12px}
-.tent-button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:11px 16px;background:linear-gradient(145deg,#1a2228,#0e1318);border:1px solid #35434b;border-radius:10px;color:var(--text);text-align:left;transition:.18s}
-.tent-button:hover{border-color:#78936f;transform:translateY(-1px)}
-.tent-button.active{background:linear-gradient(110deg,#243e24,#17251a);border-color:var(--green);box-shadow:0 0 0 1px #78ff3b33,0 0 22px #78ff3b18}
-.tent-button strong{display:block;font:800 20px 'Barlow Condensed';letter-spacing:1px}
-.tent-button small{display:block;margin-top:3px;color:var(--muted);font:9px 'DM Mono';letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
-.tent-index{color:var(--green);font:800 24px 'Barlow Condensed'}
-.main-nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0 17px;scrollbar-width:none}
-.main-nav::-webkit-scrollbar{display:none}
-.nav-button{flex:0 0 auto;border:1px solid #2e3942;border-radius:7px;background:#11161c;color:#aab5bf;padding:10px 13px;font-size:11px;font-weight:800;letter-spacing:.55px;text-transform:uppercase;white-space:nowrap}
-.nav-button:hover{color:#fff;border-color:#697b70}
-.nav-button.active{background:var(--green);border-color:#caffac;color:#0a1208;box-shadow:0 0 18px #78ff3b35}
-.view{display:none;animation:fadeIn .22s ease}
-.view.active{display:block}
-@keyframes fadeIn{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
-.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:12px 0 16px}
-.section-heading h1,.section-heading h2{margin:0;font:900 clamp(27px,4vw,38px)/.95 'Barlow Condensed';letter-spacing:.9px;text-transform:uppercase}
-.section-heading p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
-.eyebrow{color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:1.6px;text-transform:uppercase}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:15px;align-items:stretch}
-.hero-scene{position:relative;isolation:isolate;min-height:450px;overflow:hidden;border:1px solid #526b57;border-radius:15px;background:#101b15 center/cover no-repeat;box-shadow:var(--shadow)}
-.hero-scene:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#060b0bd9 0%,#060b0b62 43%,#060b0b20 78%,#060b0b58 100%),linear-gradient(0deg,#050806dc 0%,transparent 48%,#080b0d77 100%),repeating-linear-gradient(0deg,transparent 0 3px,#ffffff07 4px);pointer-events:none}
-.hero-scene:after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 73% 80%,#78ff3b24,transparent 45%),radial-gradient(ellipse at 92% 22%,#a875ff26,transparent 40%);pointer-events:none;animation:roomPulse 7s ease-in-out infinite alternate}
-@keyframes roomPulse{to{opacity:.45;filter:brightness(1.2)}}
-.scene-top{position:absolute;z-index:2;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.scene-title{font:900 clamp(30px,4.3vw,52px)/.88 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase;text-shadow:3px 3px 0 #050707,0 0 20px #000}
-.scene-title span{display:block;color:var(--green)}
-.scene-status{padding:8px 10px;border:1px solid #83b56c;border-radius:5px;background:#08100bd9;color:var(--green2);font:9px 'DM Mono';letter-spacing:1px;white-space:nowrap}
-.scene-mascot{position:absolute;z-index:1;left:20px;bottom:44px;width:clamp(135px,24%,245px);max-height:56%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 10px 20px #000e);pointer-events:none}
-.scene-plant{position:absolute;z-index:1;right:7%;bottom:105px;width:min(32%,260px);height:180px;background-image:url('./03-plant-stage-progression.webp');background-repeat:no-repeat;background-size:900% auto;background-position:12.5% center;filter:drop-shadow(0 8px 18px #000d);pointer-events:none}
-.scene-bottom{position:absolute;z-index:3;left:20px;right:20px;bottom:15px}
-.scene-meta{display:flex;justify-content:space-between;gap:12px;color:#c8d5cc;font:9px 'DM Mono';letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
-.scene-meta strong{color:var(--green2);font-weight:500}
-.stage-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.stage-card{min-width:0;padding:6px 6px 8px;border:1px solid #53665a;border-radius:7px;background:#0a100edb;color:#fff;text-align:center;transition:.18s}
-.stage-card:hover{border-color:#a7ff7b;transform:translateY(-2px)}
-.stage-card.active{border:1px solid var(--green);background:#152319ed;box-shadow:0 0 16px #78ff3b35}
-.stage-thumb{display:block;height:48px;margin-bottom:5px;border-radius:4px;background-image:url('./stage-art-strip.webp');background-repeat:no-repeat;background-size:400% auto;background-position:0% top}
-.stage-card b{display:block;font:800 11px 'Barlow Condensed';letter-spacing:.45px}
-.stage-card small{display:block;margin-top:2px;color:#aab7ad;font:8px 'DM Mono'}
-.hero-side{display:flex;flex-direction:column;gap:12px}
-.panel{background:linear-gradient(145deg,#1a2028,#11161c 78%);border:1px solid #303c47;border-radius:11px;padding:17px;box-shadow:0 10px 26px #0005}
-.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.panel-heading strong{font:800 18px 'Barlow Condensed';letter-spacing:.9px;text-transform:uppercase}
-.panel-heading span{color:var(--muted);font:9px 'DM Mono';letter-spacing:1px;text-transform:uppercase}
-.big-stage{margin:3px 0;color:var(--green);font:900 28px 'Barlow Condensed';text-transform:uppercase}
-.age-readout{color:var(--muted);font:10px 'DM Mono'}
-.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.stat{padding:11px;border:1px solid #2e3a44;border-radius:7px;background:#0b1116}
-.stat label{display:block;color:var(--muted);font:9px 'DM Mono';letter-spacing:1px;text-transform:uppercase}
-.stat strong{display:block;margin-top:4px;font:800 23px 'Barlow Condensed'}
-.stat small{color:#82908d;font:9px 'DM Mono'}
-.metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
-.metric{padding:13px 15px;border:1px solid #303d47;border-radius:9px;background:linear-gradient(145deg,#171e25,#0e1318)}
-.metric label{display:block;color:var(--muted);font:9px 'DM Mono';letter-spacing:1px;text-transform:uppercase}
-.metric strong{display:block;margin:4px 0;font:800 27px 'Barlow Condensed'}
-.metric small{color:#8b9a9a;font:9px 'DM Mono'}
-.metric.alert strong{color:var(--amber)}
-.content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.content-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.field-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.field{display:flex;flex-direction:column;gap:6px;min-width:0;color:#aab5bf;font-size:11px;font-weight:600}
-input,select,textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #35434d;border-radius:6px;background:#090f14;color:var(--text);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px #78ff3b1b}
-input::placeholder,textarea::placeholder{color:#627078}
-textarea{min-height:85px;resize:vertical}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
-.button{border:1px solid #4a6250;border-radius:6px;padding:10px 13px;background:#1b2a20;color:var(--green2);font-size:11px;font-weight:800;letter-spacing:.45px;text-transform:uppercase;transition:.15s}
-.button:hover{border-color:var(--green);transform:translateY(-1px)}
-.button.primary{background:var(--green);border-color:#caffae;color:#0a1208;box-shadow:0 0 14px #78ff3b1e}
-.button.secondary{background:#171e27;border-color:#3b4a59;color:#d9e3e8}
-.button.danger{background:#2a171c;border-color:#74414a;color:#ffadb3}
-.button.small{padding:7px 9px;font-size:9px}
-.notice{padding:11px 13px;border-left:3px solid var(--green);border-radius:0 6px 6px 0;background:#142119;color:#c6d7c8;font-size:11px;line-height:1.5}
-.notice.warn{border-color:var(--amber);background:#2a2115;color:#e5d1ad}
-.notice.bad{border-color:var(--red);background:#2a171b;color:#f2b9bd}
-.muted{color:var(--muted)}
-.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed #3a4650;border-radius:7px;font-size:11px}
-.data-list{display:flex;flex-direction:column;gap:8px}
-.data-row{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #303d47;border-radius:7px;background:#0c1217}
-.data-row-main{min-width:0;flex:1}
-.data-row-main strong{display:block;font-size:12px}
-.data-row-main small{display:block;margin-top:4px;color:var(--muted);font:9px 'DM Mono';line-height:1.45}
-.pill{display:inline-block;padding:4px 7px;border:1px solid #3d5d3d;border-radius:20px;color:var(--green2);font:9px 'DM Mono';white-space:nowrap}
-.table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:11px;min-width:520px}
-th,td{padding:9px 8px;border-bottom:1px solid #2b3540;text-align:left;vertical-align:middle}
-th{color:#9baab3;font:9px 'DM Mono';letter-spacing:.8px;text-transform:uppercase}
-td{color:#dce5e9}
-td input{min-width:65px;padding:7px;font-size:11px}
-.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.calendar-head strong{font:800 22px 'Barlow Condensed';letter-spacing:.8px}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.calendar-weekday{text-align:center;padding:7px 2px;color:var(--muted);font:9px 'DM Mono'}
-.calendar-day{min-height:66px;padding:7px 6px;border:1px solid #2c3944;border-radius:6px;background:#0c1217;color:var(--text);text-align:left;font-size:11px}
-.calendar-day:hover{border-color:#6c8c65}
-.calendar-day.today{border-color:var(--cyan)}
-.calendar-day.selected{background:#1b3021;border-color:var(--green);box-shadow:inset 0 0 0 1px #78ff3b55}
-.calendar-day small{display:block;margin-top:5px;color:var(--green2);font:8px 'DM Mono';line-height:1.3;overflow-wrap:anywhere}
-.calendar-day.empty-day{visibility:hidden}
-.alert-item{padding:10px 12px;margin:7px 0;border-left:3px solid var(--amber);border-radius:0 6px 6px 0;background:#2b2216;color:#e9d4b1;font-size:11px}
-.alert-item.good{border-color:var(--green);background:#132219;color:#c7dfc8}
-.trend-bars{display:flex;align-items:flex-end;gap:6px;height:95px;padding:10px 4px 0;border-bottom:1px solid #34414a}
-.trend-bar{flex:1;min-width:5px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--green),#315b36);box-shadow:0 0 9px #78ff3b24}
-.trend-label{display:flex;justify-content:space-between;margin-top:7px;color:var(--muted);font:9px 'DM Mono'}
-.footer{display:flex;justify-content:space-between;gap:12px;padding:25px 2px 0;color:#64727b;font:9px 'DM Mono';letter-spacing:.8px;text-transform:uppercase}
-@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* === APPROVED BRAND ASSET / RESPONSIVE LAYOUT PASS === */
-.app-shell{width:min(100% - 32px,1540px);max-width:1540px;margin-inline:auto}
-.topbar{min-height:112px;align-items:center;padding:10px 0 16px}
-.brand{gap:18px}
-.brand-logo{width:112px;height:112px;object-fit:contain;border-radius:12px;background:#101217;border:1px solid #5b6d55;box-shadow:0 0 30px #66ff3325}
-.brand-tag{max-width:430px;font-size:11px;line-height:1.7;letter-spacing:1.6px}
-.scene-mascot{display:none}
-.hero-scene{min-height:560px}
-.hero-scene:after{content:"";position:absolute;inset:10px;z-index:1;border:1px solid #9d5cff55;border-radius:9px;pointer-events:none}
-.scene-title{font-size:clamp(34px,4vw,54px);text-shadow:0 3px 16px #000}
-.scene-plant{right:5%;bottom:145px;width:min(44%,360px);height:205px}
-.scene-bottom{left:18px;right:18px;bottom:16px}
-.stage-thumb{height:66px;background-size:400% auto}
-.stage-card{background:linear-gradient(160deg,#111820f2,#090d11f5);border-color:#7654a0}
-.stage-card.active{border-color:#66ff33;box-shadow:0 0 18px #66ff3338}
-@media(max-width:900px){
- .app-shell{width:calc(100% - 28px);padding:14px 0 34px}
- .hero-grid{grid-template-columns:minmax(0,1fr)}
- .hero-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero-scene{min-height:520px}
- .brand-logo{width:96px;height:96px}
-}
-@media(max-width:680px){
- .app-shell{width:calc(100% - 20px);padding:10px 0 28px}
- .topbar{min-height:82px;gap:8px;padding-bottom:12px}
- .brand-logo{width:72px;height:72px}
- .brand{gap:10px}
- .brand-tag{font-size:8px;letter-spacing:.8px;max-width:220px}
- .hero-scene{min-height:470px}
- .scene-plant{right:2%;bottom:132px;width:48%;height:150px}
- .stage-thumb{height:48px}
- .hero-side{grid-template-columns:1fr}
-}
-@media(max-width:680px){.app-shell{padding:11px 11px 35px}.topbar{align-items:flex-start}.brand-logo{width:54px;height:54px}.brand-name{font-size:24px}.brand-tag{font-size:8px;letter-spacing:1px}.system-state{font-size:8px;gap:6px}.tent-strip{gap:6px;margin-top:12px}.tent-button{min-height:55px;padding:8px}.tent-button strong{font-size:16px}.tent-button small{font-size:7px;max-width:80px}.tent-index{font-size:19px}.main-nav{margin-right:-11px;gap:6px}.nav-button{padding:9px 10px;font-size:9px}.hero-scene{min-height:470px}.scene-top{left:14px;right:14px;top:16px}.scene-title{font-size:33px}.scene-status{font-size:7px;padding:6px}.scene-mascot{left:7px;bottom:130px;width:34%;max-height:38%}.scene-plant{right:3%;bottom:125px;width:38%;height:135px}.scene-bottom{left:9px;right:9px;bottom:10px}.scene-meta{font-size:7px;margin-bottom:7px}.stage-gallery{gap:4px}.stage-card{padding:4px 3px 6px}.stage-thumb{height:39px}.stage-card b{font-size:9px}.stage-card small{font-size:7px}.hero-side{grid-template-columns:1fr}.metrics-grid{gap:6px}.metric{padding:10px}.metric strong{font-size:23px}.content-grid,.content-grid.three,.field-grid,.field-grid.three{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.calendar-day{min-height:54px;padding:5px 4px;font-size:10px}.calendar-day small{font-size:7px}.footer{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-
-/* === HOODIEGHOST FINAL GRAPHIC-NOVEL INTERFACE PASS === */
-:root{
- --bg:#0c1111;--panel:#18201f;--panel2:#202a2b;--line:#43504d;
- --green:#789b63;--green2:#c3d5a8;--purple:#607f91;--cyan:#8fc5d2;
- --text:#f2eadb;--muted:#a9b2ad;--red:#dc7770;--amber:#e6b66f;
- --shadow:0 22px 56px #000b
-}
-body{
- background:
-  radial-gradient(ellipse at 82% 3%,#36546638,transparent 32%),
-  radial-gradient(ellipse at 8% 26%,#31503935,transparent 38%),
-  linear-gradient(145deg,#0b1010,#111a19 55%,#0b1113);
-}
-.brand-logo{border-color:#a8875d;box-shadow:0 0 0 3px #b98b4a18,0 0 35px #8db2c333}
-.brand-tag,.eyebrow{color:#c6b99f}
-.brand-tag{letter-spacing:1.35px}
-.brand-name span,.scene-title span{color:#e6bd79}
-.system-state{color:#c7d7c1}
-.state-dot{background:#a4c38a;box-shadow:0 0 13px #a4c38a}
-.tent-button{background:linear-gradient(145deg,#27312e,#121a1b);border-color:#48544e}
-.tent-button.active{background:linear-gradient(110deg,#344b3b,#1c2c27);border-color:#a7bd8d;box-shadow:0 0 0 1px #a7bd8d35,0 0 25px #9bb58c20}
-.tent-index{color:#e4bd7d}
-.nav-button{background:#151d1d;border-color:#46514c;color:#c2c8c1}
-.nav-button.active,.button.primary{background:#a5b887;border-color:#e1d0a7;color:#111714;box-shadow:0 0 18px #a5b88735}
-.nav-button:hover,.button:hover{border-color:#d6b47b}
-.hero-scene{
- border-color:#718b78;
- background-color:#101a17;
- box-shadow:0 24px 65px #000b,0 0 0 1px #9bb7a51a;
-}
-.hero-scene:before{
- background:
-  linear-gradient(90deg,#060c0be0 0%,#08100d8a 40%,#08100d24 78%,#08100d65 100%),
-  linear-gradient(0deg,#050a09ef 0%,transparent 54%,#08100d85 100%),
-  repeating-linear-gradient(0deg,transparent 0 3px,#ffffff08 4px);
-}
-.hero-scene:after{
- background:
-  radial-gradient(ellipse at 73% 80%,#9ebc7130,transparent 43%),
-  radial-gradient(ellipse at 92% 22%,#6faacb2c,transparent 42%);
- animation:roomPulse 8s ease-in-out infinite alternate,roomDrift 22s linear infinite;
-}
-@keyframes roomDrift{0%{background-position:0 0,0 0}50%{background-position:18px -12px,-14px 10px}100%{background-position:0 0,0 0}}
-.scene-title{color:#f1e6d2;text-shadow:2px 3px 0 #080b0a,0 0 24px #000}
-.scene-title span{text-shadow:0 0 22px #d5b27855}
-.scene-status{border-color:#9db58d;background:#0c1513e8;color:#d2dfbd}
-.scene-status:first-letter{color:#b7d59a}
-.scene-plant{
- filter:drop-shadow(0 12px 22px #000e) drop-shadow(0 0 13px #a4c38a25);
- transform-origin:50% 100%;
- animation:plantBreath 5.5s ease-in-out infinite;
-}
-@keyframes plantBreath{0%,100%{transform:translateY(0) rotate(-.3deg)}50%{transform:translateY(-5px) rotate(.35deg)}}
-.stage-card{background:linear-gradient(155deg,#18211feF,#0a1110f5);border-color:#687a6d}
-.stage-card.active{border-color:#c1d3a2;background:linear-gradient(155deg,#344735f5,#17251df5);box-shadow:0 0 20px #9bbd7735}
-.stage-card:hover{border-color:#e2c28a}
-.stage-card b{color:#f0e4d1}
-.stage-card small{color:#b6c1b8}
-.panel,.metric{background:linear-gradient(145deg,#222b2a,#121a1a 78%);border-color:#3d4d48;box-shadow:0 14px 32px #0007}
-.panel-heading strong{color:#efe5d4}
-.panel-heading span,.metric label,.stat label{color:#b2bcb4}
-.stat{background:#0e1717;border-color:#3b4a45}
-.stat strong,.metric strong{color:#e6c080}
-.big-stage{color:#b7ce9b}
-input,select,textarea{background:#0d1515;border-color:#4a5852}
-input:focus,select:focus,textarea:focus{border-color:#b4c995;box-shadow:0 0 0 2px #b4c99525}
-.button{background:#26372e;border-color:#667d65;color:#d7e3c5}
-.button.secondary{background:#1b2729;border-color:#50616a;color:#d2e0e1}
-.button.danger{background:#301e1e;border-color:#84534c;color:#f1b9aa}
-.notice{border-color:#a6c18c;background:#1d3025;color:#d8e5cd}
-.notice.warn,.alert-item{border-color:#d6a85d;background:#332a1d;color:#f0d9b3}
-.notice.bad{border-color:#d77c75;background:#321e1d;color:#f2c1b9}
-.pill{border-color:#687f64;color:#d2e0bd;background:#17241d}
-.calendar-day{background:#101919;border-color:#3c4b49}
-.calendar-day.today{border-color:#83b8c8}
-.calendar-day.selected{background:#263b30;border-color:#c1d39d}
-.calendar-day small{color:#d3bc87}
-.trend-bar{background:linear-gradient(180deg,#b6ca91,#46694d);box-shadow:0 0 9px #a7c28a25}
-.footer{color:#89968f}
-.tent-button,.nav-button,.panel,.metric,.stage-card,.button{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
-.tent-button.active{animation:tentGlow 5s ease-in-out infinite}
-@keyframes tentGlow{50%{box-shadow:0 0 0 1px #a7bd8d45,0 0 28px #9bb58c32}}
-.scene-status{animation:statusGlow 3.2s ease-in-out infinite}
-@keyframes statusGlow{50%{box-shadow:0 0 17px #a9c18b48}}
-.view.active{animation:cinematicIn .34s cubic-bezier(.2,.7,.2,1)}
-@keyframes cinematicIn{from{opacity:0;transform:translateY(9px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
-/* Add a quiet illuminated edge to the living room illustration. */
-.hero-scene{outline:1px solid #9ab6a51a;outline-offset:3px}
-.hero-scene .scene-bottom{filter:drop-shadow(0 4px 12px #000)}
-@media(max-width:680px){
- .brand-logo{border-radius:10px}
- .hero-scene{min-height:490px}
- .scene-plant{animation-duration:6.5s}
- .stage-card{border-radius:6px}
-}
-@media(prefers-reduced-motion:reduce){
- .scene-plant,.tent-button.active,.scene-status,.hero-scene:after,.view.active{animation:none!important}
-}
-
-
-/* Original mascot artwork is reused byte-for-byte from the repository asset. */
-.scene-mascot{
- display:block!important;position:absolute;z-index:2;left:4.5%;bottom:143px;
- width:min(31%,255px);height:auto;max-height:57%;object-fit:contain;
- border-radius:50%;padding:8px;
- background:radial-gradient(circle,#1c2a25eF 0%,#0c1412eF 68%,#0b1110d9 100%);
- border:1px solid #c5b17d99;
- box-shadow:0 0 0 5px #d1bd8020,0 0 32px #7ca5a044,0 14px 28px #000c;
- filter:drop-shadow(0 8px 14px #000c);
- animation:mascotFloat 6.5s ease-in-out infinite;
-}
-@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.scene-plant{right:5%;bottom:145px;width:min(36%,300px);height:200px;z-index:2}
-.scene-fan{
- position:absolute;z-index:1;top:25%;width:56px;height:56px;border-radius:50%;
- border:2px solid #9ab8b27a;background:radial-gradient(circle,#d4bd7a 0 5%,#1c2b2a 7% 17%,#0c1516 19% 100%);
- box-shadow:0 0 18px #8fb5c333,inset 0 0 12px #000;
- opacity:.8;pointer-events:none
-}
-.scene-fan:before{
- content:"";position:absolute;inset:7px;border-radius:50%;
- background:conic-gradient(from 0deg,#9fc5c2a8 0 13deg,transparent 14deg 75deg,#9fc5c2a8 76deg 90deg,transparent 91deg 165deg,#9fc5c2a8 166deg 180deg,transparent 181deg 255deg,#9fc5c2a8 256deg 270deg,transparent 271deg 359deg);
- mask:radial-gradient(circle,transparent 0 14%,#000 17% 100%);
- animation:fanRotate 2.7s linear infinite
-}
-.scene-fan:after{content:"";position:absolute;left:43%;top:43%;width:14%;height:14%;border-radius:50%;background:#e0c48a;box-shadow:0 0 9px #d4bd7a}
-.fan-left{left:4%}.fan-right{right:4%;animation-delay:-1.1s}
-@keyframes fanRotate{to{transform:rotate(360deg)}}
-.scene-airflow{
- position:absolute;z-index:1;inset:20% 0 27%;overflow:hidden;pointer-events:none;opacity:.34;
- background:repeating-linear-gradient(166deg,transparent 0 42px,#9ccbd31c 43px,#9ccbd36b 44px,transparent 46px 88px);
- mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
- animation:airflowDrift 8s linear infinite
-}
-@keyframes airflowDrift{from{background-position:0 0}to{background-position:220px 0}}
-@media(max-width:680px){
- .scene-mascot{left:2%;bottom:133px;width:31%;max-height:42%;padding:5px}
- .scene-plant{right:3%;bottom:130px;width:38%;height:145px}
- .scene-fan{width:39px;height:39px;top:24%}
- .scene-airflow{inset:23% 0 33%}
-}
-@media(prefers-reduced-motion:reduce){.scene-mascot,.scene-fan:before,.scene-airflow{animation:none!important}}
-
-
-/* HOODIEGHOST NEON LAB CORRECTION */
-:root{--bg:#141617;--panel:#1d1f21;--panel2:#242729;--line:#3a4142;--green:#66ff33;--green2:#b9ff9c;--purple:#a875ff;--cyan:#63e6e2;--text:#fff;--muted:#a2aaa6;--red:#ff707b;--amber:#ffc66e;--shadow:0 20px 56px #000b}
-body{background:radial-gradient(ellipse at 78% 4%,#66ff3318,transparent 31%),radial-gradient(ellipse at 8% 35%,#a875ff18,transparent 36%),#141617;color:#fff}
-.brand-name{font-family:Creepster,cursive;font-size:clamp(25px,3.1vw,38px);letter-spacing:1.5px;color:#fff;text-shadow:0 0 12px #66ff3340}
-.brand-name span,.tent-index,.big-stage{color:#66ff33}
-.brand-logo{border:1px solid #66ff33;box-shadow:0 0 0 2px #66ff331f,0 0 28px #66ff3335}
-.system-state{color:#b9ff9c}.state-dot{background:#66ff33;box-shadow:0 0 15px #66ff33}
-.tent-button{background:linear-gradient(145deg,#24292a,#171a1b);border-color:#3c4444;color:#fff}
-.tent-button.active{background:linear-gradient(115deg,#203421,#171f19);border-color:#66ff33;box-shadow:0 0 0 1px #66ff3345,0 0 25px #66ff3328}
-.nav-button{background:#1b1e20;border-color:#3b4243;color:#d2d7d3}
-.nav-button.active,.button.primary{background:#66ff33;border-color:#baff9c;color:#101510;box-shadow:0 0 18px #66ff3340}
-.hero-scene{border:1px solid #66ff3377;background-color:#101515;box-shadow:0 24px 65px #000c,0 0 0 1px #66ff3320,0 0 32px #66ff3312}
-.hero-scene:before{background:linear-gradient(90deg,#050808c9,#05080855 38%,#05080810 75%,#05080855),linear-gradient(0deg,#050808e8,transparent 49%,#05080855),repeating-linear-gradient(0deg,transparent 0 3px,#ffffff08 4px)}
-.hero-scene:after{background:radial-gradient(ellipse at 72% 72%,#66ff3338,transparent 42%),radial-gradient(ellipse at 90% 16%,#a875ff45,transparent 38%);animation:labPulse 4.5s ease-in-out infinite alternate,labDrift 15s linear infinite}
-@keyframes labPulse{0%{opacity:.35;filter:brightness(.85)}100%{opacity:1;filter:brightness(1.35)}}
-@keyframes labDrift{0%{background-position:0 0,0 0}50%{background-position:18px -12px,-20px 13px}100%{background-position:0 0,0 0}}
-.scene-title{font-family:Creepster,cursive;font-size:clamp(35px,4.5vw,58px);color:#fff;text-shadow:2px 3px 0 #000,0 0 18px #66ff3355}
-.scene-title span{color:#66ff33;text-shadow:0 0 22px #66ff3370}
-.scene-status{border-color:#66ff33;background:#081009ed;color:#b9ff9c;box-shadow:0 0 16px #66ff3333;animation:statusBlink 2.8s ease-in-out infinite}
-@keyframes statusBlink{50%{box-shadow:0 0 25px #66ff3370}}
-/* This was a duplicate greenhouse thumbnail, not a plant illustration. */
-.scene-plant{display:none!important}
-.scene-mascot{display:block!important;left:3.5%;bottom:145px;width:clamp(145px,25%,235px);max-height:52%;padding:7px;border-radius:50%;object-fit:contain;border:1px solid #66ff33;background:#101313;box-shadow:0 0 0 4px #66ff3325,0 0 32px #66ff3355,0 14px 28px #000d;animation:mascotHover 4.8s ease-in-out infinite}
-@keyframes mascotHover{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.scene-fan{top:30%;width:76px;height:76px;border:3px solid #a6b8ae;background:radial-gradient(circle,#66ff33 0 5%,#11191a 7% 19%,#263536 21% 100%);box-shadow:0 0 0 4px #050808a8,0 0 24px #66ff3340;opacity:.95}
-.scene-fan:before{inset:8px;border-radius:50%;background:conic-gradient(#d4e7db 0 19deg,transparent 20deg 70deg,#d4e7db 71deg 90deg,transparent 91deg 160deg,#d4e7db 161deg 180deg,transparent 181deg 250deg,#d4e7db 251deg 270deg,transparent 271deg);mask:none;filter:drop-shadow(0 0 4px #66ff3370);animation:fanRotate .72s linear infinite}
-.scene-fan:after{left:42%;top:42%;width:16%;height:16%;background:#66ff33;box-shadow:0 0 12px #66ff33}
-.fan-left{left:3%}.fan-right{right:3%}
-@keyframes fanRotate{to{transform:rotate(360deg)}}
-.scene-airflow{inset:17% 0 27%;opacity:.8;background:repeating-linear-gradient(166deg,transparent 0 29px,#66ff3310 30px,#66ff3380 31px,#66ff331c 33px,transparent 35px 65px),repeating-linear-gradient(8deg,transparent 0 47px,#a875ff10 48px,#a875ff55 49px,transparent 51px 95px);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);animation:airflowTravel 3.8s linear infinite}
-@keyframes airflowTravel{from{background-position:0 0,0 0}to{background-position:180px 0,-140px 0}}
-.stage-card{background:linear-gradient(155deg,#222729f5,#101414f8);border-color:#45504b}
-.stage-card.active{border-color:#66ff33;background:linear-gradient(155deg,#253b27f5,#141d16f5);box-shadow:0 0 20px #66ff3345}
-.panel,.metric{background:linear-gradient(145deg,#242729,#1a1d1f 78%);border-color:#3b4444;box-shadow:0 14px 32px #0007}
-.stat{background:#111516;border-color:#394342}
-.stat strong,.metric strong{color:#b9ff9c}
-input,select,textarea{background:#111516;border-color:#424c49;color:#fff}
-input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2px #66ff3328}
-.button{background:#203322;border-color:#54764a;color:#d4ffc4}
-.button.secondary{background:#202729;border-color:#4b5a5b;color:#e3eeee}
-.notice{border-color:#66ff33;background:#1a2a1c;color:#d7f2ce}
-.notice.warn,.alert-item{border-color:#ffc66e;background:#302719;color:#f1d8ae}
-.pill{border-color:#4f7947;color:#b9ff9c;background:#17251a}
-.calendar-day{background:#111718;border-color:#394443}
-.calendar-day.selected{background:#1d3422;border-color:#66ff33}
-.trend-bar{background:linear-gradient(180deg,#66ff33,#315d35);box-shadow:0 0 10px #66ff3340}
-@media(max-width:680px){.brand-name{font-size:24px}.scene-mascot{left:2%;bottom:130px;width:31%;max-height:40%;padding:4px}.scene-fan{width:48px;height:48px;top:26%}.scene-airflow{inset:20% 0 32%}}
-@media(prefers-reduced-motion:reduce){.scene-mascot,.scene-fan:before,.scene-airflow,.hero-scene:after,.scene-status{animation:none!important}}
-
-
-/* ARTWORK-FIRST LAYOUT: use the approved repository illustrations as real UI assets */
-.stage-thumb{background-image:url('./03-plant-stage-progression.webp')!important;background-size:900% auto!important;background-repeat:no-repeat!important}
-.scene-plant{
- display:block!important;right:5%;bottom:154px;width:min(39%,330px);height:220px;
- background-image:url('./03-plant-stage-progression.webp')!important;
- background-size:900% auto!important;background-repeat:no-repeat!important;
- background-position:12.5% center;filter:drop-shadow(0 12px 20px #000e) drop-shadow(0 0 18px #66ff3355);
- border:0!important;border-radius:0!important;
- animation:plantArtworkFloat 5.5s ease-in-out infinite
-}
-@keyframes plantArtworkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.art-ribbon{
- width:100%;margin:0 0 16px;padding:8px 12px;overflow:hidden;
- border:1px solid #66ff335c;border-radius:10px;
- background:linear-gradient(90deg,#101716,#1b2220 50%,#101716);
- box-shadow:inset 0 0 24px #66ff3310,0 10px 28px #0005
-}
-.art-ribbon img{display:block;width:100%;max-height:135px;object-fit:contain;object-position:center}
-.art-ribbon.compact img{max-height:105px}
-#view-plants .art-ribbon img{max-height:112px}
-#view-reservoir .art-ribbon img{max-height:115px}
-#view-environment .art-ribbon img{max-height:100px}
-#view-intelligence .art-ribbon img{max-height:100px}
-#view-calendar .art-ribbon img,#view-settings .art-ribbon img{max-height:90px}
-.scene-mascot{z-index:3}
-.scene-plant{z-index:2}
-.scene-fan{z-index:2}
-.scene-airflow{z-index:1}
-@media(max-width:680px){
- .scene-plant{right:1%;bottom:132px;width:39%;height:145px}
- .art-ribbon{padding:5px 7px;margin-bottom:11px}
- .art-ribbon img{max-height:86px}
- .art-ribbon.compact img{max-height:75px}
-}
-
-
-/* Dedicated equipment artwork dock: detailed source illustration, not CSS icon substitutes. */
-.equipment-dock{
- display:flex;align-items:center;gap:18px;margin:13px 0 14px;padding:9px 16px;
- border:1px solid #66ff3352;border-radius:10px;
- background:linear-gradient(100deg,#111716,#1b2021 50%,#111716);
- box-shadow:inset 0 0 28px #66ff330d,0 12px 30px #0005;overflow:hidden
-}
-.equipment-dock-label{flex:0 0 155px;color:#b9ff9c;font:10px 'DM Mono',monospace;letter-spacing:1.4px;line-height:1.5}
-.equipment-dock img{display:block;width:min(100%,790px);height:auto;max-height:88px;object-fit:contain;object-position:left center}
-@media(max-width:680px){.equipment-dock{gap:8px;padding:7px 9px}.equipment-dock-label{flex-basis:90px;font-size:8px}.equipment-dock img{max-height:64px}}
-
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#141617;--panel:#1d1f21;--panel2:#25292a;--edge:#3c4541;--green:#66ff33;--green-soft:#b8ff9c;--purple:#a875ff;--cyan:#6bd9df;--gold:#e9bd72;--white:#f7f8f4;--muted:#a3ada6;--red:#ff777c;--shadow:0 22px 60px #0009}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 0%,#633c8d24,transparent 34%),radial-gradient(ellipse at 8% 30%,#3a7c3a18,transparent 35%),var(--bg);color:var(--white);font:14px Inter,system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.shell{max-width:1600px;margin:auto;padding:18px 22px 60px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:6px 0 17px;border-bottom:1px solid #39413d}.brand{display:flex;align-items:center;gap:16px;min-width:0}.brand img{width:94px;height:94px;object-fit:cover;border-radius:17px;border:1px solid var(--green);box-shadow:0 0 0 4px #66ff3318,0 0 32px #66ff3330}.brand-title{font:900 clamp(27px,4vw,42px)/.9 'Barlow Condensed',sans-serif;letter-spacing:2px}.brand-title span{color:var(--green)}.brand-sub{margin-top:8px;color:#aeb8af;font:10px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase}.live{display:flex;align-items:center;gap:9px;color:var(--green-soft);font:10px 'DM Mono',monospace;letter-spacing:1.5px}.live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);animation:blink 2s infinite}@keyframes blink{50%{opacity:.35;box-shadow:0 0 3px var(--green)}}
+.tents{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 13px}.tent{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:14px 17px;border:1px solid var(--edge);border-radius:9px;background:linear-gradient(130deg,#252b28,#171b1b);color:var(--white);min-height:68px;transition:.2s}.tent.active{border-color:var(--green);background:linear-gradient(120deg,#233c26,#1b2420);box-shadow:0 0 0 1px #66ff3333,0 0 24px #66ff3318}.tent b{display:block;font:800 22px 'Barlow Condensed';letter-spacing:1px}.tent small{display:block;margin-top:4px;color:var(--muted);font:9px 'DM Mono';letter-spacing:1px}.tent strong{font:800 28px 'Barlow Condensed';color:var(--gold)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;scrollbar-width:thin;scrollbar-color:#52634d transparent}.nav button{flex:0 0 auto;border:1px solid #414a45;border-radius:7px;background:#1b2020;color:#c5ccc6;padding:11px 14px;font:700 12px 'Barlow Condensed';letter-spacing:.8px;text-transform:uppercase;white-space:nowrap}.nav button.active{background:var(--green);border-color:#c4ffad;color:#101610;box-shadow:0 0 18px #66ff3330}.view{display:none;animation:enter .3s ease}.view.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:9px 0 15px}.heading h1{margin:0;font:800 29px 'Barlow Condensed';letter-spacing:.7px}.heading p{margin:4px 0 0;color:var(--muted);font-size:12px}.tag{border:1px solid #53684d;color:var(--green-soft);background:#1a281c;padding:6px 9px;border-radius:5px;font:9px 'DM Mono';letter-spacing:1px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:535px;border:1px solid #7e9a69;border-radius:15px;background:#101513 url('./02-grow-room-tent-background.webp') left center/200% 100% no-repeat;box-shadow:var(--shadow),0 0 0 3px #66ff3310,0 0 30px #66ff3315}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050907d9 0%,#060b08a0 37%,#060b0825 70%,#060b0870 100%),linear-gradient(0deg,#050907ed,transparent 42%,#05090745)}.hero:after{content:"";position:absolute;inset:-15%;z-index:-1;background:radial-gradient(ellipse at 72% 70%,#66ff3340,transparent 42%),radial-gradient(ellipse at 85% 20%,#a875ff50,transparent 40%);animation:neonBreath 5s ease-in-out infinite alternate;pointer-events:none}@keyframes neonBreath{from{opacity:.45;transform:scale(.98)}to{opacity:1;transform:scale(1.03)}}
+.hero-head{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;padding:23px 25px}.kicker{font:10px 'DM Mono';letter-spacing:2px;color:#d1d8cd;text-transform:uppercase}.hero-title{margin:8px 0 0;font:900 clamp(42px,6vw,72px)/.85 'Barlow Condensed';letter-spacing:1px;text-shadow:0 4px 0 #090b09,0 0 22px #000}.hero-title span{display:block;color:var(--green);text-shadow:0 0 25px #66ff3370}.online{border:1px solid var(--green);background:#09120ce8;color:#c8ffb3;padding:9px 12px;border-radius:5px;font:9px 'DM Mono';letter-spacing:1px;box-shadow:0 0 17px #66ff3335}
+.mascot{position:absolute;z-index:4;left:3.5%;bottom:105px;width:clamp(145px,22%,245px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid var(--green);box-shadow:0 0 0 5px #66ff3322,0 0 34px #66ff3366,0 15px 35px #000c;animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
+.fan{position:absolute;z-index:2;top:29%;width:72px;height:72px;border:3px solid #b6c4bb;border-radius:50%;background:radial-gradient(circle,#66ff33 0 6%,#111918 8% 18%,#2d3935 20% 100%);box-shadow:0 0 0 4px #050907aa,0 0 24px #66ff3350}.fan:before{content:"";position:absolute;inset:8px;border-radius:50%;background:conic-gradient(#d9e9dc 0 22deg,transparent 23deg 67deg,#d9e9dc 68deg 90deg,transparent 91deg 157deg,#d9e9dc 158deg 180deg,transparent 181deg 247deg,#d9e9dc 248deg 270deg,transparent 271deg);animation:spin .8s linear infinite}.fan:after{content:"";position:absolute;inset:41%;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}@keyframes spin{to{transform:rotate(360deg)}}.fan.left{left:3%}.fan.right{right:3%}
+.air{position:absolute;z-index:1;inset:18% 0 23%;pointer-events:none;opacity:.8;background:repeating-linear-gradient(165deg,transparent 0 28px,#66ff3310 29px,#66ff3390 30px,#66ff3314 32px,transparent 34px 65px),repeating-linear-gradient(8deg,transparent 0 49px,#a875ff12 50px,#a875ff65 51px,transparent 53px 96px);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);animation:flow 4s linear infinite}@keyframes flow{to{background-position:190px 0,-150px 0}}
+.hero-foot{position:absolute;z-index:5;left:20px;right:20px;bottom:15px}.stage-line{display:flex;justify-content:space-between;gap:10px;color:#e1e8df;font:9px 'DM Mono';letter-spacing:1px;margin-bottom:8px}.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stage{padding:7px;border:1px solid #73866e;border-radius:8px;background:#111a16dc;color:white;text-align:center}.stage.active{border-color:var(--green);background:#243b26ed;box-shadow:0 0 17px #66ff3330}.stage img{width:100%;height:68px;object-fit:cover;object-position:center 53%;border-radius:4px;display:block}.stage b{display:block;margin-top:5px;font:800 13px 'Barlow Condensed';letter-spacing:.5px}.stage small{display:block;color:#b9c5b9;font:8px 'DM Mono';margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px;margin-top:14px}.card{background:linear-gradient(145deg,#252a29,#1b1f20 75%);border:1px solid #3b4641;border-radius:11px;padding:16px;box-shadow:0 12px 28px #0005;min-width:0}.card h2,.card h3{margin:0 0 12px;font:800 20px 'Barlow Condensed';letter-spacing:.7px}.card h3{font-size:17px}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.metric{background:#111717;border:1px solid #3b4942;border-radius:8px;padding:12px;min-height:83px}.metric label{display:block;color:#aab6ad;font:9px 'DM Mono';letter-spacing:1px;text-transform:uppercase}.metric strong{display:block;margin-top:7px;color:var(--green-soft);font:800 25px 'Barlow Condensed'}.metric small{display:block;color:#89958c;font:9px 'DM Mono';margin-top:4px}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:block;color:#c3ccc4;font:10px 'DM Mono';letter-spacing:.4px}.field input,.field select,.field textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;background:#101616;border:1px solid #45524a;border-radius:6px;color:white;min-width:0}.field textarea{min-height:92px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 2px #66ff3320}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{border:1px solid #657e5c;border-radius:6px;background:#233724;color:#dcffd0;padding:10px 13px;font:700 12px 'Barlow Condensed';letter-spacing:.6px}.btn.primary{background:var(--green);color:#101710;border-color:#c4ffad}.btn.alt{background:#20292a;border-color:#536265;color:#e1e9e6}.btn.danger{background:#351e20;border-color:#8e4d50;color:#ffc7c9}.btn:active{transform:translateY(1px)}
+.notice{padding:11px 13px;border-left:3px solid var(--green);border-radius:5px;background:#1c3020;color:#d7ebd1;font-size:11px;line-height:1.5}.notice.warn{border-color:var(--gold);background:#302819;color:#f4dfb9}.notice.bad{border-color:var(--red);background:#321d20;color:#ffd0d2}.muted{color:var(--muted);font-size:11px;line-height:1.5}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px;font-size:11px}th,td{padding:10px 9px;border-bottom:1px solid #39433e;text-align:left}th{color:#b9c6ba;font:9px 'DM Mono';letter-spacing:.6px;text-transform:uppercase}td{color:#e0e6df}.empty{padding:18px;color:#9da99f;font-size:12px;text-align:center;border:1px dashed #48534c;border-radius:7px}.row-list{display:grid;gap:8px}.row-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 11px;background:#121918;border:1px solid #37433c;border-radius:7px}.row-item strong{display:block;font-size:12px}.row-item small{display:block;margin-top:4px;color:#a4afa6;font:9px 'DM Mono'}.row-item button{flex:0 0 auto}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dayname{text-align:center;color:#aeb9ae;font:9px 'DM Mono';padding:5px 0}.day{min-height:48px;border:1px solid #3a4640;border-radius:5px;background:#121918;color:white;padding:6px;text-align:left;font:11px 'DM Mono'}.day.today{border-color:var(--cyan)}.day.selected{background:#28422a;border-color:var(--green)}.day.has:after{content:"•";display:block;color:var(--green);font-size:17px;line-height:10px}
+.art-banner{width:100%;max-height:130px;object-fit:contain;display:block;margin:0 auto 12px;background:#111716;border:1px solid #465746;border-radius:8px;padding:7px}
+.footer{display:flex;justify-content:space-between;gap:12px;margin-top:25px;color:#77837a;font:9px 'DM Mono';letter-spacing:1px;text-transform:uppercase}
+@media(max-width:900px){.span-3,.span-4{grid-column:span 6}.hero{min-height:515px}.hero-title{font-size:54px}}
+@media(max-width:620px){.shell{padding:12px 12px 45px}.brand img{width:68px;height:68px}.brand{gap:10px}.brand-title{font-size:27px}.brand-sub{font-size:8px;letter-spacing:1px}.live{font-size:8px}.tents{gap:6px}.tent{padding:10px;min-height:60px}.tent b{font-size:17px}.tent strong{font-size:22px}.nav button{padding:10px 11px}.heading{align-items:flex-start}.heading h1{font-size:25px}.hero{min-height:490px;background-size:auto 100%;background-position:42% center}.hero-head{padding:16px}.hero-title{font-size:43px}.online{font-size:8px;padding:7px}.mascot{width:31%;left:3%;bottom:113px}.fan{width:49px;height:49px;top:28%}.hero-foot{left:9px;right:9px;bottom:9px}.stages{gap:5px}.stage{padding:5px}.stage img{height:48px}.stage b{font-size:11px}.stage small{font-size:7px}.grid{gap:9px}.card{padding:12px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.metric-grid{grid-template-columns:repeat(2,1fr)}.field-grid{grid-template-columns:1fr}.footer{font-size:8px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
-<div class="app-shell">
-<header class="topbar">
- <div class="brand"><img class="brand-logo" src="./hoodieghost-logo.jpg" alt="Original HoodieGhost Grows character and lettering"><div class="brand-copy"><div class="brand-name">HOODIEGHOST <span>GROWS</span></div><div class="brand-tag">Original character · Original artwork · Grow room command interface</div></div></div>
- <div class="system-state"><span class="state-dot"></span><span>Local grow system</span></div>
-</header>
-<div class="tent-strip" id="tentStrip">
- <button class="tent-button active" data-tent="0"><span><strong>TENT 01</strong><small id="tentStage0">Seed / Germination</small></span><span class="tent-index">01</span></button>
- <button class="tent-button" data-tent="1"><span><strong>TENT 02</strong><small id="tentStage1">Seed / Germination</small></span><span class="tent-index">02</span></button>
- <button class="tent-button" data-tent="2"><span><strong>TENT 03</strong><small id="tentStage2">Seed / Germination</small></span><span class="tent-index">03</span></button>
-</div>
-<nav class="main-nav" aria-label="Main navigation">
- <button class="nav-button active" data-view="overview">Overview</button>
- <button class="nav-button" data-view="plants">Plants & profile</button>
- <button class="nav-button" data-view="environment">Environment</button>
- <button class="nav-button" data-view="reservoir">Reservoir & feed</button>
- <button class="nav-button" data-view="journal">Grow journal</button>
- <button class="nav-button" data-view="calendar">Calendar</button>
- <button class="nav-button" data-view="intelligence">Grow intelligence</button>
- <button class="nav-button" data-view="settings">Settings & backup</button>
-</nav>
-<main>
+<body><main class="shell">
+<header class="masthead"><div class="brand"><img src="./hoodieghost-logo.jpg" alt="Original HoodieGhost character and logo"><div><div class="brand-title">HOODIEGHOST <span>GROWS</span></div><div class="brand-sub">Independent grow room command system</div></div></div><div class="live"><i></i> LOCAL SYSTEM ONLINE</div></header>
+<section class="tents" aria-label="Select grow tent"><button class="tent active" data-tent="0"><span><b>TENT 01</b><small id="tentStage0">SEED / GERMINATION</small></span><strong>01</strong></button><button class="tent" data-tent="1"><span><b>TENT 02</b><small id="tentStage1">SEED / GERMINATION</small></span><strong>02</strong></button><button class="tent" data-tent="2"><span><b>TENT 03</b><small id="tentStage2">SEED / GERMINATION</small></span><strong>03</strong></button></section>
+<nav class="nav" id="nav"><button class="active" data-view="overview">Command Deck</button><button data-view="plants">Plants & Profile</button><button data-view="environment">Environment</button><button data-view="reservoir">Reservoir</button><button data-view="feed">Feed Lab</button><button data-view="equipment">Equipment</button><button data-view="journal">Grow Journal</button><button data-view="calendar">Calendar</button><button data-view="intelligence">Intelligence</button><button data-view="reports">Reports</button><button data-view="assistant">Grow Bot</button><button data-view="settings">Settings & Backup</button></nav>
 <section class="view active" id="view-overview">
- <div class="hero-grid">
-  <div class="hero-scene" id="heroScene">
-   <div class="scene-top"><div><div class="eyebrow">Live grow bay / <span id="sceneTentName">Tent 01</span></div><div class="scene-title">YOUR GROW.<span>YOUR CONTROL.</span></div></div><div class="scene-status">● SYSTEM ONLINE</div></div>
-   <img class="scene-mascot" src="./hoodieghost-logo.jpg" alt="Original HoodieGhost Grows character and lettering">
-   <span class="scene-fan fan-left" aria-hidden="true"></span><span class="scene-fan fan-right" aria-hidden="true"></span>
-   <span class="scene-airflow" aria-hidden="true"></span>
-   <div class="scene-plant" id="scenePlant" aria-hidden="true"></div>
-   <div class="scene-bottom"><div class="scene-meta"><span>Current stage <strong id="sceneStage">Seed / Germination</strong></span><span id="scenePlantCount">00 PLANTS</span></div>
-    <div class="stage-gallery" aria-label="Quick growth stage selection">
-     <button class="stage-card active" data-artstage="Seedling"><span class="stage-thumb" style="background-position:12.5% center"></span><b>SEEDLING</b><small>Early growth</small></button>
-     <button class="stage-card" data-artstage="Vegetative"><span class="stage-thumb" style="background-position:37.5% center"></span><b>VEGETATIVE</b><small>Leaf growth</small></button>
-     <button class="stage-card" data-artstage="Flowering"><span class="stage-thumb" style="background-position:62.5% center"></span><b>FLOWERING</b><small>Bloom stage</small></button>
-     <button class="stage-card" data-artstage="Harvest & Drying"><span class="stage-thumb" style="background-position:100% center"></span><b>HARVEST</b><small>Finish & dry</small></button>
-    </div>
-   </div>
-  </div>
-  <aside class="hero-side">
-   <div class="panel"><div class="panel-heading"><strong>Grow profile</strong><span id="overviewType">PHOTOPERIOD</span></div><div class="big-stage" id="overviewStage">Seed / Germination</div><div class="age-readout" id="overviewAge">Age not started</div><div class="stat-grid" style="margin-top:14px"><div class="stat"><label>Plant count</label><strong id="overviewCount">0</strong><small>Selected tent</small></div><div class="stat"><label>Grow day</label><strong id="overviewDay">—</strong><small>From start date</small></div></div></div>
-   <div class="panel"><div class="panel-heading"><strong>Reservoir snapshot</strong><span>LIVE DATA</span></div><div class="stat-grid"><div class="stat"><label>Volume</label><strong id="dashReservoir">—</strong><small id="dashWater">Water source not set</small></div><div class="stat"><label>Net feed</label><strong id="dashNetPpm">—</strong><small>Feed minus source PPM</small></div><div class="stat"><label>Reservoir pH</label><strong id="dashPh">—</strong><small>Last saved reading</small></div><div class="stat"><label>Feed logs</label><strong id="dashFeedCount">0</strong><small id="dashLastFeed">No feed logged</small></div></div></div>
-  </aside>
- </div>
- <div class="equipment-dock" aria-label="Illustrated grow-room equipment"><div class="equipment-dock-label">HOODIEGHOST LAB / EQUIPMENT BAY</div><img src="./05-grow-equipment.webp" alt="Illustrated circulation fans, filtration, LED lighting and environmental equipment"></div>
- <div class="metrics-grid">
-  <div class="metric"><label>Air temperature</label><strong id="metricTemp">—</strong><small>Degrees Fahrenheit</small></div>
-  <div class="metric"><label>Relative humidity</label><strong id="metricRh">—</strong><small>Room humidity</small></div>
-  <div class="metric"><label>Leaf VPD</label><strong id="metricVpd">—</strong><small>Calculated kPa</small></div>
-  <div class="metric"><label>Net nutrient strength</label><strong id="metricPpm">—</strong><small>PPM above source water</small></div>
- </div>
- <div class="content-grid">
-  <div class="panel"><div class="panel-heading"><strong>Grow status</strong><span>SELECTED TENT</span></div><div id="overviewAlert" class="notice">Add your grow profile and readings to begin.</div><div style="margin-top:13px"><div class="eyebrow">Plant lineup</div><div id="plantLineup" class="actions"><span class="muted">No plants added yet.</span></div></div></div>
-  <div class="panel"><div class="panel-heading"><strong>Latest activity</strong><span>GROW JOURNAL</span></div><div id="latestActivity" class="muted">Your grow journal is ready.</div><div class="actions"><button class="button secondary" data-go="journal">Open journal</button><button class="button secondary" data-go="calendar">View calendar</button></div></div>
- </div>
+<div class="hero" id="hero"><div class="air"></div><div class="fan left"></div><div class="fan right"></div><div class="hero-head"><div><div class="kicker">Live grow bay / <span id="heroTent">Tent 01</span></div><h1 class="hero-title">YOUR GROW.<span>YOUR CONTROL.</span></h1></div><div class="online">● SYSTEM ONLINE</div></div><img class="mascot" src="./hoodieghost-logo.jpg" alt="HoodieGhost original logo character"><div class="hero-foot"><div class="stage-line"><span>CURRENT STAGE · <b id="heroStage">SEED / GERMINATION</b></span><span id="heroPlants">00 PLANTS</span></div><div class="stages"><button class="stage active" data-stage="Seedling"><img src="./03-plant-stage-progression.webp" style="object-position:12.5% center" alt=""><b>SEEDLING</b><small>Early growth</small></button><button class="stage" data-stage="Vegetative"><img src="./03-plant-stage-progression.webp" style="object-position:37.5% center" alt=""><b>VEGETATIVE</b><small>Leaf growth</small></button><button class="stage" data-stage="Early Flower"><img src="./03-plant-stage-progression.webp" style="object-position:62.5% center" alt=""><b>FLOWERING</b><small>Bloom stage</small></button><button class="stage" data-stage="Harvest"><img src="./03-plant-stage-progression.webp" style="object-position:100% center" alt=""><b>HARVEST</b><small>Finish & dry</small></button></div></div></div>
+<div class="grid"><div class="card span-3"><h3>GROW PROFILE</h3><div class="metric-grid" style="grid-template-columns:1fr 1fr"><div class="metric"><label>Grow day</label><strong id="mDay">—</strong><small>From start date</small></div><div class="metric"><label>Plant count</label><strong id="mPlants">0</strong><small>Selected tent</small></div></div></div><div class="card span-3"><h3>RESERVOIR SNAPSHOT</h3><div class="metric-grid" style="grid-template-columns:1fr 1fr"><div class="metric"><label>Volume</label><strong id="mVolume">—</strong><small id="mSource">Water source</small></div><div class="metric"><label>Net feed</label><strong id="mNet">—</strong><small>PPM above source</small></div></div></div><div class="card span-3"><h3>ENVIRONMENT</h3><div class="metric-grid" style="grid-template-columns:1fr 1fr"><div class="metric"><label>Air temp</label><strong id="mTemp">—</strong><small>°F</small></div><div class="metric"><label>Humidity</label><strong id="mRh">—</strong><small>Relative humidity</small></div></div></div><div class="card span-3"><h3>LEAF VPD</h3><div class="metric"><label>Calculated VPD</label><strong id="mVpd">—</strong><small>kPa · leaf offset −2°</small></div><div id="overviewAlerts" class="muted" style="margin-top:10px">No active alerts.</div></div>
+<div class="card span-6"><h3>GROW STATUS</h3><div id="growStatus" class="notice">Add a start date to activate the age tracker.</div><h3 style="margin-top:17px">PLANT LINEUP</h3><div id="plantLineup" class="row-list"></div></div><div class="card span-6"><h3>LATEST ACTIVITY</h3><div id="latestActivity" class="row-list"></div><div class="actions"><button class="btn alt" data-go="journal">OPEN JOURNAL</button><button class="btn alt" data-go="calendar">VIEW CALENDAR</button></div></div></div>
 </section>
-
-<section class="view" id="view-plants">
- <div class="section-heading"><div><h1>Plants & grow profile</h1><p>Manage the selected tent, individual plants, start dates, grow type and medium.</p></div>
- <span class="pill" id="plantTentTag">TENT 01</span></div>
- <div class="art-ribbon"><img src="./03-plant-stage-progression.webp" alt="Illustrated plant growth stages"></div>
- <div class="content-grid">
-  <div class="panel"><div class="panel-heading"><strong>Tent grow profile</strong><span>ONE PROFILE PER TENT</span></div>
-   <form id="profileForm">
-    <div class="field-grid">
-     <label class="field">Grow type<select id="growType"><option>Photoperiod</option><option>Autoflower</option><option>Mixed</option></select></label>
-     <label class="field">Growth stage<select id="stage"><option>Seed / Germination</option><option>Seedling</option><option>Vegetative</option><option>Early Flower</option><option>Mid Flower</option><option>Late Flower</option><option>Harvest</option></select></label>
-     <label class="field">Tent start date<input id="startDate" type="date"></label>
-     <label class="field">Growing medium<select id="medium"><option>Coco</option><option>Soil</option><option>Living Soil</option><option>Soilless Mix</option><option>Rockwool</option><option>Clay Pebbles / Hydroton</option><option>DWC</option><option>Other</option></select></label>
-    </div>
-    <div class="actions"><button class="button primary" type="submit">Save grow profile</button><span class="muted" id="ageReadout">Age not started</span></div>
-   </form>
-  </div>
-  <div class="panel"><div class="panel-heading"><strong>Add individual plant</strong><span>SELECTED TENT</span></div>
-   <form id="plantForm">
-    <div class="field-grid"><label class="field">Plant name<input id="plantName" required placeholder="Plant 01"></label><label class="field">Strain<input id="plantStrain" placeholder="Strain name"></label><label class="field">Plant start date<input id="plantDate" type="date"></label><label class="field">Plant stage<select id="plantStage"><option>Seed / Germination</option><option>Seedling</option><option>Vegetative</option><option>Early Flower</option><option>Mid Flower</option><option>Late Flower</option><option>Harvest</option></select></label></div>
-    <div class="actions"><button class="button primary" type="submit">Add plant</button></div>
-   </form>
-  </div>
- </div>
- <div class="panel" style="margin-top:13px"><div class="panel-heading"><strong>Plant inventory</strong><span id="plantInventoryCount">0 RECORDS</span></div><div id="plantInventory" class="data-list"><div class="empty">No plants added yet.</div></div></div>
- <div class="panel" style="margin-top:13px"><div class="panel-heading"><strong>Stage reference</strong><span>DETAILED GROW TIMELINE</span></div><div class="notice">Use the stage selector to track progress. Monitoring targets in Grow Intelligence are editable for each stage; blank limits are not graded.</div><div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Stage</th><th>Tracking focus</th><th>Age</th></tr></thead><tbody><tr><td>Seed / Germination</td><td>Record the start and emergence</td><td>Day tracker</td></tr><tr><td>Seedling</td><td>Track early plant development</td><td>Day tracker</td></tr><tr><td>Vegetative</td><td>Track canopy and environment</td><td>Day tracker</td></tr><tr><td>Early Flower</td><td>Track transition and readings</td><td>Day tracker</td></tr><tr><td>Mid Flower</td><td>Track consistency and feed logs</td><td>Day tracker</td></tr><tr><td>Late Flower</td><td>Track environment and observations</td><td>Day tracker</td></tr><tr><td>Harvest</td><td>Record harvest and drying notes</td><td>Day tracker</td></tr></tbody></table></div></div>
-</section>
-
-<section class="view" id="view-environment">
- <div class="section-heading"><div><h1>Environment control</h1><p>Manual room readings, leaf-temperature offset, VPD calculation and history.</p></div>
- <span class="pill">MANUAL READINGS</span></div>
- 
- 
- <div class="art-ribbon compact"><img src="./07-environment-and-root-zone-art.webp" alt="Illustrated leaf and root-zone environmental art"></div>
- <div class="content-grid">
-  <div class="panel"><div class="panel-heading"><strong>Room readings</strong><span>SELECTED TENT</span></div>
-   <form id="environmentForm"><div class="field-grid"><label class="field">Air temperature (°F)<input id="airTemp" type="number" step=".1" placeholder="78"></label><label class="field">Relative humidity (%)<input id="humidity" type="number" step=".1" min="0" max="100" placeholder="60"></label><label class="field">Leaf temperature (°F)<input id="leafTemp" type="number" step=".1" placeholder="Auto from offset"></label><label class="field">Leaf temperature offset (°F)<input id="leafOffset" type="number" step=".1" value="-2"></label></div><div class="actions"><button class="button primary" type="submit">Save environment reading</button></div></form>
-  </div>
-  <div class="panel"><div class="panel-heading"><strong>Leaf VPD engine</strong><span>LIVE CALCULATION</span></div><div class="big-stage" id="vpdLarge">— kPa</div><div class="muted" id="vpdExplain">Enter temperature and humidity to calculate leaf VPD.</div><div class="notice" style="margin-top:13px">Uses leaf temperature (measured or air temperature plus the saved offset) for saturation vapor pressure, then subtracts actual air vapor pressure.</div></div>
- </div>
- <div class="panel" style="margin-top:13px"><div class="panel-heading"><strong>Environment history</strong><span>NEWEST FIRST</span></div><div id="environmentHistory" class="empty">No readings saved yet.</div></div>
- <div class="content-grid" style="margin-top:13px">
-  <div class="panel"><div class="panel-heading"><strong>VPD trend</strong><span>RECENT READINGS</span></div><div id="vpdTrend" class="trend-bars"></div><div class="trend-label"><span>Older</span><span>Latest</span></div></div>
-  <div class="panel"><div class="panel-heading"><strong>Reference offset</strong><span>GLOBAL DEFAULT</span></div><label class="field">Default leaf temperature offset (°F)<input id="settingOffset" type="number" step=".1" value="-2"></label><div class="actions"><button class="button secondary" id="saveOffset" type="button">Save default offset</button></div><p class="muted">Each tent retains its own current environment offset; this setting updates the selected tent and the shared default.</p></div>
- </div>
-</section>
-
-<section class="view" id="view-reservoir">
- <div class="section-heading"><div><h1>Reservoir & feed lab</h1><p>Water source, reservoir volume, source PPM, feed strength, mixing and runoff history.</p></div>
- <span class="pill">WATER + NUTRIENTS</span></div>
- 
- 
- <div class="art-ribbon"><img src="./04-reservoir-and-nutrient-system.webp" alt="Illustrated reservoir and nutrient system"></div>
- <div class="content-grid">
-  <div class="panel"><div class="panel-heading"><strong>Reservoir setup</strong><span>SELECTED TENT</span></div>
-   <form id="reservoirForm"><div class="field-grid"><label class="field">Reservoir volume<input id="resVolume" type="number" step=".1" placeholder="5"></label><label class="field">Volume unit<select id="resUnit"><option>Gallons</option><option>Liters</option></select></label><label class="field">Water source<select id="waterSource"><option>RO</option><option>Tap</option></select></label><label class="field">Source-water PPM<input id="sourcePpm" type="number" step="1" placeholder="0"></label><label class="field">Feed PPM<input id="feedPpm" type="number" step="1" placeholder="700"></label><label class="field">Reservoir pH<input id="feedPh" type="number" step=".01" placeholder="5.8"></label></div><div class="actions"><button class="button primary" type="submit">Save reservoir</button></div></form><div id="reservoirHistory" style="margin-top:13px"></div>
-  </div>
-  <div class="panel"><div class="panel-heading"><strong>Net feed strength</strong><span>CALCULATED</span></div><div class="big-stage" id="netPpm">— ppm</div><div class="muted">Feed PPM minus source-water PPM</div><div class="stat-grid" style="margin-top:14px"><div class="stat"><label>Water source</label><strong id="waterLabel">—</strong></div><div class="stat"><label>Volume</label><strong id="volumeLabel">—</strong></div></div></div>
- </div>
- <div class="content-grid" style="margin-top:13px">
-  <div class="panel"><div class="panel-heading"><strong>Nutrient calculator</strong><span>LABEL RATE INPUTS</span></div>
-   <div class="field-grid"><label class="field">Base system<select id="baseSystem"><option value="1">1-part base</option><option value="3">3-part base</option></select></label><label class="field">Reservoir volume<input id="mixVolume" type="number" step=".1" placeholder="5"></label><label class="field">Volume unit<select id="mixUnit"><option value="gal">Gallons</option><option value="L">Liters</option></select></label><label class="field">Base rate (ml per gallon)<input id="baseRate" type="number" step=".1" placeholder="5"></label></div>
-   <div class="field-grid three" id="threePart" style="display:none;margin-top:10px"><label class="field">Part A (ml/gal)<input id="partA" type="number" step=".1"></label><label class="field">Part B (ml/gal)<input id="partB" type="number" step=".1"></label><label class="field">Part C (ml/gal)<input id="partC" type="number" step=".1"></label></div>
-   <label class="field" style="margin-top:10px">Additives (one per line: name: ml per gallon)<textarea id="additives" placeholder="Cal-Mag: 2&#10;Silica: 1"></textarea></label>
-   <div class="actions"><button class="button primary" id="calculateMix" type="button">Calculate mix</button></div><div class="notice" id="mixResult" style="margin-top:12px">Enter reservoir volume and label rates to calculate product amounts.</div>
-  </div>
-  <div class="panel"><div class="panel-heading"><strong>Save nutrient recipe</strong><span>SELECTED TENT</span></div><label class="field">Recipe name<input id="recipeName" placeholder="Weekly base mix"></label><label class="field" style="margin-top:10px">Mix notes<textarea id="recipeNotes" placeholder="Product order, observations, EC..."></textarea></label><div class="actions"><button class="button secondary" id="saveRecipe" type="button">Save calculated recipe</button></div><div id="recipeHistory" class="data-list" style="margin-top:12px"></div></div>
- </div>
- <div class="panel" style="margin-top:13px"><div class="panel-heading"><strong>Feed & runoff log</strong><span>RECORD EACH EVENT</span></div>
-  <form id="feedForm"><div class="field-grid three"><label class="field">Feed input PPM<input id="logFeed" type="number" step="1" placeholder="Use saved feed PPM"></label><label class="field">Runoff PPM<input id="runoffPpm" type="number" step="1" placeholder="900"></label><label class="field">Runoff pH<input id="runoffPh" type="number" step=".01" placeholder="5.9"></label><label class="field">Feed date<input id="feedDate" type="date"></label></div><label class="field" style="margin-top:10px">Notes<input id="feedNotes" placeholder="Volume, observations, nutrient mix..."></label><div class="actions"><button class="button primary" type="submit">Save feed / runoff log</button></div></form>
-  <div id="feedHistory" style="margin-top:14px" class="empty">No feed events recorded.</div>
- </div>
-</section>
-
-<section class="view" id="view-journal">
- <div class="section-heading"><div><h1>Grow journal</h1><p>Keep dated observations and a searchable-feeling history for each tent.</p></div><span class="pill" id="journalTentTag">TENT 01</span></div>
- <div class="content-grid">
-  <div class="panel"><div class="panel-heading"><strong>New journal entry</strong><span>SELECTED TENT</span></div>
-   <form id="journalForm"><div class="field-grid"><label class="field">Entry type<select id="entryType"><option>General note</option><option>Watering</option><option>Training</option><option>Transplant</option><option>Inspection</option><option>Harvest</option><option>Other</option></select></label><label class="field">Entry date<input id="entryDate" type="date"></label></div><label class="field" style="margin-top:10px">Journal entry<textarea id="entryText" required placeholder="What happened in the grow today?"></textarea></label><div class="actions"><button class="button primary" type="submit">Save journal entry</button></div></form>
-  </div>
-  <div class="panel"><div class="panel-heading"><strong>Latest activity</strong><span>SELECTED TENT</span></div><div id="journalSummary" class="muted">No journal activity yet.</div><div class="notice" style="margin-top:13px">Journal entries are stored separately for each tent and are included in exported backups.</div></div>
- </div>
- <div class="panel" style="margin-top:13px"><div class="panel-heading"><strong>Journal history</strong><span>NEWEST FIRST</span></div><div id="journalEntries" class="data-list"><div class="empty">No journal entries yet.</div></div></div>
-</section>
-
-<section class="view" id="view-calendar">
- <div class="section-heading"><div><h1>Grow calendar</h1><p>Select a day to revisit grow activity, feed logs, environment readings and journal entries.</p></div>
- <span class="pill" id="calendarTentTag">TENT 01</span></div>
- <div class="art-ribbon compact"><img src="./08-brand-smoke-and-accents.webp" alt="HoodieGhost brand smoke and visual accents"></div>
- <div class="content-grid">
-  <div class="panel"><div class="calendar-head"><button class="button secondary small" id="prevMonth" type="button">← Previous</button><strong id="monthLabel">Month Year</strong><button class="button secondary small" id="nextMonth" type="button">Next →</button></div><div class="calendar-grid" id="calendarGrid"></div></div>
-  <div class="panel"><div class="panel-heading"><strong>Selected day</strong><span id="selectedDateLabel">—</span></div><div id="selectedDayActivity" class="empty">Choose a date to view activity.</div><div class="actions"><button class="button secondary" id="useDateStart" type="button">Use as tent start date</button><button class="button secondary" id="useDateJournal" type="button">Write journal entry</button></div></div>
- </div>
-</section>
-
-<section class="view" id="view-intelligence">
- <div class="section-heading"><div><h1>Grow intelligence</h1><p>Individual stage targets, color-coded monitoring alerts, trends and tent reminders.</p></div>
- <span class="pill">CUSTOM TARGETS</span></div>
- 
- 
- <div class="art-ribbon"><img src="./05-grow-equipment.webp" alt="Illustrated grow equipment"></div>
- <div class="content-grid">
-  <div class="panel"><div class="panel-heading"><strong>Stage target bands</strong><span>EDITABLE BY TENT</span></div><div class="notice">Set the min and max values you want to monitor for each stage. Blank limits are not graded. Targets are personal monitoring settings, not automatic controls.</div><div class="table-wrap" style="margin-top:12px"><table id="targetTable"><thead><tr><th>Stage</th><th>Temp min °F</th><th>Temp max °F</th><th>RH min %</th><th>RH max %</th><th>VPD min kPa</th><th>VPD max kPa</th></tr></thead><tbody></tbody></table></div><div class="actions"><button class="button primary" id="saveTargets" type="button">Save stage targets</button></div></div>
-  <div class="panel"><div class="panel-heading"><strong>Current alerts</strong><span>SELECTED TENT</span></div><div id="alertList"><div class="alert-item good">No target violations detected. Set complete min/max bands to activate alerts.</div></div><div class="notice warn" style="margin-top:12px">Alerts compare saved environment readings with the ranges you enter. The app does not control fans, lights, pumps or other equipment.</div></div>
- </div>
- <div class="content-grid" style="margin-top:13px">
-  <div class="panel"><div class="panel-heading"><strong>Environment trend</strong><span>VPD HISTORY</span></div><div id="intelVpdTrend" class="trend-bars"></div><div class="trend-label"><span>Older</span><span>Latest</span></div></div>
-  <div class="panel"><div class="panel-heading"><strong>Feed trend</strong><span>FEED PPM HISTORY</span></div><div id="intelFeedTrend" class="trend-bars"></div><div class="trend-label"><span>Older</span><span>Latest</span></div></div>
- </div>
- <div class="panel" style="margin-top:13px"><div class="panel-heading"><strong>Grow tasks & reminders</strong><span>SELECTED TENT</span></div><form id="taskForm"><div class="field-grid"><label class="field">Task<input id="taskText" required placeholder="Inspect plants, check reservoir..."></label><label class="field">Due date<input id="taskDate" type="date" required></label></div><div class="actions"><button class="button primary" type="submit">Add reminder</button></div></form><div id="taskList" class="data-list" style="margin-top:12px"></div><div class="notice warn" style="margin-top:12px">Tasks are saved on this device. Background notifications are not guaranteed when the browser is closed.</div></div>
-</section>
-
-<section class="view" id="view-settings">
- <div class="section-heading"><div><h1>Settings & backup</h1><p>Local data storage, portable backups and grow room information.</p></div>
- <span class="pill">DATA CONTROL</span></div>
- 
- 
- <div class="art-ribbon compact"><img src="./06-dashboard-navigation-icons.webp" alt="Illustrated dashboard navigation icons"></div>
- <div class="content-grid">
-  <div class="panel"><div class="panel-heading"><strong>Backup & restore</strong><span>LOCAL DATA</span></div><p class="muted">Export all three tents, plant records, environment history, feed logs, recipes, journals, stage targets and reminders to a JSON backup.</p><div class="actions"><button class="button primary" id="exportData" type="button">Export backup</button><label class="button secondary" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json" style="display:none"></div><div id="storageMessage" class="notice" style="margin-top:13px">Your data is stored in this browser. Export backups before changing devices or clearing browser data.</div></div>
-  <div class="panel"><div class="panel-heading"><strong>Data protection</strong><span>THREE-TENT ISOLATION</span></div><div class="stat-grid"><div class="stat"><label>Storage mode</label><strong style="font-size:17px">Local</strong><small>Browser storage</small></div><div class="stat"><label>Grow spaces</label><strong>03</strong><small>Independent tents</small></div></div><p class="muted" style="margin-top:12px">Cloud sync and sensor integrations are not enabled. Your records remain in this browser until you export or clear them.</p></div>
- </div>
- <div class="panel" style="margin-top:13px"><div class="panel-heading"><strong>Danger zone</strong><span>USE WITH CARE</span></div><p class="muted">Reset removes all grow records from this browser. Export a backup first. This action cannot be undone from the app.</p><button class="button danger" id="resetData" type="button">Reset all local grow data</button></div>
-</section>
+<section class="view" id="view-plants"><div class="heading"><div><h1>Plants & grow profile</h1><p>Separate plant records, start dates and grow type for the selected tent.</p></div><span class="tag">PLANT BAY</span></div><img class="art-banner" src="./03-plant-stage-progression.webp" alt="Illustrated growth stages"><div class="grid"><div class="card span-5"><h2>TENT PROFILE</h2><form id="profileForm"><div class="field-grid"><label class="field">Grow type<select id="growType"><option>Photoperiod</option><option>Autoflower</option><option>Mixed</option></select></label><label class="field">Current stage<select id="profileStage"><option>Seed / Germination</option><option>Seedling</option><option>Vegetative</option><option>Early Flower</option><option>Mid Flower</option><option>Late Flower</option><option>Harvest</option></select></label><label class="field">Grow start date<input id="startDate" type="date"></label><label class="field">Growing medium<select id="medium"><option>Coco</option><option>Soil</option><option>Hydro</option><option>Rockwool</option><option>Other</option></select></label></div><div class="actions"><button class="btn primary">SAVE PROFILE</button></div></form></div><div class="card span-7"><h2>ADD A PLANT</h2><form id="plantForm"><div class="field-grid"><label class="field">Plant name<input id="plantName" required placeholder="Plant 01"></label><label class="field">Strain / cultivar<input id="plantStrain" placeholder="Optional"></label><label class="field">Plant start date<input id="plantDate" type="date"></label><label class="field">Plant stage<select id="plantStage"><option>Seed / Germination</option><option>Seedling</option><option>Vegetative</option><option>Early Flower</option><option>Mid Flower</option><option>Late Flower</option><option>Harvest</option></select></label></div><div class="actions"><button class="btn primary">ADD PLANT</button></div></form></div><div class="card span-12"><h2>PLANT ROSTER</h2><div id="plantRoster" class="row-list"></div></div></div></section>
+<section class="view" id="view-environment"><div class="heading"><div><h1>Environment control</h1><p>Manual room readings, leaf-temperature offset and VPD history.</p></div><span class="tag">SENSOR BAY</span></div><img class="art-banner" src="./07-environment-and-root-zone-art.webp" alt="Leaf and root-zone illustrations"><div class="grid"><div class="card span-5"><h2>ROOM READINGS</h2><form id="envForm"><div class="field-grid"><label class="field">Air temperature °F<input id="airTemp" type="number" step=".1" required></label><label class="field">Relative humidity %<input id="humidity" type="number" step=".1" min="0" max="100" required></label><label class="field">Leaf temperature °F<input id="leafTemp" type="number" step=".1" placeholder="Auto from offset"></label><label class="field">Leaf offset °F<input id="leafOffset" type="number" step=".1" value="-2"></label></div><div class="actions"><button class="btn primary">SAVE READINGS</button></div></form></div><div class="card span-7"><h2>LIVE CALCULATION</h2><div class="metric-grid"><div class="metric"><label>Air temp</label><strong id="envTempRead">—</strong></div><div class="metric"><label>Leaf temp</label><strong id="envLeafRead">—</strong></div><div class="metric"><label>Humidity</label><strong id="envRhRead">—</strong></div><div class="metric"><label>Leaf VPD</label><strong id="envVpdRead">—</strong></div></div></div><div class="card span-12"><h2>ENVIRONMENT HISTORY</h2><div id="envHistory" class="row-list"></div></div></div></section>
+<section class="view" id="view-reservoir"><div class="heading"><div><h1>Reservoir system</h1><p>Water source, reservoir capacity, source PPM and pH readings.</p></div><span class="tag">WATER SYSTEM</span></div><img class="art-banner" src="./04-reservoir-and-nutrient-system.webp" alt="Illustrated reservoir and nutrient bottles"><div class="grid"><div class="card span-6"><h2>RESERVOIR SETTINGS</h2><form id="resForm"><div class="field-grid"><label class="field">Volume<input id="resVolume" type="number" step=".1"></label><label class="field">Units<select id="resUnit"><option>Gallons</option><option>Liters</option></select></label><label class="field">Water source<select id="waterSource"><option>RO</option><option>Tap</option><option>Other</option></select></label><label class="field">Source water PPM<input id="sourcePpm" type="number" step="1"></label><label class="field">Current feed PPM<input id="feedPpm" type="number" step="1"></label><label class="field">pH<input id="resPh" type="number" step=".1"></label></div><div class="actions"><button class="btn primary">SAVE RESERVOIR</button></div></form></div><div class="card span-6"><h2>WATER PROFILE</h2><div class="metric-grid"><div class="metric"><label>Volume</label><strong id="resVolumeRead">—</strong></div><div class="metric"><label>Source PPM</label><strong id="resSourceRead">—</strong></div><div class="metric"><label>Feed PPM</label><strong id="resFeedRead">—</strong></div><div class="metric"><label>Net feed</label><strong id="resNetRead">—</strong></div></div></div><div class="card span-12"><h2>RESERVOIR HISTORY</h2><div id="resHistory" class="row-list"></div></div></div></section>
+<section class="view" id="view-feed"><div class="heading"><div><h1>Feed lab</h1><p>Mixing calculator, base nutrient selection, additives and feed/runoff records.</p></div><span class="tag">NUTRIENT LAB</span></div><img class="art-banner" src="./04-reservoir-and-nutrient-system.webp" alt="Illustrated nutrient bottles"><div class="grid"><div class="card span-6"><h2>MIX CALCULATOR</h2><form id="mixForm"><div class="field-grid"><label class="field">Base nutrient setup<select id="baseType"><option>1 Part</option><option>2 Part</option><option>3 Part</option></select></label><label class="field">Reservoir volume<input id="mixVolume" type="number" min="0" step=".1"></label><label class="field">Volume units<select id="mixUnit"><option>Gallons</option><option>Liters</option></select></label><label class="field">Target total PPM<input id="targetPpm" type="number" min="0"></label><label class="field">Source water PPM<input id="mixSource" type="number" min="0"></label><label class="field">Dose per gallon (mL)<input id="dosePerGal" type="number" min="0" step=".1" value="4"></label></div><div class="actions"><button class="btn primary">CALCULATE MIX</button></div></form><div id="mixResult" class="notice" style="margin-top:12px">Enter the reservoir and target readings to calculate a mix estimate.</div></div><div class="card span-6"><h2>ADDITIVES</h2><form id="additiveForm"><div class="field-grid"><label class="field">Additive name<input id="additiveName" placeholder="Additive"></label><label class="field">Amount / notes<input id="additiveAmount" placeholder="Amount"></label></div><div class="actions"><button class="btn primary">ADD TO RECIPE</button></div></form><div id="recipeList" class="row-list" style="margin-top:12px"></div></div><div class="card span-12"><h2>FEED & RUNOFF LOG</h2><form id="feedForm"><div class="field-grid"><label class="field">Date<input id="feedDate" type="date"></label><label class="field">Feed PPM<input id="logFeed" type="number"></label><label class="field">Runoff PPM<input id="runoffPpm" type="number"></label><label class="field">pH<input id="feedPh" type="number" step=".1"></label></div><label class="field" style="margin-top:10px">Notes<textarea id="feedNotes"></textarea></label><div class="actions"><button class="btn primary">SAVE FEED LOG</button></div></form><div id="feedHistory" class="row-list" style="margin-top:13px"></div></div></div></section>
+<section class="view" id="view-equipment"><div class="heading"><div><h1>Equipment bay</h1><p>Keep track of installed equipment and service notes for each tent.</p></div><span class="tag">HARDWARE</span></div><img class="art-banner" src="./05-grow-equipment.webp" alt="Illustrated grow room equipment"><div class="grid"><div class="card span-5"><h2>ADD EQUIPMENT</h2><form id="equipmentForm"><div class="field-grid"><label class="field">Equipment name<input id="equipmentName" required placeholder="Circulation fan"></label><label class="field">Category<select id="equipmentType"><option>Lighting</option><option>Airflow</option><option>Filtration</option><option>Climate</option><option>Water</option><option>Other</option></select></label><label class="field">Service date<input id="equipmentDate" type="date"></label><label class="field">Notes<input id="equipmentNotes" placeholder="Optional"></label></div><div class="actions"><button class="btn primary">ADD EQUIPMENT</button></div></form></div><div class="card span-7"><h2>INSTALLED EQUIPMENT</h2><div id="equipmentList" class="row-list"></div></div></div></section>
+<section class="view" id="view-journal"><div class="heading"><div><h1>Grow journal</h1><p>Observations, milestones and dated notes saved independently per tent.</p></div><span class="tag">FIELD NOTES</span></div><div class="grid"><div class="card span-5"><h2>NEW ENTRY</h2><form id="journalForm"><div class="field-grid"><label class="field">Entry type<select id="entryType"><option>General note</option><option>Watering</option><option>Training</option><option>Transplant</option><option>Inspection</option><option>Harvest</option><option>Other</option></select></label><label class="field">Entry date<input id="entryDate" type="date"></label></div><label class="field" style="margin-top:10px">Observation<textarea id="entryText" required></textarea></label><div class="actions"><button class="btn primary">SAVE JOURNAL ENTRY</button></div></form></div><div class="card span-7"><h2>JOURNAL TIMELINE</h2><div id="journalList" class="row-list"></div></div></div></section>
+<section class="view" id="view-calendar"><div class="heading"><div><h1>Grow calendar</h1><p>Jump to any date and review activity recorded for the selected tent.</p></div><span class="tag">TIMELINE</span></div><div class="grid"><div class="card span-7"><div class="calendar-head"><button class="btn alt" id="prevMonth">← PREVIOUS</button><strong id="monthLabel"></strong><button class="btn alt" id="nextMonth">NEXT →</button></div><div id="calendarGrid" class="calendar-grid"></div></div><div class="card span-5"><h2>SELECTED DAY</h2><strong id="selectedDateLabel"></strong><div id="selectedDayActivity" class="row-list" style="margin-top:12px"></div></div></div></section>
+<section class="view" id="view-intelligence"><div class="heading"><div><h1>Grow intelligence</h1><p>Set your own alert bands and review readings against them.</p></div><span class="tag">MONITORING</span></div><div class="grid"><div class="card span-7"><h2>STAGE ALERT BANDS</h2><form id="targetForm"><div class="field-grid"><label class="field">Temperature min °F<input id="tMin" type="number" step=".1"></label><label class="field">Temperature max °F<input id="tMax" type="number" step=".1"></label><label class="field">Humidity min %<input id="rhMin" type="number" step=".1"></label><label class="field">Humidity max %<input id="rhMax" type="number" step=".1"></label><label class="field">VPD min kPa<input id="vMin" type="number" step=".01"></label><label class="field">VPD max kPa<input id="vMax" type="number" step=".01"></label></div><div class="actions"><button class="btn primary">SAVE ALERT BANDS</button></div></form></div><div class="card span-5"><h2>ACTIVE ALERTS</h2><div id="alertList" class="row-list"></div></div></div></section>
+<section class="view" id="view-reports"><div class="heading"><div><h1>Tent reports</h1><p>Activity summary and historical records for the active tent.</p></div><span class="tag">RECORDS</span></div><div class="grid"><div class="card span-12"><h2>GROW SUMMARY</h2><div id="reportSummary" class="metric-grid"></div></div><div class="card span-12"><h2>RECENT RECORDS</h2><div id="reportRecords" class="row-list"></div></div></div></section>
+<section class="view" id="view-assistant"><div class="heading"><div><h1>Grow Bot</h1><p>Quick help for using your tracker and understanding its calculations.</p></div><span class="tag">LOCAL GUIDE</span></div><div class="grid"><div class="card span-7"><h2>ASK THE GROW BOT</h2><form id="botForm"><label class="field">Your question<textarea id="botQuestion" required placeholder="How is leaf VPD calculated?"></textarea></label><div class="actions"><button class="btn primary">ASK</button></div></form><div id="botAnswer" class="notice" style="margin-top:13px">I'm the local app guide. I can explain app features and calculations without sending your grow data anywhere.</div></div><div class="card span-5"><h2>QUICK TOPICS</h2><div class="row-list"><button class="btn alt" data-bot="How do the three independent tents work?">THREE TENT DATA</button><button class="btn alt" data-bot="How is leaf VPD calculated?">LEAF VPD</button><button class="btn alt" data-bot="How does net feed PPM work?">NET FEED PPM</button><button class="btn alt" data-bot="How do I export a backup?">BACKUPS</button></div></div></div></section>
+<section class="view" id="view-settings"><div class="heading"><div><h1>Settings & backup</h1><p>Local storage, data portability and app preferences.</p></div><span class="tag">SYSTEM CONTROL</span></div><div class="grid"><div class="card span-6"><h2>BACKUP & RESTORE</h2><p class="muted">Export all three tents, plants, environment history, reservoir readings, feed logs, equipment, journal entries and alert settings.</p><div class="actions"><button class="btn primary" id="exportData">EXPORT BACKUP</button><label class="btn alt" for="importFile">IMPORT BACKUP</label><input id="importFile" type="file" accept="application/json" hidden></div><div id="storageMessage" class="notice" style="margin-top:12px">Data is stored locally in this browser.</div></div><div class="card span-6"><h2>GLOBAL LEAF OFFSET</h2><label class="field">Leaf temperature offset °F<input id="globalOffset" type="number" step=".1" value="-2"></label><div class="actions"><button class="btn primary" id="saveOffset">SAVE OFFSET</button></div></div><div class="card span-12"><h2>DATA RESET</h2><p class="muted">This clears the current app's local dataset only. Export a backup first if you need to preserve it.</p><button class="btn danger" id="resetData">CLEAR THIS APP'S DATA</button></div></div></section>
+<footer class="footer"><span>HOODIEGHOST GROWS / PRIVATE GROW LAB</span><span>LOCAL STORAGE · THREE INDEPENDENT TENTS · BACKUP READY</span></footer>
 </main>
-<footer class="footer"><span>HOODIEGHOST GROWS // PRIVATE GROW ROOM</span><span>LOCAL STORAGE · MANUAL READINGS · THREE TENTS</span></footer>
-</div>
-
 <script>
 'use strict';
-const STORAGE_KEY='hoodieghost_freshroom_v2';
+const KEY='hoodieghost_fresh_build_v1';
 const STAGES=['Seed / Germination','Seedling','Vegetative','Early Flower','Mid Flower','Late Flower','Harvest'];
-const ART_STAGES=['Seedling','Vegetative','Flowering','Harvest & Drying'];
-const blankTargets=()=>Object.fromEntries(STAGES.map(stage=>[stage,{tmin:'',tmax:'',rhmin:'',rhmax:'',vmin:'',vmax:''}]));
-const blankTent=()=>({type:'Photoperiod',stage:'Seed / Germination',startDate:'',medium:'Coco',plants:[],env:{temp:'',rh:'',leaf:'',offset:-2},res:{volume:'',unit:'Gallons',source:'RO',sourcePpm:'',feedPpm:'',ph:''},envHistory:[],feedLogs:[],resHistory:[],journal:[],recipes:[],proPlants:[],proTargets:blankTargets(),proTasks:[]});
-const isObject=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
-function normalizeTent(input){
- const q=isObject(input)?input:{},base=blankTent();
- return {...base,...q,env:{...base.env,...(isObject(q.env)?q.env:{})},res:{...base.res,...(isObject(q.res)?q.res:{})},
-  plants:Array.isArray(q.plants)?q.plants:[],envHistory:Array.isArray(q.envHistory)?q.envHistory:[],feedLogs:Array.isArray(q.feedLogs)?q.feedLogs:[],resHistory:Array.isArray(q.resHistory)?q.resHistory:[],journal:Array.isArray(q.journal)?q.journal:[],recipes:Array.isArray(q.recipes)?q.recipes:[],
-  proPlants:Array.isArray(q.proPlants)?q.proPlants:[],proTargets:isObject(q.proTargets)?q.proTargets:blankTargets(),proTasks:Array.isArray(q.proTasks)?q.proTasks:[]};
-}
-function normalizeData(input){
- if(!isObject(input)||!Array.isArray(input.tents)||input.tents.length!==3)throw new Error('Backup must contain exactly three tent records.');
- return {...input,offset:Number.isFinite(Number(input.offset))?Number(input.offset):-2,tents:input.tents.map(normalizeTent)};
-}
-function loadData(){
- try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed.tents)&&parsed.tents.length===3)return normalizeData(parsed)}}catch(error){console.warn('Saved grow data could not be loaded.',error)}
- return normalizeData({tents:[blankTent(),blankTent(),blankTent()],offset:-2});
-}
-let data=loadData();
-let activeTent=0;
-let currentView='overview';
-let selectedDate=new Date();
-let calendarMonth=new Date();
-let lastMix='';
-const $=id=>document.getElementById(id);
-const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const tent=()=>data.tents[activeTent];
-function localDateKey(date=new Date()){
- const d=date instanceof Date?date:new Date(date);
- if(!Number.isFinite(d.getTime()))return '';
- return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-}
-function daysSince(date){
- if(!date)return null;
- const bits=String(date).split('-').map(Number);
- if(bits.length!==3||bits.some(x=>!Number.isFinite(x)))return null;
- const start=Date.UTC(bits[0],bits[1]-1,bits[2]),now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
- if(!Number.isFinite(start))return null;
- return start>today?0:Math.floor((today-start)/86400000)+1;
-}
-function vpdCalc(temp,rh,leaf,offset=-2){
- if(temp===''||rh===''||temp===null||rh===null||!Number.isFinite(Number(temp))||!Number.isFinite(Number(rh)))return null;
- const air=Number(temp),humidity=Number(rh);
- if(humidity<0||humidity>100)return null;
- const leafTemp=leaf===''||leaf===null?air+Number(offset||0):Number(leaf);
- if(!Number.isFinite(leafTemp))return null;
- const svp=c=>0.6108*Math.exp((17.27*c)/(c+237.3)),toC=f=>(f-32)*5/9;
- return Math.max(0,svp(toC(leafTemp))-(humidity/100)*svp(toC(air)));
-}
-function netPpm(feed,source){
- if(feed===''||source===''||feed===null||source===null||!Number.isFinite(Number(feed))||!Number.isFinite(Number(source)))return null;
- return Number(feed)-Number(source);
-}
-const GrowEngine={
- stages:STAGES,
- getTent:index=>data.tents[index],
- setStage(index,stage){const mapped=stage==='Flowering'?'Early Flower':stage==='Harvest & Drying'?'Harvest':stage;if(!STAGES.includes(mapped))throw new Error('Unknown growth stage.');data.tents[index].stage=mapped;return mapped},
- plantList(index){const q=data.tents[index];return q.plants.map((p,i)=>({...p,source:'legacy',index:i,stage:p.stage||q.stage,date:p.date||q.startDate})).concat(q.proPlants.map((p,i)=>({...p,source:'tracked',index:i})));},
- plantCount(index){return this.plantList(index).length},
- addPlant(index,plant){const q=data.tents[index],name=String(plant.name||'').trim();if(!name)throw new Error('Plant name is required.');const item={name,strain:String(plant.strain||'').trim(),date:plant.date||'',stage:plant.stage||q.stage};q.proPlants.push(item);return item},
- removePlant(index,source,plantIndex){const q=data.tents[index],list=source==='tracked'?q.proPlants:q.plants;if(!Number.isInteger(plantIndex)||plantIndex<0||plantIndex>=list.length)return false;list.splice(plantIndex,1);return true},
- recordEnvironment(index,reading){const q=data.tents[index];q.env={...q.env,...reading};const v=vpdCalc(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset);if(v!==null)q.envHistory.push({date:localDateKey(),temp:q.env.temp,rh:q.env.rh,vpd:v.toFixed(2)});return v},
- updateReservoir(index,reading){const q=data.tents[index];q.res={...q.res,...reading};q.resHistory.push({date:localDateKey(),...q.res});return q.res},
- recordFeed(index,entry){const q=data.tents[index];const item={date:entry.date||localDateKey(),feed:entry.feed===''?q.res.feedPpm:entry.feed,runoff:entry.runoff??'',ph:entry.ph??'',notes:String(entry.notes||'')};q.feedLogs.push(item);return item},
- addJournal(index,entry){const text=String(entry.text||'').trim();if(!text)throw new Error('Journal entry cannot be empty.');const item={date:entry.date||localDateKey(),type:String(entry.type||'General note'),text};data.tents[index].journal.push(item);return item},
- addRecipe(index,recipe){const item={name:String(recipe.name||'Untitled recipe'),summary:String(recipe.summary||''),date:localDateKey()};data.tents[index].recipes.push(item);return item},
- addTask(index,task){const text=String(task.text||'').trim();if(!text||!task.date)throw new Error('Enter a task and due date.');const item={text,date:task.date};data.tents[index].proTasks.push(item);return item},
- removeTask(index,taskIndex){const list=data.tents[index].proTasks;if(!Number.isInteger(taskIndex)||taskIndex<0||taskIndex>=list.length)return false;list.splice(taskIndex,1);return true},
- saveTargets(index,targets){data.tents[index].proTargets=targets},
- alerts(index){
-  const q=data.tents[index],v=vpdCalc(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset),stages=[...new Set(q.plants.map(p=>p.stage).filter(Boolean).concat(q.proPlants.map(p=>p.stage).filter(Boolean),[q.stage]))],alerts=[];
-  stages.forEach(stage=>{const band=q.proTargets[stage]||{};[['Temperature',q.env.temp,band.tmin,band.tmax],['Humidity',q.env.rh,band.rhmin,band.rhmax],['VPD',v,band.vmin,band.vmax]].forEach(([name,value,min,max])=>{if(value!==''&&value!==null&&value!==undefined&&min!==''&&max!==''&&min!==undefined&&max!==undefined&&Number.isFinite(Number(value))&&(Number(value)<Number(min)||Number(value)>Number(max)))alerts.push({stage,name,value:Number(value),min:Number(min),max:Number(max)})})});return alerts;
- },
- activity(index,date){
-  const q=data.tents[index],out=[];if(q.startDate===date)out.push('grow start');if(q.plants.some(p=>p.date===date)||q.proPlants.some(p=>p.date===date))out.push('plant start');if(q.journal.some(x=>x.date===date))out.push('journal');if(q.feedLogs.some(x=>x.date===date))out.push('feed');if(q.resHistory.some(x=>x.date===date))out.push('reservoir');if(q.envHistory.some(x=>x.date===date))out.push('environment');if(q.proTasks.some(x=>x.date===date))out.push('task');return out;
- },
- activityDetails(index,date){
-  const q=data.tents[index],items=[];
-  if(q.startDate===date)items.push({type:'Grow start',text:'Tent grow start date'});
-  q.plants.filter(p=>p.date===date).forEach(p=>items.push({type:'Plant start',text:p.name+(p.strain?' · '+p.strain:'')}));
-  q.proPlants.filter(p=>p.date===date).forEach(p=>items.push({type:'Plant start',text:p.name+(p.strain?' · '+p.strain:'')+' · '+(p.stage||'Stage not set')}));
-  q.envHistory.filter(x=>x.date===date).forEach(x=>items.push({type:'Environment',text:'Air '+x.temp+'°F · RH '+x.rh+'% · VPD '+x.vpd+' kPa'}));
-  q.resHistory.filter(x=>x.date===date).forEach(x=>items.push({type:'Reservoir',text:(x.volume||'—')+' '+(x.unit||'')+' · '+(x.source||'')+' source '+(x.sourcePpm||'—')+' PPM · feed '+(x.feedPpm||'—')+' PPM · pH '+(x.ph||'—')}));
-  q.feedLogs.filter(x=>x.date===date).forEach(x=>items.push({type:'Feed / runoff',text:'Feed '+(x.feed||'—')+' PPM · runoff '+(x.runoff||'—')+' PPM · pH '+(x.ph||'—')+(x.notes?' · '+x.notes:'')}));
-  q.journal.filter(x=>x.date===date).forEach(x=>items.push({type:'Journal · '+x.type,text:x.text}));
-  q.proTasks.filter(x=>x.date===date).forEach(x=>items.push({type:'Task due',text:x.text}));
-  return items;
- },
- serialize(){return JSON.stringify(normalizeData(data),null,2)}
-};
-function save(){
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));$('storageMessage').textContent='Saved on this device · '+new Date().toLocaleString()}
- catch(error){console.error('Grow data could not be saved.',error);alert('Your changes are on screen, but browser storage failed. Export a backup before closing this page.')}
- renderAll();
-}
-function setText(id,value){const el=$(id);if(el)el.textContent=value}
-function setValue(id,value){const el=$(id);if(el)el.value=value??''}
-function stageArtKey(stage){if(stage==='Seed / Germination'||stage==='Seedling')return 'Seedling';if(stage==='Vegetative')return 'Vegetative';if(['Early Flower','Mid Flower','Late Flower','Flowering'].includes(stage))return 'Flowering';return 'Harvest & Drying'}
-function stagePosition(stage){return stage==='Seedling'?'12.5%':stage==='Vegetative'?'37.5%':stage==='Flowering'?'62.5%':'100%'}
-function renderTentStrip(){
- document.querySelectorAll('[data-tent]').forEach((button,index)=>{button.classList.toggle('active',index===activeTent);const label=$('tentStage'+index);if(label)label.textContent=data.tents[index].stage||'Not started'});
-}
-function renderOverview(){
- const q=tent(),age=daysSince(q.startDate),v=vpdCalc(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset),net=netPpm(q.res.feedPpm,q.res.sourcePpm),count=GrowEngine.plantCount(activeTent),scene=$('heroScene'),art=stageArtKey(q.stage);
- setText('sceneTentName','Tent 0'+(activeTent+1));setText('sceneStage',q.stage);setText('scenePlantCount',String(count).padStart(2,'0')+' PLANTS');
- document.documentElement.dataset.activeTent=String(activeTent+1);
- scene.dataset.tent=String(activeTent+1);
- scene.style.backgroundImage='url('+(activeTent===2?'./open-grow-tent.jpg':'./02-grow-room-tent-background.webp')+')';
- scene.style.backgroundSize=activeTent===2?'cover':'200% 100%';scene.style.backgroundPosition=activeTent===2?'center center':activeTent===1?'right center':'left center';
- scene.style.setProperty('--tent-light',activeTent===0?'#9bbd79':activeTent===1?'#83b5c8':'#d2a16f');
- $('scenePlant').style.backgroundPosition=stagePosition(art)+' top';
- document.querySelectorAll('[data-artstage]').forEach(b=>b.classList.toggle('active',b.dataset.artstage===art));
- setText('overviewType',q.type.toUpperCase());setText('overviewStage',q.startDate?q.stage:'Not started');setText('overviewAge',age?'Day '+age+' · '+q.medium:'Set a start date to track age');setText('overviewCount',count);setText('overviewDay',age||'—');
- setText('dashReservoir',(q.res.volume||'—')+' '+(q.res.unit||'Gallons'));setText('dashWater',(q.res.source||'RO')+' · source '+(q.res.sourcePpm||'—')+' PPM');setText('dashNetPpm',net===null?'—':net+' ppm');setText('dashPh',q.res.ph||'—');setText('dashFeedCount',q.feedLogs.length);setText('dashLastFeed',q.feedLogs.length?'Latest '+q.feedLogs[q.feedLogs.length-1].date:'No feed logged');
- setText('metricTemp',q.env.temp===''?'—':q.env.temp+'°F');setText('metricRh',q.env.rh===''?'—':q.env.rh+'%');setText('metricVpd',v===null?'—':v.toFixed(2)+' kPa');setText('metricPpm',net===null?'—':net+' ppm');
- const alerts=GrowEngine.alerts(activeTent),notice=$('overviewAlert');
- notice.textContent=!q.startDate?'Add a tent start date to activate the age tracker.':alerts.length?alerts.length+' stage target alert(s) need review.':'Grow profile saved. Add readings and keep tracking your tent.';
- notice.className='notice'+(alerts.length?' warn':'');
- const lineup=GrowEngine.plantList(activeTent);$('plantLineup').innerHTML=lineup.length?lineup.map(p=>'<span class="pill">'+esc(p.name)+(p.strain?' · '+esc(p.strain):'')+'</span>').join(''):'<span class="muted">No plants added yet.</span>';
- setText('latestActivity',q.journal.length?q.journal[q.journal.length-1].date+' · '+q.journal[q.journal.length-1].type+': '+q.journal[q.journal.length-1].text:'Your grow journal is ready when you are.');
-}
-function renderProfile(){
- const q=tent();setValue('growType',q.type);setValue('stage',q.stage);setValue('startDate',q.startDate);setValue('medium',q.medium);setValue('plantStage',q.stage);if(!$('plantDate').value)setValue('plantDate',localDateKey());setText('ageReadout',daysSince(q.startDate)?'Current age: Day '+daysSince(q.startDate):'Age: not started');setText('plantTentTag','TENT 0'+(activeTent+1));setText('journalTentTag','TENT 0'+(activeTent+1));setText('calendarTentTag','TENT 0'+(activeTent+1));
- const plants=GrowEngine.plantList(activeTent);setText('plantInventoryCount',plants.length+' RECORDS');
- $('plantInventory').innerHTML=plants.length?plants.map(p=>'<div class="data-row"><div class="data-row-main"><strong>'+esc(p.name)+(p.strain?' · '+esc(p.strain):'')+'</strong><small>'+esc(p.stage||q.stage)+' · '+(p.date?'Started '+esc(p.date):'Start date not set')+(p.date?' · '+(daysSince(p.date)||'0')+' days':'')+'</small></div><span class="pill">'+(p.source==='tracked'?'PLANT':'LEGACY')+'</span><button class="button danger small" type="button" data-remove-source="'+p.source+'" data-remove-index="'+p.index+'">Remove</button></div>').join(''):'<div class="empty">No plants added to this tent yet.</div>';
-}
-function renderEnvironment(){
- const q=tent(),v=vpdCalc(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset);
- setValue('airTemp',q.env.temp);setValue('humidity',q.env.rh);setValue('leafTemp',q.env.leaf);setValue('leafOffset',q.env.offset??data.offset);setValue('settingOffset',data.offset);
- setText('vpdLarge',v===null?'— kPa':v.toFixed(2)+' kPa');setText('vpdExplain',v===null?'Enter temperature and humidity to calculate leaf VPD.':'Leaf temperature '+(q.env.leaf===''?(Number(q.env.temp)+Number(q.env.offset??data.offset)).toFixed(1):q.env.leaf)+'°F · offset '+(q.env.offset??data.offset)+'°F');
- $('environmentHistory').innerHTML=q.envHistory.length?'<div class="table-wrap"><table><thead><tr><th>Date</th><th>Temp</th><th>RH</th><th>VPD</th></tr></thead><tbody>'+q.envHistory.slice().reverse().map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.temp)+'°F</td><td>'+esc(x.rh)+'%</td><td>'+esc(x.vpd)+' kPa</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No environment readings saved yet.</div>';
- renderTrend('vpdTrend',q.envHistory.slice(-12).map(x=>Number(x.vpd)));
-}
-function renderReservoir(){
- const q=tent(),r=q.res,net=netPpm(r.feedPpm,r.sourcePpm);
- setValue('resVolume',r.volume);setValue('resUnit',r.unit);setValue('waterSource',r.source);setValue('sourcePpm',r.sourcePpm);setValue('feedPpm',r.feedPpm);setValue('feedPh',r.ph);if(!$('feedDate').value)setValue('feedDate',localDateKey());
- $('reservoirHistory').innerHTML=q.resHistory.length?'<div class="eyebrow" style="margin-bottom:7px">RESERVOIR HISTORY</div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Volume</th><th>Source</th><th>Source PPM</th><th>Feed PPM</th><th>pH</th></tr></thead><tbody>'+q.resHistory.slice().reverse().map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.volume)+' '+esc(x.unit)+'</td><td>'+esc(x.source)+'</td><td>'+esc(x.sourcePpm)+'</td><td>'+esc(x.feedPpm)+'</td><td>'+esc(x.ph)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="muted" style="font-size:10px">No reservoir history saved yet.</div>';
- setText('netPpm',net===null?'— ppm':net+' ppm');setText('waterLabel',r.source||'—');setText('volumeLabel',r.volume?(r.volume+' '+r.unit):'—');
- $('feedHistory').innerHTML=q.feedLogs.length?'<div class="table-wrap"><table><thead><tr><th>Date</th><th>Feed PPM</th><th>Runoff PPM</th><th>Runoff pH</th><th>Notes</th></tr></thead><tbody>'+q.feedLogs.slice().reverse().map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.feed)+'</td><td>'+esc(x.runoff)+'</td><td>'+esc(x.ph)+'</td><td>'+esc(x.notes)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No feed events recorded.</div>';
- $('recipeHistory').innerHTML=q.recipes.length?q.recipes.slice().reverse().map(x=>'<div class="data-row"><div class="data-row-main"><strong>'+esc(x.name)+'</strong><small>'+esc(x.date||'')+' · '+esc(x.summary)+'</small></div></div>').join(''):'<div class="empty">No saved recipes yet.</div>';
- renderTrend('intelFeedTrend',q.feedLogs.slice(-12).map(x=>Number(x.feed)));
-}
-function renderTrend(id,values){
- const el=$(id);if(!el)return;
- const vals=values.filter(Number.isFinite);
- if(!vals.length){el.innerHTML='<div class="muted" style="align-self:center;font-size:10px">Save readings to build a trend.</div>';return}
- const min=Math.min(...vals),max=Math.max(...vals),range=max-min||1;
- el.innerHTML=vals.map(v=>'<span class="trend-bar" title="'+v+'" style="height:'+Math.max(8,20+(v-min)/range*70)+'%"></span>').join('');
-}
-function renderJournal(){
- const q=tent();if(!$('entryDate').value)setValue('entryDate',localDateKey());$('journalEntries').innerHTML=q.journal.length?q.journal.slice().reverse().map(x=>'<div class="data-row"><div class="data-row-main"><small>'+esc(x.date)+' · '+esc(x.type)+'</small><strong style="margin-top:5px;white-space:pre-wrap">'+esc(x.text)+'</strong></div></div>').join(''):'<div class="empty">No journal entries yet.</div>';
- setText('journalSummary',q.journal.length?q.journal[q.journal.length-1].date+' · '+q.journal[q.journal.length-1].text:'No journal activity yet.');
-}
-function renderCalendar(){
- const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=localDateKey();
- setText('monthLabel',calendarMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'}));setText('selectedDateLabel',localDateKey(selectedDate));
- let out=['M','T','W','T','F','S','S'].map(x=>'<div class="calendar-weekday">'+x+'</div>').join('');
- for(let i=0;i<offset;i++)out+='<div class="calendar-day empty-day"></div>';
- for(let d=1;d<=days;d++){const date=new Date(y,m,d),key=localDateKey(date),activity=GrowEngine.activity(activeTent,key);out+='<button class="calendar-day '+(key===today?'today ':'')+(key===localDateKey(selectedDate)?'selected':'')+'" data-date="'+key+'">'+d+(activity.length?'<small>● '+esc(activity.join(' · '))+'</small>':'')+'</button>'}
- $('calendarGrid').innerHTML=out;
- const selected=GrowEngine.activityDetails(activeTent,localDateKey(selectedDate));
- $('selectedDayActivity').innerHTML=selected.length?selected.map(x=>'<div class="data-row"><div class="data-row-main"><small>'+esc(x.type)+'</small><strong style="margin-top:4px;white-space:pre-wrap">'+esc(x.text)+'</strong></div></div>').join(''):'<div class="empty">No saved activity for this date in Tent 0'+(activeTent+1)+'.</div>';
-}
-function renderTargets(){
- const q=tent(),body=$('targetTable').querySelector('tbody'),keys=['tmin','tmax','rhmin','rhmax','vmin','vmax'];
- body.innerHTML=STAGES.map(stage=>'<tr><td>'+esc(stage)+'</td>'+keys.map(key=>'<td><input type="number" step=".1" data-target-stage="'+esc(stage)+'" data-target-key="'+key+'" value="'+esc((q.proTargets[stage]||{})[key]??'')+'"></td>').join('')+'</tr>').join('');
- const alerts=GrowEngine.alerts(activeTent);
- $('alertList').innerHTML=alerts.length?alerts.map(a=>'<div class="alert-item">'+esc(a.stage+' · '+a.name+' is '+a.value+' (target '+a.min+'–'+a.max+')')+'</div>').join(''):'<div class="alert-item good">No saved target-band violations detected. Set complete min/max ranges to activate alerts.</div>';
- renderTrend('intelVpdTrend',q.envHistory.slice(-12).map(x=>Number(x.vpd)));
- renderTrend('intelFeedTrend',q.feedLogs.slice(-12).map(x=>Number(x.feed)));
- $('taskList').innerHTML=q.proTasks.length?q.proTasks.map((x,i)=>'<div class="data-row"><div class="data-row-main"><strong>'+esc(x.text)+'</strong><small>Due '+esc(x.date)+'</small></div><button class="button secondary small" type="button" data-remove-task="'+i+'">Complete</button></div>').join(''):'<div class="empty">No reminders for this tent.</div>';
-}
-function renderAll(){
- renderTentStrip();renderOverview();renderProfile();renderEnvironment();renderReservoir();renderJournal();renderCalendar();renderTargets();
- document.querySelectorAll('[data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===currentView));
- document.querySelectorAll('.view').forEach(section=>section.classList.toggle('active',section.id==='view-'+currentView));
-}
-function showView(name){if(!document.getElementById('view-'+name))return;currentView=name;renderAll();window.scrollTo({top:0,behavior:'smooth'})}
-function switchTent(index){if(!Number.isInteger(index)||index<0||index>2)return;activeTent=index;renderAll()}
-function calculateMix(){
- const volume=Number($('mixVolume').value),unit=$('mixUnit').value,factor=unit==='gal'?volume:volume/3.78541;
- if(!(volume>0)){$('mixResult').textContent='Enter a valid reservoir volume first.';lastMix='';return}
- const lines=[];
- if($('baseSystem').value==='1')lines.push('Base: '+(factor*(Number($('baseRate').value)||0)).toFixed(1)+' ml');
- else ['A','B','C'].forEach(k=>lines.push('Part '+k+': '+(factor*(Number($('part'+k).value)||0)).toFixed(1)+' ml'));
- $('additives').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{const p=line.split(':');if(p.length>1)lines.push(p[0].trim()+': '+(factor*(Number.parseFloat(p[1])||0)).toFixed(1)+' ml')});
- lastMix=lines.join(' · ');$('mixResult').textContent='For '+volume+' '+(unit==='gal'?'gallons':'liters')+': '+lastMix;
-}
-document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>showView(button.dataset.view)));
-document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>showView(button.dataset.go)));
-document.querySelectorAll('[data-tent]').forEach(button=>button.addEventListener('click',()=>switchTent(Number(button.dataset.tent))));
-document.querySelectorAll('[data-artstage]').forEach(button=>button.addEventListener('click',()=>{try{GrowEngine.setStage(activeTent,button.dataset.artstage);save()}catch(error){alert(error.message)}}));
-$('profileForm').addEventListener('submit',event=>{event.preventDefault();const q=tent();Object.assign(q,{type:$('growType').value,stage:$('stage').value,startDate:$('startDate').value,medium:$('medium').value});save()});
-$('plantForm').addEventListener('submit',event=>{event.preventDefault();try{GrowEngine.addPlant(activeTent,{name:$('plantName').value,strain:$('plantStrain').value,date:$('plantDate').value,stage:$('plantStage').value});$('plantName').value='';$('plantStrain').value='';$('plantDate').value='';save()}catch(error){alert(error.message)}});
-$('plantInventory').addEventListener('click',event=>{const button=event.target.closest('[data-remove-index]');if(!button)return;if(confirm('Remove this plant record?')){GrowEngine.removePlant(activeTent,button.dataset.removeSource,Number(button.dataset.removeIndex));save()}});
-$('environmentForm').addEventListener('submit',event=>{event.preventDefault();const reading={temp:$('airTemp').value,rh:$('humidity').value,leaf:$('leafTemp').value,offset:$('leafOffset').value};GrowEngine.recordEnvironment(activeTent,reading);save()});
-$('reservoirForm').addEventListener('submit',event=>{event.preventDefault();GrowEngine.updateReservoir(activeTent,{volume:$('resVolume').value,unit:$('resUnit').value,source:$('waterSource').value,sourcePpm:$('sourcePpm').value,feedPpm:$('feedPpm').value,ph:$('feedPh').value});save()});
-$('feedForm').addEventListener('submit',event=>{event.preventDefault();GrowEngine.recordFeed(activeTent,{date:$('feedDate').value,feed:$('logFeed').value||tent().res.feedPpm,runoff:$('runoffPpm').value,ph:$('runoffPh').value,notes:$('feedNotes').value});$('feedNotes').value='';save()});
-$('baseSystem').addEventListener('change',()=>{$('threePart').style.display=$('baseSystem').value==='3'?'grid':'none'});
-$('calculateMix').addEventListener('click',calculateMix);
-$('saveRecipe').addEventListener('click',()=>{if(!lastMix){alert('Calculate a nutrient mix first.');return}GrowEngine.addRecipe(activeTent,{name:$('recipeName').value,summary:lastMix+' — '+$('recipeNotes').value});save()});
-$('journalForm').addEventListener('submit',event=>{event.preventDefault();try{GrowEngine.addJournal(activeTent,{date:$('entryDate').value,type:$('entryType').value,text:$('entryText').value});$('entryText').value='';save()}catch(error){alert(error.message)}});
-$('prevMonth').addEventListener('click',()=>{calendarMonth.setDate(1);calendarMonth.setMonth(calendarMonth.getMonth()-1);renderCalendar()});
-$('nextMonth').addEventListener('click',()=>{calendarMonth.setDate(1);calendarMonth.setMonth(calendarMonth.getMonth()+1);renderCalendar()});
-$('calendarGrid').addEventListener('click',event=>{const button=event.target.closest('[data-date]');if(!button)return;selectedDate=new Date(button.dataset.date+'T12:00:00');renderCalendar()});
-$('useDateStart').addEventListener('click',()=>{tent().startDate=localDateKey(selectedDate);save();showView('plants')});
-$('useDateJournal').addEventListener('click',()=>{setValue('entryDate',localDateKey(selectedDate));showView('journal')});
-$('saveTargets').addEventListener('click',()=>{const targets=blankTargets();document.querySelectorAll('[data-target-stage]').forEach(input=>{targets[input.dataset.targetStage][input.dataset.targetKey]=input.value===''?'':Number(input.value)});GrowEngine.saveTargets(activeTent,targets);save();alert('Stage target ranges saved for this tent.')});
-$('taskForm').addEventListener('submit',event=>{event.preventDefault();try{GrowEngine.addTask(activeTent,{text:$('taskText').value,date:$('taskDate').value});$('taskText').value='';save()}catch(error){alert(error.message)}});
-$('taskList').addEventListener('click',event=>{const button=event.target.closest('[data-remove-task]');if(!button)return;GrowEngine.removeTask(activeTent,Number(button.dataset.removeTask));save()});
-$('saveOffset').addEventListener('click',()=>{const offset=Number($('settingOffset').value);if(!Number.isFinite(offset)){alert('Enter a valid offset.');return}data.offset=offset;tent().env.offset=offset;save()});
-$('exportData').addEventListener('click',()=>{const blob=new Blob([GrowEngine.serialize()],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hoodieghost-grow-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
-$('importFile').addEventListener('change',async event=>{const file=event.target.files&&event.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!isObject(parsed)||!Array.isArray(parsed.tents)||parsed.tents.length!==3||!parsed.tents.every(isObject))throw new Error('Backup must contain exactly three tent records.');if(!confirm('Import this backup and replace the grow records currently stored on this device? Export a backup first if you want to keep both.'))return;data=normalizeData(parsed);activeTent=0;save();alert('Backup imported successfully.')}catch(error){alert('Backup not imported: '+(error.message||'The file could not be read.'))}finally{event.target.value=''}});
-$('resetData').addEventListener('click',()=>{if(!confirm('This permanently clears all three tent records in this browser. Export a backup first. Continue?'))return;data=normalizeData({tents:[blankTent(),blankTent(),blankTent()],offset:-2});activeTent=0;save()});
-$('entryDate').value=localDateKey();$('plantDate').value=localDateKey();$('taskDate').value=localDateKey();renderAll();
-function runEngineSelfTests(){
- const original=data,checks=[];
- const check=(name,passed)=>checks.push({name,passed:!!passed});
- try{
-  const today=localDateKey(),tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
-  check('same-day age is day one',daysSince(today)===1);
-  check('future start date is day zero',daysSince(localDateKey(tomorrow))===0);
-  check('net PPM subtracts source water',netPpm('700','100')===600);
-  check('invalid humidity is rejected',vpdCalc('78','120','',-2)===null);
-  check('valid VPD is numeric',Number.isFinite(vpdCalc('78','60','76',-2)));
-  check('backup requires exactly three tents',(()=>{try{normalizeData({tents:[{},{}]});return false}catch(e){return true}})());
-  const migrated=normalizeData({tents:[{stage:'Vegetative',journal:[{date:today,text:'kept'}]},{},{}]});
-  check('legacy records survive normalization',migrated.tents[0].stage==='Vegetative'&&migrated.tents[0].journal[0].text==='kept');
-  const sample=normalizeData({tents:[blankTent(),blankTent(),blankTent()],offset:-2});data=sample;
-  GrowEngine.addPlant(0,{name:'Tent One'});GrowEngine.addPlant(1,{name:'Tent Two'});
-  check('plant records remain tent-isolated',GrowEngine.plantCount(0)===1&&GrowEngine.plantCount(1)===1&&GrowEngine.plantCount(2)===0);
-  GrowEngine.updateReservoir(0,{feedPpm:'700',sourcePpm:'100'});
-  GrowEngine.recordFeed(0,{feed:'700',runoff:'800',ph:'5.9',notes:'test'});
-  check('feed history stays in its tent',sample.tents[0].feedLogs.length===1&&sample.tents[1].feedLogs.length===0);
-  GrowEngine.updateReservoir(0,{volume:'5',unit:'Gallons',source:'RO',sourcePpm:'100',feedPpm:'700',ph:'5.8'});
-  check('reservoir saves a dated history record',sample.tents[0].resHistory.length===2&&sample.tents[0].resHistory[1].volume==='5');
-  GrowEngine.recordFeed(0,{date:'2026-12-04',feed:'700',runoff:'800',ph:'5.9',notes:'backfill'});
-  check('feed logs accept a selected historical date',sample.tents[0].feedLogs[1].date==='2026-12-04');
-  check('broad stage names map to detailed stages',GrowEngine.setStage(0,'Flowering')==='Early Flower'&&GrowEngine.setStage(0,'Harvest & Drying')==='Harvest');
-  GrowEngine.setStage(0,'Vegetative');sample.tents[0].env={temp:'90',rh:'50',leaf:'',offset:-2};
-  GrowEngine.saveTargets(0,{Vegetative:{tmin:70,tmax:80}});
-  check('out-of-range readings trigger alerts',GrowEngine.alerts(0).some(x=>x.name==='Temperature'));
-  GrowEngine.addTask(2,{text:'Check tent',date:today});
-  check('calendar sees task activity',GrowEngine.activity(2,today).includes('task'));
-  check('calendar exposes saved activity details',GrowEngine.activityDetails(2,today).some(x=>x.type==='Task due'&&x.text==='Check tent'));
-  check('local date formatter returns an ISO day',localDateKey(new Date()).split('-').length===3);
- }catch(error){checks.push({name:'engine test execution',passed:false,error:String(error)})}
- finally{data=original}
- const failed=checks.filter(x=>!x.passed);
- document.documentElement.dataset.engineSelfTest=failed.length?'failed':'passed';
- document.documentElement.dataset.engineSelfTestCount=String(checks.length);
- if(failed.length)console.error('Grow engine self-tests failed:',failed);
- return {passed:checks.length-failed.length,total:checks.length,failed};
-}
-const engineTestResult=runEngineSelfTests();
-</script>
-</body>
-</html>
+const blankTent=()=>({type:'Photoperiod',stage:STAGES[0],startDate:'',medium:'Coco',plants:[],env:{temp:'',rh:'',leaf:'',offset:-2},envHistory:[],res:{volume:'',unit:'Gallons',source:'RO',sourcePpm:'',feedPpm:'',ph:''},resHistory:[],feedLogs:[],recipes:[],equipment:[],journal:[],targets:{},tasks:[]});
+const blankData=()=>({version:1,offset:-2,tents:[blankTent(),blankTent(),blankTent()]});
+const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+function normalizeTent(x){const b=blankTent(),q=obj(x)?x:{};return {...b,...q,env:{...b.env,...(obj(q.env)?q.env:{})},res:{...b.res,...(obj(q.res)?q.res:{})},plants:Array.isArray(q.plants)?q.plants:[],envHistory:Array.isArray(q.envHistory)?q.envHistory:[],resHistory:Array.isArray(q.resHistory)?q.resHistory:[],feedLogs:Array.isArray(q.feedLogs)?q.feedLogs:[],recipes:Array.isArray(q.recipes)?q.recipes:[],equipment:Array.isArray(q.equipment)?q.equipment:[],journal:Array.isArray(q.journal)?q.journal:[],targets:obj(q.targets)?q.targets:{},tasks:Array.isArray(q.tasks)?q.tasks:[]}}
+function normalizeData(x){if(!obj(x)||!Array.isArray(x.tents)||x.tents.length!==3)throw Error('Backup must contain exactly three tent records.');return {...blankData(),...x,tents:x.tents.map(normalizeTent),offset:Number.isFinite(Number(x.offset))?Number(x.offset):-2}}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw)return normalizeData(JSON.parse(raw))}catch(e){console.warn('Could not load app data',e)}return blankData()}
+let db=load(),active=0,view='overview',calMonth=new Date(),selected=new Date();
+const $=id=>document.getElementById(id),q=()=>db.tents[active],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const age=date=>{if(!date)return null;const a=new Date(date+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);return Number.isNaN(a.getTime())?null:Math.max(0,Math.floor((b-a)/86400000)+1)};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));$('storageMessage')&&($('storageMessage').textContent='Saved locally · '+new Date().toLocaleTimeString())}catch(e){alert('Could not save locally: '+e.message)}renderAll()}
+function vpd(t,rh,leaf,offset){if(t===''||rh===''||!Number.isFinite(Number(t))||!Number.isFinite(Number(rh))||Number(rh)<0||Number(rh)>100)return null;const a=Number(t),l=leaf===''?a+Number(offset):Number(leaf),svp=c=>.6108*Math.exp(17.27*c/(c+237.3)),c=f=>(f-32)*5/9;return Math.max(0,svp(c(l))-(Number(rh)/100)*svp(c(a)))}
+function netPpm(feed,source){return feed===''||source===''?null:Number(feed)-Number(source)}
+function alerts(t){const v=vpd(t.env.temp,t.env.rh,t.env.leaf,t.env.offset??db.offset),out=[];const band=t.targets[t.stage]||{};[['Temperature',t.env.temp,band.tmin,band.tmax],['Humidity',t.env.rh,band.rhmin,band.rhmax],['VPD',v,band.vmin,band.vmax]].forEach(([n,val,min,max])=>{if(val!==''&&val!==null&&min!==''&&max!==''&&Number.isFinite(Number(val))&&(Number(val)<Number(min)||Number(val)>Number(max)))out.push(n+' outside your '+t.stage+' alert band')});return out}
+function go(name){view=name;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+name));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));window.scrollTo({top:0,behavior:'smooth'});renderView()}
+function setStage(stage){if(!STAGES.includes(stage))return;q().stage=stage;save()}
+function renderTents(){document.querySelectorAll('[data-tent]').forEach((b,i)=>{b.classList.toggle('active',i===active);$('tentStage'+i).textContent=db.tents[i].stage.toUpperCase()})}
+function renderOverview(){const t=q(),v=vpd(t.env.temp,t.env.rh,t.env.leaf,t.env.offset??db.offset),n=age(t.startDate),net=netPpm(t.res.feedPpm,t.res.sourcePpm);$('heroTent').textContent='Tent 0'+(active+1);$('heroStage').textContent=t.stage.toUpperCase();$('heroPlants').textContent=String(t.plants.length).padStart(2,'0')+' PLANTS';$('hero').style.backgroundPosition=active===0?'left center':active===1?'right center':'center center';document.querySelectorAll('[data-stage]').forEach(b=>b.classList.toggle('active',b.dataset.stage===t.stage||b.dataset.stage==='Early Flower'&&['Mid Flower','Late Flower'].includes(t.stage)));$('mDay').textContent=n?'DAY '+n:'—';$('mPlants').textContent=t.plants.length;$('mVolume').textContent=t.res.volume?t.res.volume+' '+t.res.unit:'—';$('mSource').textContent=t.res.source+' source';$('mNet').textContent=net===null?'—':net+' PPM';$('mTemp').textContent=t.env.temp||'—';$('mRh').textContent=t.env.rh||'—';$('mVpd').textContent=v===null?'—':v.toFixed(2);const al=alerts(t);$('overviewAlerts').textContent=al.length?al.join(' · '):'No active alerts.';$('growStatus').textContent=n?'Day '+n+' · '+t.type+' · '+t.medium:'Add a start date to activate the age tracker.';$('plantLineup').innerHTML=t.plants.length?t.plants.map((p,i)=>'<div class="row-item"><span><strong>'+esc(p.name)+'</strong><small>'+esc(p.strain||'No cultivar')+' · '+esc(p.stage)+'</small></span><button class="btn alt" data-remove-plant="'+i+'">REMOVE</button></div>').join(''):'<div class="empty">No plants added yet.</div>';const acts=[...t.journal.map(x=>({date:x.date,label:'Journal · '+x.type,detail:x.text})),...t.feedLogs.map(x=>({date:x.date,label:'Feed / runoff',detail:'Feed '+x.feed+' PPM · runoff '+x.runoff+' PPM'})),...t.envHistory.map(x=>({date:x.date,label:'Environment',detail:x.temp+'°F · '+x.rh+'% RH'}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);$('latestActivity').innerHTML=acts.length?acts.map(x=>'<div class="row-item"><span><strong>'+esc(x.label)+'</strong><small>'+esc(x.date)+' · '+esc(x.detail)+'</small></span></div>').join(''):'<div class="empty">Your grow journal is ready when you are.</div>'}
+function fillProfile(){const t=q();$('growType').value=t.type;$('profileStage').value=t.stage;$('startDate').value=t.startDate;$('medium').value=t.medium}
+function renderPlants(){const t=q();$('plantRoster').innerHTML=t.plants.length?t.plants.map((p,i)=>'<div class="row-item"><span><strong>'+esc(p.name)+'</strong><small>'+esc(p.strain||'No cultivar')+' · '+esc(p.stage)+' · '+esc(p.date||'No start date')+'</small></span><button class="btn danger" data-remove-plant="'+i+'">REMOVE</button></div>').join(''):'<div class="empty">No plants recorded for this tent.</div>'}
+function fillEnvironment(){const e=q().env;$('airTemp').value=e.temp;$('humidity').value=e.rh;$('leafTemp').value=e.leaf;$('leafOffset').value=e.offset??db.offset;$('envTempRead').textContent=e.temp?e.temp+'°F':'—';$('envLeafRead').textContent=e.leaf?e.leaf+'°F':e.temp?Number(e.temp)+Number(e.offset??db.offset)+'°F':'—';$('envRhRead').textContent=e.rh?e.rh+'%':'—';const v=vpd(e.temp,e.rh,e.leaf,e.offset??db.offset);$('envVpdRead').textContent=v===null?'—':v.toFixed(2)+' kPa';$('envHistory').innerHTML=q().envHistory.length?q().envHistory.slice().reverse().map(x=>'<div class="row-item"><span><strong>'+esc(x.date)+'</strong><small>'+esc(x.temp)+'°F · '+esc(x.rh)+'% RH · '+esc(x.vpd)+' kPa</small></span></div>').join(''):'<div class="empty">No environment readings logged.</div>'}
+function fillReservoir(){const r=q().res,net=netPpm(r.feedPpm,r.sourcePpm);$('resVolume').value=r.volume;$('resUnit').value=r.unit;$('waterSource').value=r.source;$('sourcePpm').value=r.sourcePpm;$('feedPpm').value=r.feedPpm;$('resPh').value=r.ph;$('resVolumeRead').textContent=r.volume?r.volume+' '+r.unit:'—';$('resSourceRead').textContent=r.sourcePpm||'—';$('resFeedRead').textContent=r.feedPpm||'—';$('resNetRead').textContent=net===null?'—':net+' PPM';$('resHistory').innerHTML=q().resHistory.length?q().resHistory.slice().reverse().map(x=>'<div class="row-item"><span><strong>'+esc(x.date)+' · '+esc(x.volume)+' '+esc(x.unit)+'</strong><small>'+esc(x.source)+' source · '+esc(x.sourcePpm)+' PPM source · '+esc(x.feedPpm)+' PPM feed · pH '+esc(x.ph)+'</small></span></div>').join(''):'<div class="empty">No reservoir history saved.</div>'}
+function renderFeed(){const t=q();$('mixVolume').value=t.res.volume;$('mixUnit').value=t.res.unit;$('mixSource').value=t.res.sourcePpm;$('feedHistory').innerHTML=t.feedLogs.length?t.feedLogs.slice().reverse().map((x,i)=>'<div class="row-item"><span><strong>'+esc(x.date)+' · Feed '+esc(x.feed)+' PPM</strong><small>Runoff '+esc(x.runoff)+' PPM · pH '+esc(x.ph)+' · '+esc(x.notes)+'</small></span><button class="btn danger" data-remove-feed="'+(t.feedLogs.length-1-i)+'">REMOVE</button></div>').join(''):'<div class="empty">No feed or runoff entries yet.</div>';$('recipeList').innerHTML=t.recipes.length?t.recipes.map((x,i)=>'<div class="row-item"><span><strong>'+esc(x.name)+'</strong><small>'+esc(x.amount)+' · '+esc(x.date)+'</small></span><button class="btn danger" data-remove-recipe="'+i">REMOVE</button></div>').join(''):'<div class="empty">No additives saved.</div>'}
+function renderEquipment(){$('equipmentList').innerHTML=q().equipment.length?q().equipment.map((x,i)=>'<div class="row-item"><span><strong>'+esc(x.name)+'</strong><small>'+esc(x.type)+' · service '+esc(x.date||'not set')+' · '+esc(x.notes)+'</small></span><button class="btn danger" data-remove-equipment="'+i+'">REMOVE</button></div>').join(''):'<div class="empty">No equipment recorded for this tent.</div>'}
+function renderJournal(){$('journalList').innerHTML=q().journal.length?q().journal.slice().reverse().map(x=>'<div class="row-item"><span><strong>'+esc(x.date)+' · '+esc(x.type)+'</strong><small>'+esc(x.text)+'</small></span></div>').join(''):'<div class="empty">No journal entries yet.</div>'}
+function dateHasActivity(date){const t=q();return t.startDate===date||t.journal.some(x=>x.date===date)||t.feedLogs.some(x=>x.date===date)||t.envHistory.some(x=>x.date===date)||t.resHistory.some(x=>x.date===date)}
+function renderCalendar(){const y=calMonth.getFullYear(),m=calMonth.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();$('monthLabel').textContent=calMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});let h=['S','M','T','W','T','F','S'].map(x=>'<div class="dayname">'+x+'</div>').join('');for(let i=0;i<first.getDay();i++)h+='<div></div>';for(let d=1;d<=days;d++){const date=iso(new Date(y,m,d));h+='<button class="day '+(date===iso()?'today ':'')+(date===iso(selected)?'selected ':'')+(dateHasActivity(date)?'has':'')+'" data-date="'+date+'">'+d+'</button>'}$('calendarGrid').innerHTML=h;$('selectedDateLabel').textContent=selected.toLocaleDateString(undefined,{dateStyle:'full'});const t=q(),date=iso(selected),items=[];t.journal.filter(x=>x.date===date).forEach(x=>items.push(x.type+': '+x.text));t.feedLogs.filter(x=>x.date===date).forEach(x=>items.push('Feed '+x.feed+' PPM · runoff '+x.runoff+' PPM'));t.envHistory.filter(x=>x.date===date).forEach(x=>items.push('Environment '+x.temp+'°F · '+x.rh+'% RH'));t.resHistory.filter(x=>x.date===date).forEach(x=>items.push('Reservoir '+x.volume+' '+x.unit));$('selectedDayActivity').innerHTML=items.length?items.map(x=>'<div class="row-item">'+esc(x)+'</div>').join(''):'<div class="empty">No activity recorded for this day.</div>'}
+function renderIntelligence(){const b=q().targets[q().stage]||{};[['tMin','tmin'],['tMax','tmax'],['rhMin','rhmin'],['rhMax','rhmax'],['vMin','vmin'],['vMax','vmax']].forEach(([id,k])=>$(id).value=b[k]??'');const a=alerts(q());$('alertList').innerHTML=a.length?a.map(x=>'<div class="notice warn">'+esc(x)+'</div>').join(''):'<div class="notice">No readings are outside your saved alert bands.</div>'}
+function renderReports(){const t=q(),count=t.plants.length,records=t.journal.length+t.feedLogs.length+t.envHistory.length+t.resHistory.length;$('reportSummary').innerHTML=[['Plants',count],['Grow day',age(t.startDate)||'—'],['Journal',t.journal.length],['Feed logs',t.feedLogs.length],['Environment',t.envHistory.length],['Reservoir',t.resHistory.length]].map(x=>'<div class="metric"><label>'+x[0]+'</label><strong>'+x[1]+'</strong></div>').join('');const all=[...t.journal.map(x=>({date:x.date,title:'Journal · '+x.type,detail:x.text})),...t.feedLogs.map(x=>({date:x.date,title:'Feed log',detail:'Feed '+x.feed+' · runoff '+x.runoff+' PPM'})),...t.envHistory.map(x=>({date:x.date,title:'Environment',detail:x.temp+'°F · '+x.rh+'% RH'})),...t.resHistory.map(x=>({date:x.date,title:'Reservoir',detail:x.volume+' '+x.unit+' · '+x.feedPpm+' PPM'}))].sort((a,b)=>b.date.localeCompare(a.date));$('reportRecords').innerHTML=all.length?all.slice(0,30).map(x=>'<div class="row-item"><span><strong>'+esc(x.date)+' · '+esc(x.title)+'</strong><small>'+esc(x.detail)+'</small></span></div>').join(''):'<div class="empty">No records to report yet.</div>'}
+function renderView(){if(view==='overview')renderOverview();if(view==='plants'){fillProfile();renderPlants()}if(view==='environment')fillEnvironment();if(view==='reservoir')fillReservoir();if(view==='feed')renderFeed();if(view==='equipment')renderEquipment();if(view==='journal')renderJournal();if(view==='calendar')renderCalendar();if(view==='intelligence')renderIntelligence();if(view==='reports')renderReports();if(view==='settings')$('globalOffset').value=db.offset}
+function renderAll(){renderTents();renderView()}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)go(b.dataset.view)});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+document.querySelectorAll('[data-tent]').forEach(b=>b.addEventListener('click',()=>{active=Number(b.dataset.tent);renderAll()}));
+document.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>{const map={'Seedling':'Seedling','Vegetative':'Vegetative','Early Flower':'Early Flower','Harvest':'Harvest'};q().stage=map[b.dataset.stage];save()}));
+$('profileForm').addEventListener('submit',e=>{e.preventDefault();q().type=$('growType').value;q().stage=$('profileStage').value;q().startDate=$('startDate').value;q().medium=$('medium').value;save()});
+$('plantForm').addEventListener('submit',e=>{e.preventDefault();q().plants.push({name:$('plantName').value.trim(),strain:$('plantStrain').value.trim(),date:$('plantDate').value,stage:$('plantStage').value});e.target.reset();$('plantDate').value=iso();save()});
+$('envForm').addEventListener('submit',e=>{e.preventDefault();const t=q();t.env={temp:$('airTemp').value,rh:$('humidity').value,leaf:$('leafTemp').value,offset:Number($('leafOffset').value)};const v=vpd(t.env.temp,t.env.rh,t.env.leaf,t.env.offset);if(v!==null)t.envHistory.push({date:iso(),temp:t.env.temp,rh:t.env.rh,vpd:v.toFixed(2)});save()});
+$('resForm').addEventListener('submit',e=>{e.preventDefault();const t=q();t.res={volume:$('resVolume').value,unit:$('resUnit').value,source:$('waterSource').value,sourcePpm:$('sourcePpm').value,feedPpm:$('feedPpm').value,ph:$('resPh').value};t.resHistory.push({date:iso(),...t.res});save()});
+$('mixForm').addEventListener('submit',e=>{e.preventDefault();const vol=Number($('mixVolume').value),unit=$('mixUnit').value,target=Number($('targetPpm').value),source=Number($('mixSource').value),dose=Number($('dosePerGal').value);if(!(vol>0)||!(target>=source)||!(dose>=0)){ $('mixResult').textContent='Check volume, target PPM and source PPM.';return}const gallons=unit==='Liters'?vol/3.78541:vol,parts=Number($('baseType').value[0]),net=target-source,amount=gallons*dose;$('mixResult').textContent='Estimated net target: '+net+' PPM above source. Total base solution estimate: '+(amount*parts).toFixed(1)+' mL across '+parts+' part(s), or '+amount.toFixed(1)+' mL per part. This is a calculator estimate; verify product-specific labels.'});
+$('additiveForm').addEventListener('submit',e=>{e.preventDefault();const name=$('additiveName').value.trim();if(!name)return;q().recipes.push({name,amount:$('additiveAmount').value,date:iso()});e.target.reset();save()});
+$('feedForm').addEventListener('submit',e=>{e.preventDefault();q().feedLogs.push({date:$('feedDate').value||iso(),feed:$('logFeed').value,runoff:$('runoffPpm').value,ph:$('feedPh').value,notes:$('feedNotes').value});e.target.reset();$('feedDate').value=iso();save()});
+$('equipmentForm').addEventListener('submit',e=>{e.preventDefault();q().equipment.push({name:$('equipmentName').value.trim(),type:$('equipmentType').value,date:$('equipmentDate').value,notes:$('equipmentNotes').value});e.target.reset();save()});
+$('journalForm').addEventListener('submit',e=>{e.preventDefault();q().journal.push({date:$('entryDate').value||iso(),type:$('entryType').value,text:$('entryText').value.trim()});e.target.reset();$('entryDate').value=iso();save()});
+$('targetForm').addEventListener('submit',e=>{e.preventDefault();q().targets[q().stage]={tmin:$('tMin').value,tmax:$('tMax').value,rhmin:$('rhMin').value,rhmax:$('rhMax').value,vmin:$('vMin').value,vmax:$('vMax').value};save()});
+$('prevMonth').addEventListener('click',()=>{calMonth.setMonth(calMonth.getMonth()-1);renderCalendar()});$('nextMonth').addEventListener('click',()=>{calMonth.setMonth(calMonth.getMonth()+1);renderCalendar()});
+$('calendarGrid').addEventListener('click',e=>{const b=e.target.closest('[data-date]');if(b){selected=new Date(b.dataset.date+'T12:00:00');renderCalendar()}});
+$('plantRoster').addEventListener('click',e=>{const b=e.target.closest('[data-remove-plant]');if(b){q().plants.splice(Number(b.dataset.removePlant),1);save()}});
+$('plantLineup').addEventListener('click',e=>{const b=e.target.closest('[data-remove-plant]');if(b){q().plants.splice(Number(b.dataset.removePlant),1);save()}});
+$('feedHistory').addEventListener('click',e=>{const b=e.target.closest('[data-remove-feed]');if(b){q().feedLogs.splice(Number(b.dataset.removeFeed),1);save()}});
+$('recipeList').addEventListener('click',e=>{const b=e.target.closest('[data-remove-recipe]');if(b){q().recipes.splice(Number(b.dataset.removeRecipe),1);save()}});
+$('equipmentList').addEventListener('click',e=>{const b=e.target.closest('[data-remove-equipment]');if(b){q().equipment.splice(Number(b.dataset.removeEquipment),1);save()}});
+$('botForm').addEventListener('submit',e=>{e.preventDefault();askBot($('botQuestion').value)});
+document.querySelectorAll('[data-bot]').forEach(b=>b.addEventListener('click',()=>askBot(b.dataset.bot)));
+function askBot(question){const s=String(question).toLowerCase();let a='I can help explain the app. Try asking about tent isolation, leaf VPD, net feed PPM or backups.';if(s.includes('tent'))a='Each tent has its own plants, profile, environment, reservoir, feed records, equipment and journal. Switch tents at the top; their records remain separate.';else if(s.includes('vpd'))a='Leaf VPD is calculated from air temperature, relative humidity and leaf temperature. If leaf temperature is blank, the saved leaf offset is applied to air temperature. The displayed value is kPa.';else if(s.includes('ppm')||s.includes('feed'))a='Net feed PPM is total feed PPM minus the source-water PPM. Feed and runoff readings are saved as dated records.';else if(s.includes('backup')||s.includes('export'))a='Open Settings & Backup and choose Export Backup. This downloads a JSON file containing all three tent records. Import replaces this app dataset after confirmation.';$('botAnswer').textContent=a}
+$('saveOffset').addEventListener('click',()=>{const n=Number($('globalOffset').value);if(!Number.isFinite(n))return alert('Enter a valid offset.');db.offset=n;q().env.offset=n;save()});
+$('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hoodieghost-grows-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)});
+$('importFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=normalizeData(JSON.parse(await f.text()));if(!confirm('Import and replace this app dataset across all three tents? Export a backup first if needed.'))return;db=d;active=0;save()}catch(err){alert('Backup not imported: '+err.message)}finally{e.target.value=''}});
+$('resetData').addEventListener('click',()=>{if(!confirm('Clear this new app dataset from this browser? This cannot be undone.'))return;db=blankData();active=0;save()});
+$('entryDate').value=iso();$('plantDate').value=iso();$('feedDate').value=iso();renderAll();
+</script></body></html>
