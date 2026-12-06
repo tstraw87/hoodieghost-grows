@@ -380,6 +380,18 @@ const GrowEngine={
  activity(index,date){
   const q=data.tents[index],out=[];if(q.startDate===date)out.push('grow start');if(q.proPlants.some(p=>p.date===date))out.push('plant start');if(q.journal.some(x=>x.date===date))out.push('journal');if(q.feedLogs.some(x=>x.date===date))out.push('feed');if(q.resHistory.some(x=>x.date===date))out.push('reservoir');if(q.envHistory.some(x=>x.date===date))out.push('environment');if(q.proTasks.some(x=>x.date===date))out.push('task');return out;
  },
+ activityDetails(index,date){
+  const q=data.tents[index],items=[];
+  if(q.startDate===date)items.push({type:'Grow start',text:'Tent grow start date'});
+  q.plants.filter(p=>p.date===date).forEach(p=>items.push({type:'Plant start',text:p.name+(p.strain?' · '+p.strain:'')}));
+  q.proPlants.filter(p=>p.date===date).forEach(p=>items.push({type:'Plant start',text:p.name+(p.strain?' · '+p.strain:'')+' · '+(p.stage||'Stage not set')}));
+  q.envHistory.filter(x=>x.date===date).forEach(x=>items.push({type:'Environment',text:'Air '+x.temp+'°F · RH '+x.rh+'% · VPD '+x.vpd+' kPa'}));
+  q.resHistory.filter(x=>x.date===date).forEach(x=>items.push({type:'Reservoir',text:(x.volume||'—')+' '+(x.unit||'')+' · '+(x.source||'')+' source '+(x.sourcePpm||'—')+' PPM · feed '+(x.feedPpm||'—')+' PPM · pH '+(x.ph||'—')}));
+  q.feedLogs.filter(x=>x.date===date).forEach(x=>items.push({type:'Feed / runoff',text:'Feed '+(x.feed||'—')+' PPM · runoff '+(x.runoff||'—')+' PPM · pH '+(x.ph||'—')+(x.notes?' · '+x.notes:'')}));
+  q.journal.filter(x=>x.date===date).forEach(x=>items.push({type:'Journal · '+x.type,text:x.text}));
+  q.proTasks.filter(x=>x.date===date).forEach(x=>items.push({type:'Task due',text:x.text}));
+  return items;
+ },
  serialize(){return JSON.stringify(normalizeData(data),null,2)}
 };
 function save(){
@@ -449,8 +461,8 @@ function renderCalendar(){
  for(let i=0;i<offset;i++)out+='<div class="calendar-day empty-day"></div>';
  for(let d=1;d<=days;d++){const date=new Date(y,m,d),key=localDateKey(date),activity=GrowEngine.activity(activeTent,key);out+='<button class="calendar-day '+(key===today?'today ':'')+(key===localDateKey(selectedDate)?'selected':'')+'" data-date="'+key+'">'+d+(activity.length?'<small>● '+esc(activity.join(' · '))+'</small>':'')+'</button>'}
  $('calendarGrid').innerHTML=out;
- const selected=GrowEngine.activity(activeTent,localDateKey(selectedDate));
- $('selectedDayActivity').innerHTML=selected.length?'<div class="notice">'+selected.map(esc).join(' · ')+'</div>':'<div class="empty">No saved activity for this date in Tent 0'+(activeTent+1)+'.</div>';
+ const selected=GrowEngine.activityDetails(activeTent,localDateKey(selectedDate));
+ $('selectedDayActivity').innerHTML=selected.length?selected.map(x=>'<div class="data-row"><div class="data-row-main"><small>'+esc(x.type)+'</small><strong style="margin-top:4px;white-space:pre-wrap">'+esc(x.text)+'</strong></div></div>').join(''):'<div class="empty">No saved activity for this date in Tent 0'+(activeTent+1)+'.</div>';
 }
 function renderTargets(){
  const q=tent(),body=$('targetTable').querySelector('tbody'),keys=['tmin','tmax','rhmin','rhmax','vmin','vmax'];
