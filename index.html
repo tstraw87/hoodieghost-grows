@@ -315,12 +315,63 @@ input:focus,select:focus,textarea:focus{border-color:#b4c995;box-shadow:0 0 0 2p
 }
 @media(prefers-reduced-motion:reduce){.scene-mascot,.scene-fan:before,.scene-airflow{animation:none!important}}
 
+
+/* HOODIEGHOST NEON LAB CORRECTION */
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+:root{--bg:#141617;--panel:#1d1f21;--panel2:#242729;--line:#3a4142;--green:#66ff33;--green2:#b9ff9c;--purple:#a875ff;--cyan:#63e6e2;--text:#fff;--muted:#a2aaa6;--red:#ff707b;--amber:#ffc66e;--shadow:0 20px 56px #000b}
+body{background:radial-gradient(ellipse at 78% 4%,#66ff3318,transparent 31%),radial-gradient(ellipse at 8% 35%,#a875ff18,transparent 36%),#141617;color:#fff}
+.brand-name{font-family:Creepster,cursive;font-size:clamp(25px,3.1vw,38px);letter-spacing:1.5px;color:#fff;text-shadow:0 0 12px #66ff3340}
+.brand-name span,.tent-index,.big-stage{color:#66ff33}
+.brand-logo{border:1px solid #66ff33;box-shadow:0 0 0 2px #66ff331f,0 0 28px #66ff3335}
+.system-state{color:#b9ff9c}.state-dot{background:#66ff33;box-shadow:0 0 15px #66ff33}
+.tent-button{background:linear-gradient(145deg,#24292a,#171a1b);border-color:#3c4444;color:#fff}
+.tent-button.active{background:linear-gradient(115deg,#203421,#171f19);border-color:#66ff33;box-shadow:0 0 0 1px #66ff3345,0 0 25px #66ff3328}
+.nav-button{background:#1b1e20;border-color:#3b4243;color:#d2d7d3}
+.nav-button.active,.button.primary{background:#66ff33;border-color:#baff9c;color:#101510;box-shadow:0 0 18px #66ff3340}
+.hero-scene{border:1px solid #66ff3377;background-color:#101515;box-shadow:0 24px 65px #000c,0 0 0 1px #66ff3320,0 0 32px #66ff3312}
+.hero-scene:before{background:linear-gradient(90deg,#050808c9,#05080855 38%,#05080810 75%,#05080855),linear-gradient(0deg,#050808e8,transparent 49%,#05080855),repeating-linear-gradient(0deg,transparent 0 3px,#ffffff08 4px)}
+.hero-scene:after{background:radial-gradient(ellipse at 72% 72%,#66ff3338,transparent 42%),radial-gradient(ellipse at 90% 16%,#a875ff45,transparent 38%);animation:labPulse 4.5s ease-in-out infinite alternate,labDrift 15s linear infinite}
+@keyframes labPulse{0%{opacity:.35;filter:brightness(.85)}100%{opacity:1;filter:brightness(1.35)}}
+@keyframes labDrift{0%{background-position:0 0,0 0}50%{background-position:18px -12px,-20px 13px}100%{background-position:0 0,0 0}}
+.scene-title{font-family:Creepster,cursive;font-size:clamp(35px,4.5vw,58px);color:#fff;text-shadow:2px 3px 0 #000,0 0 18px #66ff3355}
+.scene-title span{color:#66ff33;text-shadow:0 0 22px #66ff3370}
+.scene-status{border-color:#66ff33;background:#081009ed;color:#b9ff9c;box-shadow:0 0 16px #66ff3333;animation:statusBlink 2.8s ease-in-out infinite}
+@keyframes statusBlink{50%{box-shadow:0 0 25px #66ff3370}}
+/* This was a duplicate greenhouse thumbnail, not a plant illustration. */
+.scene-plant{display:none!important}
+.scene-mascot{display:block!important;left:3.5%;bottom:145px;width:clamp(145px,25%,235px);max-height:52%;padding:7px;border-radius:50%;object-fit:contain;border:1px solid #66ff33;background:#101313;box-shadow:0 0 0 4px #66ff3325,0 0 32px #66ff3355,0 14px 28px #000d;animation:mascotHover 4.8s ease-in-out infinite}
+@keyframes mascotHover{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.scene-fan{top:30%;width:76px;height:76px;border:3px solid #a6b8ae;background:radial-gradient(circle,#66ff33 0 5%,#11191a 7% 19%,#263536 21% 100%);box-shadow:0 0 0 4px #050808a8,0 0 24px #66ff3340;opacity:.95}
+.scene-fan:before{inset:8px;border-radius:50%;background:conic-gradient(#d4e7db 0 19deg,transparent 20deg 70deg,#d4e7db 71deg 90deg,transparent 91deg 160deg,#d4e7db 161deg 180deg,transparent 181deg 250deg,#d4e7db 251deg 270deg,transparent 271deg);mask:none;filter:drop-shadow(0 0 4px #66ff3370);animation:fanRotate .72s linear infinite}
+.scene-fan:after{left:42%;top:42%;width:16%;height:16%;background:#66ff33;box-shadow:0 0 12px #66ff33}
+.fan-left{left:3%}.fan-right{right:3%}
+@keyframes fanRotate{to{transform:rotate(360deg)}}
+.scene-airflow{inset:17% 0 27%;opacity:.8;background:repeating-linear-gradient(166deg,transparent 0 29px,#66ff3310 30px,#66ff3380 31px,#66ff331c 33px,transparent 35px 65px),repeating-linear-gradient(8deg,transparent 0 47px,#a875ff10 48px,#a875ff55 49px,transparent 51px 95px);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);animation:airflowTravel 3.8s linear infinite}
+@keyframes airflowTravel{from{background-position:0 0,0 0}to{background-position:180px 0,-140px 0}}
+.stage-card{background:linear-gradient(155deg,#222729f5,#101414f8);border-color:#45504b}
+.stage-card.active{border-color:#66ff33;background:linear-gradient(155deg,#253b27f5,#141d16f5);box-shadow:0 0 20px #66ff3345}
+.panel,.metric{background:linear-gradient(145deg,#242729,#1a1d1f 78%);border-color:#3b4444;box-shadow:0 14px 32px #0007}
+.stat{background:#111516;border-color:#394342}
+.stat strong,.metric strong{color:#b9ff9c}
+input,select,textarea{background:#111516;border-color:#424c49;color:#fff}
+input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2px #66ff3328}
+.button{background:#203322;border-color:#54764a;color:#d4ffc4}
+.button.secondary{background:#202729;border-color:#4b5a5b;color:#e3eeee}
+.notice{border-color:#66ff33;background:#1a2a1c;color:#d7f2ce}
+.notice.warn,.alert-item{border-color:#ffc66e;background:#302719;color:#f1d8ae}
+.pill{border-color:#4f7947;color:#b9ff9c;background:#17251a}
+.calendar-day{background:#111718;border-color:#394443}
+.calendar-day.selected{background:#1d3422;border-color:#66ff33}
+.trend-bar{background:linear-gradient(180deg,#66ff33,#315d35);box-shadow:0 0 10px #66ff3340}
+@media(max-width:680px){.brand-name{font-size:24px}.scene-mascot{left:2%;bottom:130px;width:31%;max-height:40%;padding:4px}.scene-fan{width:48px;height:48px;top:26%}.scene-airflow{inset:20% 0 32%}}
+@media(prefers-reduced-motion:reduce){.scene-mascot,.scene-fan:before,.scene-airflow,.hero-scene:after,.scene-status{animation:none!important}}
+
 </style>
 </head>
 <body>
 <div class="app-shell">
 <header class="topbar">
- <div class="brand"><img class="brand-logo" src="./hoodieghost-logo.jpg" alt="Original HoodieGhost Grows character and lettering"><div class="brand-copy"><div class="brand-tag">Original character · Original artwork · Grow room command interface</div></div></div>
+ <div class="brand"><img class="brand-logo" src="./hoodieghost-logo.jpg" alt="Original HoodieGhost Grows character and lettering"><div class="brand-copy"><div class="brand-name">HOODIEGHOST <span>GROWS</span></div><div class="brand-tag">Original character · Original artwork · Grow room command interface</div></div></div>
  <div class="system-state"><span class="state-dot"></span><span>Local grow system</span></div>
 </header>
 <div class="tent-strip" id="tentStrip">
