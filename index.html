@@ -130,10 +130,11 @@ body{
  text-shadow:0 0 25px #66ff3380,2px 3px 0 #050806;
 }
 .mascot{
- width:clamp(205px,26%,315px);
+ width:clamp(205px,24%,295px);
  height:auto;
  aspect-ratio:auto;
  max-height:55%;
+ bottom:145px;
  object-fit:contain;
  object-position:left bottom;
  border:0;
@@ -213,7 +214,7 @@ body{
  .brand-title{font-size:clamp(25px,7vw,34px);letter-spacing:.8px}
  .brand-sub{font-size:8px;letter-spacing:1.2px}
  .hero{min-height:555px;background-size:auto 100%}
- .mascot{width:37%;max-height:43%;bottom:125px}
+ .mascot{width:37%;max-height:43%;bottom:145px}
  .hero-foot{left:8px;right:8px;bottom:8px;padding:9px}
  .stage img{height:52px}
  .tent{min-height:66px}
@@ -225,7 +226,7 @@ body{
 
 /* Living scene artwork: stage sprite + drifting branded atmosphere */
 .scene-plant{
- position:absolute;z-index:2;right:7%;bottom:112px;width:min(32%,280px);height:190px;
+ position:absolute;z-index:2;right:7%;bottom:145px;width:min(31%,280px);height:190px;
  background-image:url('./stage-art-strip.webp');background-repeat:no-repeat;
  background-size:400% auto;background-position:12.5% 32%;
  filter:drop-shadow(0 10px 20px #000d);
@@ -255,7 +256,7 @@ body{
 .hero[data-tent="3"]{border-color:#a875ff}
 .hero[data-tent="3"]:after{filter:hue-rotate(-22deg) saturate(1.14)}
 @media(max-width:620px){
- .scene-plant{right:2%;bottom:135px;width:40%;height:145px;background-size:400% auto}
+ .scene-plant{right:2%;bottom:145px;width:40%;height:145px;background-size:400% auto}
 }
 @media(prefers-reduced-motion:reduce){.scene-plant{animation:none!important}.hero:after{animation:none!important}}
 
