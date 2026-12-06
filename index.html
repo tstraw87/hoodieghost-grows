@@ -288,6 +288,22 @@ input:focus,select:focus,textarea:focus{border-color:#d6b16a;box-shadow:0 0 0 2p
 }
 @media(prefers-reduced-motion:reduce){.scene-fan:before,.scene-airflow,.scene-plant,.hero-scene:after,.state-dot{animation:none!important}}
 
+
+/* Illustrated asset accents: decorative only, never cover controls or data. */
+.main-nav{background:url('./06-dashboard-navigation-icons.webp') right center/auto 42px no-repeat}
+#view-environment .content-grid:first-of-type .panel:first-child:after,
+#view-environment .content-grid:first-of-type .panel:last-child:after,
+#view-reservoir .content-grid:first-of-type .panel:first-child:after,
+#view-plants .content-grid:first-of-type .panel:last-child:after{
+ content:"";position:absolute;right:10px;bottom:10px;width:108px;height:82px;
+ background-position:right bottom;background-repeat:no-repeat;background-size:contain;
+ opacity:.16;pointer-events:none;filter:saturate(.8);
+}
+#view-environment .content-grid:first-of-type .panel:first-child:after{background-image:url('./07-environment-and-root-zone-art.webp')}
+#view-reservoir .content-grid:first-of-type .panel:first-child:after{background-image:url('./04-reservoir-and-nutrient-system.webp')}
+#view-plants .content-grid:first-of-type .panel:last-child:after{background-image:url('./03-plant-stage-progression.webp')}
+#view-environment .content-grid:first-of-type .panel:last-child:after{background-image:url('./05-grow-equipment.webp')}
+@media(max-width:680px){.main-nav{background-image:none}}
 </style>
 </head>
 <body>
@@ -561,8 +577,8 @@ function renderTentStrip(){
 function renderOverview(){
  const q=tent(),age=daysSince(q.startDate),v=vpdCalc(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset),net=netPpm(q.res.feedPpm,q.res.sourcePpm),count=GrowEngine.plantCount(activeTent),scene=$('heroScene'),art=stageArtKey(q.stage);
  setText('sceneTentName','Tent 0'+(activeTent+1));setText('sceneStage',q.stage);setText('scenePlantCount',String(count).padStart(2,'0')+' PLANTS');
- scene.style.backgroundImage='url('+(activeTent===2?'./open-grow-tent.jpg':'./02-grow-room-tent-background.webp')+')';
- scene.style.backgroundSize=activeTent===2?'cover':'200% 100%';scene.style.backgroundPosition=activeTent===2?'center center':activeTent===1?'right center':'left center';
+ scene.style.backgroundImage='url(./02-grow-room-tent-background.webp)';
+ scene.style.backgroundSize='300% 100%';scene.style.backgroundPosition=['left center','center center','right center'][activeTent];
  $('scenePlant').style.backgroundPosition=stagePosition(art)+' top';
  document.querySelectorAll('[data-artstage]').forEach(b=>b.classList.toggle('active',b.dataset.artstage===art));
  setText('overviewType',q.type.toUpperCase());setText('overviewStage',q.startDate?q.stage:'Not started');setText('overviewAge',age?'Day '+age+' · '+q.medium:'Set a start date to track age');setText('overviewCount',count);setText('overviewDay',age||'—');
