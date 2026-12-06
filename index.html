@@ -336,9 +336,39 @@ const STAGES=['Seed / Germination','Seedling','Vegetative','Early Flower','Mid F
 const blankTent=()=>({type:'Photoperiod',stage:STAGES[0],startDate:'',medium:'Coco',plants:[],env:{temp:'',rh:'',leaf:'',offset:-2},envHistory:[],res:{volume:'',unit:'Gallons',source:'RO',sourcePpm:'',feedPpm:'',ph:''},resHistory:[],feedLogs:[],recipes:[],equipment:[],journal:[],targets:{},tasks:[]});
 const blankData=()=>({version:1,offset:-2,tents:[blankTent(),blankTent(),blankTent()]});
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
-function normalizeTent(x){const b=blankTent(),q=obj(x)?x:{};return {...b,...q,env:{...b.env,...(obj(q.env)?q.env:{})},res:{...b.res,...(obj(q.res)?q.res:{})},plants:Array.isArray(q.plants)?q.plants:[],envHistory:Array.isArray(q.envHistory)?q.envHistory:[],resHistory:Array.isArray(q.resHistory)?q.resHistory:[],feedLogs:Array.isArray(q.feedLogs)?q.feedLogs:[],recipes:Array.isArray(q.recipes)?q.recipes:[],equipment:Array.isArray(q.equipment)?q.equipment:[],journal:Array.isArray(q.journal)?q.journal:[],targets:obj(q.targets)?q.targets:{},tasks:Array.isArray(q.tasks)?q.tasks:[]}}
-function normalizeData(x){if(!obj(x)||!Array.isArray(x.tents)||x.tents.length!==3)throw Error('Backup must contain exactly three tent records.');return {...blankData(),...x,tents:x.tents.map(normalizeTent),offset:Number.isFinite(Number(x.offset))?Number(x.offset):-2}}
-function load(){try{const raw=localStorage.getItem(KEY);if(raw)return normalizeData(JSON.parse(raw))}catch(e){console.warn('Could not load app data',e)}return blankData()}
+function normalizeTent(x){
+ const b=blankTent(),q=obj(x)?x:{};
+ const {proPlants,proTargets,proTasks,...rest}=q;
+ const plants=[...(Array.isArray(q.plants)?q.plants:[]),...(Array.isArray(proPlants)?proPlants:[])];
+ const recipes=Array.isArray(q.recipes)?q.recipes.map(r=>obj(r)?{...r,amount:r.amount??r.summary??''}:r):[];
+ const targets={...(obj(proTargets)?proTargets:{}),...(obj(q.targets)?q.targets:{})};
+ const tasks=[...(Array.isArray(proTasks)?proTasks:[]),...(Array.isArray(q.tasks)?q.tasks:[])];
+ return {...b,...rest,stage:q.stage==='Not started'?'Seed / Germination':q.stage||b.stage,
+  env:{...b.env,...(obj(q.env)?q.env:{})},res:{...b.res,...(obj(q.res)?q.res:{})},
+  plants,envHistory:Array.isArray(q.envHistory)?q.envHistory:[],
+  resHistory:Array.isArray(q.resHistory)?q.resHistory:[],feedLogs:Array.isArray(q.feedLogs)?q.feedLogs:[],
+  recipes,equipment:Array.isArray(q.equipment)?q.equipment:[],journal:Array.isArray(q.journal)?q.journal:[],
+  targets,tasks};
+}
+function normalizeData(x){
+ if(!obj(x)||!Array.isArray(x.tents)||x.tents.length!==3)throw Error('Backup must contain exactly three tent records.');
+ const prefs=obj(x.prefs)?x.prefs:{},savedOffset=x.offset??prefs.offset;
+ return {...blankData(),...x,tents:x.tents.map(normalizeTent),
+  offset:Number.isFinite(Number(savedOffset))?Number(savedOffset):-2};
+}
+function load(){
+ try{const raw=localStorage.getItem(KEY);if(raw)return normalizeData(JSON.parse(raw))}
+ catch(e){console.warn('Could not load current app data',e)}
+ for(const legacyKey of ['hoodieghost_freshroom_v2','hoodieghost_grows_professional_v1']){
+  try{const raw=localStorage.getItem(legacyKey);if(!raw)continue;
+   const migrated=normalizeData(JSON.parse(raw));
+   localStorage.setItem(KEY,JSON.stringify(migrated));
+   console.info('Migrated saved grow data from',legacyKey);
+   return migrated;
+  }catch(e){console.warn('Could not migrate saved grow data from',legacyKey,e)}
+ }
+ return blankData();
+}
 let db=load(),active=0,view='overview',calMonth=new Date(),selected=new Date();
 const $=id=>document.getElementById(id),q=()=>db.tents[active],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
