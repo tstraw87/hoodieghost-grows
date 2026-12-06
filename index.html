@@ -1517,8 +1517,8 @@ function syncComicScene(){
  const scene=document.querySelector('#view-overview .scene');
  const art=document.querySelector('#view-overview .scene-stage-plant');
  if(!scene||!art||typeof stageArt==='undefined')return;
- const stage=t().stage||'Seedling';
- const key=stage==='Seed / Germination'?'Seedling':(stage==='Harvest'?'Harvest & Drying':stage);
+ const stage=t().stage||'Seed / Germination';
+ const key=stage==='Seed / Germination'||stage==='Seedling'?'Seedling':stage==='Vegetative'?'Vegetative':['Early Flower','Mid Flower','Late Flower','Flowering'].includes(stage)?'Flowering':stage==='Harvest'||stage==='Harvest & Drying'?'Harvest & Drying':'Seedling';
  art.innerHTML=stageArt[key]||stageArt['Seedling'];
  art.setAttribute('aria-label',stage+' artwork for Tent '+(activeTent+1));
  scene.dataset.tent=String(activeTent+1);
