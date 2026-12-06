@@ -401,6 +401,18 @@ input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2p
  .art-ribbon.compact img{max-height:75px}
 }
 
+
+/* Dedicated equipment artwork dock: detailed source illustration, not CSS icon substitutes. */
+.equipment-dock{
+ display:flex;align-items:center;gap:18px;margin:13px 0 14px;padding:9px 16px;
+ border:1px solid #66ff3352;border-radius:10px;
+ background:linear-gradient(100deg,#111716,#1b2021 50%,#111716);
+ box-shadow:inset 0 0 28px #66ff330d,0 12px 30px #0005;overflow:hidden
+}
+.equipment-dock-label{flex:0 0 155px;color:#b9ff9c;font:10px 'DM Mono',monospace;letter-spacing:1.4px;line-height:1.5}
+.equipment-dock img{display:block;width:min(100%,790px);height:auto;max-height:88px;object-fit:contain;object-position:left center}
+@media(max-width:680px){.equipment-dock{gap:8px;padding:7px 9px}.equipment-dock-label{flex-basis:90px;font-size:8px}.equipment-dock img{max-height:64px}}
+
 </style>
 </head>
 <body>
@@ -447,6 +459,7 @@ input:focus,select:focus,textarea:focus{border-color:#66ff33;box-shadow:0 0 0 2p
    <div class="panel"><div class="panel-heading"><strong>Reservoir snapshot</strong><span>LIVE DATA</span></div><div class="stat-grid"><div class="stat"><label>Volume</label><strong id="dashReservoir">—</strong><small id="dashWater">Water source not set</small></div><div class="stat"><label>Net feed</label><strong id="dashNetPpm">—</strong><small>Feed minus source PPM</small></div><div class="stat"><label>Reservoir pH</label><strong id="dashPh">—</strong><small>Last saved reading</small></div><div class="stat"><label>Feed logs</label><strong id="dashFeedCount">0</strong><small id="dashLastFeed">No feed logged</small></div></div></div>
   </aside>
  </div>
+ <div class="equipment-dock" aria-label="Illustrated grow-room equipment"><div class="equipment-dock-label">HOODIEGHOST LAB / EQUIPMENT BAY</div><img src="./05-grow-equipment.webp" alt="Illustrated circulation fans, filtration, LED lighting and environmental equipment"></div>
  <div class="metrics-grid">
   <div class="metric"><label>Air temperature</label><strong id="metricTemp">—</strong><small>Degrees Fahrenheit</small></div>
   <div class="metric"><label>Relative humidity</label><strong id="metricRh">—</strong><small>Room humidity</small></div>
