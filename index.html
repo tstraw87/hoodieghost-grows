@@ -523,6 +523,10 @@ function runEngineSelfTests(){
   GrowEngine.updateReservoir(0,{feedPpm:'700',sourcePpm:'100'});
   GrowEngine.recordFeed(0,{feed:'700',runoff:'800',ph:'5.9',notes:'test'});
   check('feed history stays in its tent',sample.tents[0].feedLogs.length===1&&sample.tents[1].feedLogs.length===0);
+  GrowEngine.updateReservoir(0,{volume:'5',unit:'Gallons',source:'RO',sourcePpm:'100',feedPpm:'700',ph:'5.8'});
+  check('reservoir saves a dated history record',sample.tents[0].resHistory.length===1);
+  GrowEngine.recordFeed(0,{date:'2026-12-04',feed:'700',runoff:'800',ph:'5.9',notes:'backfill'});
+  check('feed logs accept a selected historical date',sample.tents[0].feedLogs[1].date==='2026-12-04');
   check('broad stage names map to detailed stages',GrowEngine.setStage(0,'Flowering')==='Early Flower'&&GrowEngine.setStage(0,'Harvest & Drying')==='Harvest');
   GrowEngine.setStage(0,'Vegetative');sample.tents[0].env={temp:'90',rh:'50',leaf:'',offset:-2};
   GrowEngine.saveTargets(0,{Vegetative:{tmin:70,tmax:80}});
