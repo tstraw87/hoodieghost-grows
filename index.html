@@ -1354,6 +1354,102 @@ proRender();
 })();
 
 
+
+/* === GROW ENGINE FOUNDATION (UI-INDEPENDENT, BACKWARD-COMPATIBLE) === */
+(function(){
+ 'use strict';
+ const isRecord = value => !!value && typeof value === 'object' && !Array.isArray(value);
+ const arrayOrEmpty = value => Array.isArray(value) ? value : [];
+ const copyRecord = value => isRecord(value) ? value : {};
+ const stages = ['Seed / Germination','Seedling','Vegetative','Early Flower','Mid Flower','Late Flower','Harvest'];
+ const blank = () => blankTent();
+ function normalizeTent(input){
+  const source=copyRecord(input),base=blank();
+  return {
+   ...base,...source,
+   env:{...base.env,...copyRecord(source.env)},
+   res:{...base.res,...copyRecord(source.res)},
+   plants:arrayOrEmpty(source.plants),
+   envHistory:arrayOrEmpty(source.envHistory),
+   feedLogs:arrayOrEmpty(source.feedLogs),
+   journal:arrayOrEmpty(source.journal),
+   recipes:arrayOrEmpty(source.recipes),
+   ...(Array.isArray(source.proPlants)?{proPlants:source.proPlants}:{}),
+   ...(isRecord(source.proTargets)?{proTargets:source.proTargets}:{}),
+   ...(Array.isArray(source.proTasks)?{proTasks:source.proTasks}:{})
+  };
+ }
+ function normalizeData(input){
+  if(!isRecord(input)||!Array.isArray(input.tents)||input.tents.length!==3) throw new Error('Backup must contain exactly three tents.');
+  return {...input,offset:Number.isFinite(Number(input.offset))?Number(input.offset):-2,tents:input.tents.map(normalizeTent)};
+ }
+ function localDateKey(date){
+  const d=date instanceof Date?date:new Date(date);
+  if(!Number.isFinite(d.getTime())) return '';
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ }
+ function daysSince(date,now=new Date()){
+  if(!date) return null;
+  const m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(date));
+  if(!m) return null;
+  const start=Date.UTC(+m[1],+m[2]-1,+m[3]);
+  const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  if(!Number.isFinite(start)||start>today) return start>today?0:null;
+  return Math.floor((today-start)/86400000)+1;
+ }
+ function vpd(temp,rh,leaf,offset=-2){
+  if(temp===''||rh===''||temp===null||rh===null||!Number.isFinite(Number(temp))||!Number.isFinite(Number(rh))) return null;
+  const air=Number(temp),humidity=Number(rh);
+  if(humidity<0||humidity>100) return null;
+  const leafTemp=leaf===''||leaf===null?air+Number(offset||0):Number(leaf);
+  if(!Number.isFinite(leafTemp)) return null;
+  const svp=c=>0.6108*Math.exp((17.27*c)/(c+237.3));
+  const toC=f=>(f-32)*5/9;
+  return Math.max(0,svp(toC(leafTemp))-(humidity/100)*svp(toC(air)));
+ }
+ function netPpm(feed,source){
+  if(feed===''||source===''||feed===null||source===null||!Number.isFinite(Number(feed))||!Number.isFinite(Number(source))) return null;
+  return Number(feed)-Number(source);
+ }
+ function validateBackup(value){ return isRecord(value)&&Array.isArray(value.tents)&&value.tents.length===3&&value.tents.every(isRecord); }
+ function serialize(value){ return JSON.stringify(normalizeData(value),null,2); }
+ window.GrowEngine=Object.freeze({stages,normalizeTent,normalizeData,localDateKey,daysSince,vpd,netPpm,validateBackup,serialize});
+ /* Keep legacy data in-place while upgrading missing fields; unknown saved fields survive. */
+ data=normalizeData(data);
+ /* Replace the fragile save routine with an error-aware save while retaining its UI contract. */
+ save=function(){
+  try{localStorage.setItem(KEY,JSON.stringify(data));}
+  catch(error){console.error('HOODIEGHOST GROWS could not save to browser storage.',error);alert('Your changes are still on screen, but this browser could not save them. Export a backup before closing this page.');}
+  render();
+ };
+ age=function(){return GrowEngine.daysSince(t().startDate)};
+ vpdCalc=function(temp,rh,leaf,offset){return GrowEngine.vpd(temp,rh,leaf,offset)};
+ netPpm=function(){const r=t().res;return GrowEngine.netPpm(r.feedPpm,r.sourcePpm)};
+ /* Local calendar keys avoid UTC date shifts on iPhone/iPad time zones. */
+ const calendarScript=[...document.scripts].find(x=>x.textContent.includes('function renderCalendar'));
+ if(calendarScript){
+  calendarScript.textContent=calendarScript.textContent
+   .replaceAll("new Date().toISOString().slice(0,10)","GrowEngine.localDateKey(new Date())")
+   .replaceAll("date.toISOString().slice(0,10)","GrowEngine.localDateKey(date)")
+   .replaceAll("selectedDate.toISOString().slice(0,10)","GrowEngine.localDateKey(selectedDate)");
+ }
+ const originalExport=$('exportData').onclick;
+ $('exportData').onclick=()=>{const blob=new Blob([GrowEngine.serialize(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hoodieghost-grow-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ $('importFile').onchange=async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  try{
+   const parsed=JSON.parse(await file.text());
+   if(!GrowEngine.validateBackup(parsed)) throw new Error('Backup must contain exactly three tent records.');
+   if(!confirm('Import this backup and replace the grow records currently stored on this device? Export a backup first if you want to keep both.')){e.target.value='';return}
+   data=GrowEngine.normalizeData(parsed);activeTent=0;save();alert('Backup imported successfully.'); 
+  }catch(error){alert('Backup not imported: '+(error.message||'The file could not be read.'))}
+  e.target.value='';
+ };
+ /* Expose a stable engine version marker for diagnostics and future UI work. */
+ document.documentElement.dataset.growEngine='1';
+})();
+/* === END GROW ENGINE FOUNDATION === */
+
 /* === PER-TENT GRAPHIC-NOVEL STAGE ART === */
 function syncComicScene(){
  const scene=document.querySelector('#view-overview .scene');
