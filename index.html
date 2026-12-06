@@ -832,6 +832,46 @@ input,select,textarea{background:#050b07;border-color:#315b2b}
 #view-overview .stage-card .stage-thumb svg{display:block!important;width:100%!important;height:100%!important;visibility:visible!important;opacity:1!important}
 #view-overview .stage-card .stage-thumb img{display:none!important}
 #view-overview .stage-card .stage-thumb{height:66px!important;min-height:66px!important;background:none!important;overflow:hidden!important}
+
+/* HOODIEGHOST GRAPHIC-NOVEL THEME — UI styling only; supplied logo/art assets remain untouched */
+:root{--green:#66ff33;--green2:#a5ff70;--ink:#030504;--panel:#101712;--line:#55734b}
+html,body{background:#050806!important}
+body{background-image:radial-gradient(ellipse at 50% 0%,#18251a 0%,#070b08 48%,#030504 100%)!important;color:#f4f8ef}
+.topbar{position:relative;background:linear-gradient(100deg,#080d09 0%,#142017 48%,#080d09 100%)!important;border-bottom:2px solid var(--green)!important;box-shadow:0 5px 0 #000,0 0 22px #66ff331c!important}
+.topbar:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#b7ff9a 0.7px,transparent .8px);background-size:5px 5px;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.brand img{object-fit:contain!important;image-rendering:auto!important;filter:none!important;transform:none!important}
+.brandname{text-shadow:2px 2px 0 #000,0 0 10px #66ff3350!important;letter-spacing:1.1px!important}
+.tabs button,.tentpick button,.dashboard-tentpick button,.stage-card,.panel,.metric,.gauge,.tile,.card,.quick-card,.tool-card,.module-card{
+ border-radius:5px!important;border:1px solid #46633d!important;
+ box-shadow:inset 0 1px #ffffff12,3px 3px 0 #020403,0 0 12px #66ff3310!important;
+}
+.tabs button,.tentpick button,.dashboard-tentpick button{background:linear-gradient(145deg,#17221a,#080d09)!important;text-transform:uppercase;letter-spacing:.55px}
+.tabs button.active,.tentpick button.active,.dashboard-tentpick button.active{background:linear-gradient(180deg,#b4ff82,#66d92e)!important;color:#071006!important;border:2px solid #d2ffb6!important;box-shadow:0 0 0 2px #193018,0 0 18px #66ff3370!important}
+nav button,.tabs button{font-weight:800!important}
+.panel,.metric,.gauge,.tile,.card,.quick-card,.tool-card,.module-card{background:linear-gradient(145deg,#17221a 0%,#0b100c 75%)!important;position:relative}
+.paneltitle,.section-title,h2,h3{ text-shadow:1px 1px 0 #000!important;letter-spacing:.35px}
+button,input,select,textarea{accent-color:#66ff33}
+button{transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+button:active{transform:translateY(1px)}
+input,select,textarea{border:1px solid #55744a!important;border-radius:4px!important;background:#080e09!important;color:#f4f8ef!important;box-shadow:inset 0 2px 5px #0009!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #9cff6c!important;outline-offset:2px}
+.scene{border:2px solid #79c64b!important;border-radius:7px!important;box-shadow:0 0 0 3px #050806,0 0 24px #66ff332b,inset 0 0 40px #000b!important;isolation:isolate}
+.scene:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.16;background-image:radial-gradient(#d9ffd0 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:screen}
+.scenehead{z-index:6!important}
+.scenehead h1{text-shadow:2px 2px 0 #000,4px 4px 0 #000!important;letter-spacing:1px!important}
+.scenehead h1 em{color:#a5ff70!important;text-shadow:2px 2px 0 #12300d,0 0 14px #66ff3370!important}
+.stage-gallery{border:2px solid #8be65b!important;border-radius:6px!important;background:linear-gradient(145deg,#09110bfa,#030604f5)!important;box-shadow:0 0 0 2px #020403,0 0 18px #66ff3350!important}
+.stage-card{border-radius:5px!important;background:linear-gradient(150deg,#1a2a1c,#070b08)!important}
+.stage-card .stage-thumb{border-radius:3px!important}
+.stage-card.active{border:2px solid #a6ff79!important;box-shadow:0 0 0 2px #142310,0 0 18px #66ff3380!important}
+.stage-card b{text-shadow:1px 1px 0 #000!important}
+.status,.eyebrow{letter-spacing:1px!important}
+footer,.footer{border-top:1px solid #385237!important}
+@media(max-width:760px){
+ .topbar{box-shadow:0 3px 0 #000!important}
+ .panel,.metric,.gauge,.tile,.card{box-shadow:inset 0 1px #ffffff10,2px 2px 0 #020403!important}
+}
+
 </style>
 </head>
 <body>
