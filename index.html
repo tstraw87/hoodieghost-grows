@@ -135,6 +135,40 @@ td input{min-width:65px;padding:7px;font-size:11px}
 .trend-label{display:flex;justify-content:space-between;margin-top:7px;color:var(--muted);font:9px 'DM Mono'}
 .footer{display:flex;justify-content:space-between;gap:12px;padding:25px 2px 0;color:#64727b;font:9px 'DM Mono';letter-spacing:.8px;text-transform:uppercase}
 @media(max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* === APPROVED BRAND ASSET / RESPONSIVE LAYOUT PASS === */
+.app-shell{width:min(100% - 32px,1540px);max-width:1540px;margin-inline:auto}
+.topbar{min-height:112px;align-items:center;padding:10px 0 16px}
+.brand{gap:18px}
+.brand-logo{width:112px;height:112px;object-fit:contain;border-radius:12px;background:#101217;border:1px solid #5b6d55;box-shadow:0 0 30px #66ff3325}
+.brand-tag{max-width:430px;font-size:11px;line-height:1.7;letter-spacing:1.6px}
+.scene-mascot{display:none}
+.hero-scene{min-height:560px}
+.hero-scene:after{content:"";position:absolute;inset:10px;z-index:1;border:1px solid #9d5cff55;border-radius:9px;pointer-events:none}
+.scene-title{font-size:clamp(34px,4vw,54px);text-shadow:0 3px 16px #000}
+.scene-plant{right:5%;bottom:145px;width:min(44%,360px);height:205px}
+.scene-bottom{left:18px;right:18px;bottom:16px}
+.stage-thumb{height:66px;background-size:400% auto}
+.stage-card{background:linear-gradient(160deg,#111820f2,#090d11f5);border-color:#7654a0}
+.stage-card.active{border-color:#66ff33;box-shadow:0 0 18px #66ff3338}
+@media(max-width:900px){
+ .app-shell{width:calc(100% - 28px);padding:14px 0 34px}
+ .hero-grid{grid-template-columns:minmax(0,1fr)}
+ .hero-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-scene{min-height:520px}
+ .brand-logo{width:96px;height:96px}
+}
+@media(max-width:680px){
+ .app-shell{width:calc(100% - 20px);padding:10px 0 28px}
+ .topbar{min-height:82px;gap:8px;padding-bottom:12px}
+ .brand-logo{width:72px;height:72px}
+ .brand{gap:10px}
+ .brand-tag{font-size:8px;letter-spacing:.8px;max-width:220px}
+ .hero-scene{min-height:470px}
+ .scene-plant{right:2%;bottom:132px;width:48%;height:150px}
+ .stage-thumb{height:48px}
+ .hero-side{grid-template-columns:1fr}
+}
 @media(max-width:680px){.app-shell{padding:11px 11px 35px}.topbar{align-items:flex-start}.brand-logo{width:54px;height:54px}.brand-name{font-size:24px}.brand-tag{font-size:8px;letter-spacing:1px}.system-state{font-size:8px;gap:6px}.tent-strip{gap:6px;margin-top:12px}.tent-button{min-height:55px;padding:8px}.tent-button strong{font-size:16px}.tent-button small{font-size:7px;max-width:80px}.tent-index{font-size:19px}.main-nav{margin-right:-11px;gap:6px}.nav-button{padding:9px 10px;font-size:9px}.hero-scene{min-height:470px}.scene-top{left:14px;right:14px;top:16px}.scene-title{font-size:33px}.scene-status{font-size:7px;padding:6px}.scene-mascot{left:7px;bottom:130px;width:34%;max-height:38%}.scene-plant{right:3%;bottom:125px;width:38%;height:135px}.scene-bottom{left:9px;right:9px;bottom:10px}.scene-meta{font-size:7px;margin-bottom:7px}.stage-gallery{gap:4px}.stage-card{padding:4px 3px 6px}.stage-thumb{height:39px}.stage-card b{font-size:9px}.stage-card small{font-size:7px}.hero-side{grid-template-columns:1fr}.metrics-grid{gap:6px}.metric{padding:10px}.metric strong{font-size:23px}.content-grid,.content-grid.three,.field-grid,.field-grid.three{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.calendar-day{min-height:54px;padding:5px 4px;font-size:10px}.calendar-day small{font-size:7px}.footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
@@ -142,7 +176,7 @@ td input{min-width:65px;padding:7px;font-size:11px}
 <body>
 <div class="app-shell">
 <header class="topbar">
- <div class="brand"><img class="brand-logo" src="./hoodieghost-logo.jpg" alt="HoodieGhost Grows logo"><div class="brand-copy"><div class="brand-name">HOODIEGHOST <span>GROWS</span></div><div class="brand-tag">Grow room command interface</div></div></div>
+ <div class="brand"><img class="brand-logo" src="./hoodieghost-logo.jpg" alt="Original HoodieGhost Grows character and lettering"><div class="brand-copy"><div class="brand-tag">Original character · Original artwork · Grow room command interface</div></div></div>
  <div class="system-state"><span class="state-dot"></span><span>Local grow system</span></div>
 </header>
 <div class="tent-strip" id="tentStrip">
@@ -165,7 +199,7 @@ td input{min-width:65px;padding:7px;font-size:11px}
  <div class="hero-grid">
   <div class="hero-scene" id="heroScene">
    <div class="scene-top"><div><div class="eyebrow">Live grow bay / <span id="sceneTentName">Tent 01</span></div><div class="scene-title">YOUR GROW.<span>YOUR CONTROL.</span></div></div><div class="scene-status">● SYSTEM ONLINE</div></div>
-   <img class="scene-mascot" src="./hoodieghost-logo.jpg" alt="HoodieGhost character and logo">
+   
    <div class="scene-plant" id="scenePlant" aria-hidden="true"></div>
    <div class="scene-bottom"><div class="scene-meta"><span>Current stage <strong id="sceneStage">Seed / Germination</strong></span><span id="scenePlantCount">00 PLANTS</span></div>
     <div class="stage-gallery" aria-label="Quick growth stage selection">
