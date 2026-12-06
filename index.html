@@ -1423,7 +1423,21 @@ proRender();
  }
  function validateBackup(value){ return isRecord(value)&&Array.isArray(value.tents)&&value.tents.length===3&&value.tents.every(isRecord); }
  function serialize(value){ return JSON.stringify(normalizeData(value),null,2); }
- window.GrowEngine=Object.freeze({stages,normalizeTent,normalizeData,localDateKey,daysSince,vpd,netPpm,validateBackup,serialize});
+ function tentAt(index){if(!Number.isInteger(index)||index<0||index>2)throw new Error('Choose one of the three grow tents.');return data.tents[index]}
+ function updateProfile(index,profile){const q=tentAt(index);Object.assign(q,{type:profile.type,stage:profile.stage,startDate:profile.startDate,medium:profile.medium});return q}
+ function addPlant(index,plant){const q=tentAt(index),name=String(plant.name||'').trim();if(!name)throw new Error('Plant name is required.');const item={name,strain:String(plant.strain||'').trim()};q.plants.push(item);return item}
+ function removePlant(index,plantIndex){const q=tentAt(index);if(!Number.isInteger(plantIndex)||plantIndex<0||plantIndex>=q.plants.length)return false;q.plants.splice(plantIndex,1);return true}
+ function recordEnvironment(index,reading,date=localDateKey(new Date())){const q=tentAt(index);q.env={...q.env,...reading};const value=vpd(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset);if(value!==null)q.envHistory.push({date,temp:q.env.temp,rh:q.env.rh,vpd:value.toFixed(2)});return value}
+ function updateReservoir(index,reservoir){const q=tentAt(index);q.res={...q.res,...reservoir};return q.res}
+ function recordFeed(index,entry,date=localDateKey(new Date())){const q=tentAt(index);const item={date,feed:entry.feed===''?q.res.feedPpm:entry.feed,runoff:entry.runoff??'',ph:entry.ph??'',notes:String(entry.notes||'')};q.feedLogs.push(item);return item}
+ function saveRecipe(index,recipe){const q=tentAt(index),item={name:String(recipe.name||'Untitled recipe'),summary:String(recipe.summary||'')};q.recipes.push(item);return item}
+ function addJournal(index,entry){const q=tentAt(index),text=String(entry.text||'').trim();if(!text)throw new Error('Journal entry cannot be empty.');const item={date:entry.date||localDateKey(new Date()),type:String(entry.type||'General note'),text};q.journal.push(item);return item}
+ function addDetailedPlant(index,plant){const q=tentAt(index),name=String(plant.name||'').trim();if(!name)throw new Error('Plant name is required.');const item={name,strain:String(plant.strain||'').trim(),date:plant.date||'',stage:plant.stage||stages[0]};q.proPlants=q.proPlants||[];q.proPlants.push(item);return item}
+ function saveTargets(index,targets){const q=tentAt(index);q.proTargets=targets;return q.proTargets}
+ function addTask(index,task){const q=tentAt(index),text=String(task.text||'').trim();if(!text||!task.date)throw new Error('A task and due date are required.');const item={text,date:task.date};q.proTasks=q.proTasks||[];q.proTasks.push(item);return item}
+ function stageAlerts(index){const q=tentAt(index),value=vpd(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset),stageSet=[...new Set((q.proPlants||[]).map(p=>p.stage).concat([q.stage]))],alerts=[];stageSet.forEach(stage=>{const band=(q.proTargets||{})[stage]||{};[['Temperature',q.env.temp,band.tmin,band.tmax],['Humidity',q.env.rh,band.rhmin,band.rhmax],['VPD',value,band.vmin,band.vmax]].forEach(([name,current,min,max])=>{if(current!==''&&current!==null&&current!==undefined&&min!==''&&max!==''&&min!==undefined&&max!==undefined&&Number.isFinite(Number(current))&&(Number(current)<Number(min)||Number(current)>Number(max)))alerts.push({stage,name,value:Number(current),min:Number(min),max:Number(max)})})});return alerts}
+ const api={stages,normalizeTent,normalizeData,localDateKey,daysSince,vpd,netPpm,validateBackup,serialize,tentAt,updateProfile,addPlant,removePlant,recordEnvironment,updateReservoir,recordFeed,saveRecipe,addJournal,addDetailedPlant,saveTargets,addTask,stageAlerts};
+ window.GrowEngine=Object.freeze(api);
  const selfTests=[
   ['same-day age',daysSince('2026-12-06',new Date('2026-12-06T12:00:00Z'))===1],
   ['future start date',daysSince('2026-12-07',new Date('2026-12-06T12:00:00Z'))===0],
@@ -1431,7 +1445,9 @@ proRender();
   ['invalid humidity rejected',vpd(78,120,'',-2)===null],
   ['three-tent backup validation',validateBackup({tents:[{},{},{}]})],
   ['unknown tent fields preserved',normalizeTent({customField:'kept'}).customField==='kept'],
-  ['missing tent arrays restored',Array.isArray(normalizeTent({}).feedLogs)]
+  ['missing tent arrays restored',Array.isArray(normalizeTent({}).feedLogs)],
+  ['tent isolation',(()=>{const sample={tents:[{plants:[]},{plants:[]},{plants:[]}],offset:-2};const original=data;try{data=sample;addPlant(0,{name:'Test'});return sample.tents[0].plants.length===1&&sample.tents[1].plants.length===0}finally{data=original}})()],
+  ['feed records stay tent-specific',(()=>{const sample={tents:[{res:{feedPpm:'500'},feedLogs:[]},{res:{feedPpm:'600'},feedLogs:[]},{res:{feedPpm:'700'},feedLogs:[]}],offset:-2};const original=data;try{data=sample;recordFeed(1,{feed:'',runoff:'',ph:'',notes:''});return sample.tents[1].feedLogs[0].feed==='600'&&sample.tents[0].feedLogs.length===0}finally{data=original}})()]
  ];
  const failed=selfTests.filter(test=>!test[1]);
  document.documentElement.dataset.engineSelfTest=failed.length?'failed':'passed';
