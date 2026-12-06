@@ -331,6 +331,42 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .brand-tag{font-size:8px;letter-spacing:.5px}
 }
 
+
+/* Use the supplied HoodieGhost illustrated asset set inside the real interface */
+body:before{
+ content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;opacity:.055;
+ background:url('./08-brand-smoke-and-accents.webp') center 18%/min(820px,90vw) auto no-repeat;
+ mix-blend-mode:screen;
+}
+.scene-plant,.stage-thumb{
+ background-image:url('./03-plant-stage-progression.webp');
+ background-size:900% auto;
+}
+.scene-plant{
+ width:min(35%,285px);height:190px;right:6%;bottom:102px;
+ filter:drop-shadow(0 12px 20px #000e) saturate(.9);
+}
+.stage-thumb{background-size:900% auto}
+.equipment-art,.section-art{
+ display:flex;align-items:center;justify-content:center;overflow:hidden;
+ margin:0 0 15px;border:1px solid #4b5c4d;border-radius:9px;
+ background:linear-gradient(90deg,#101814,#202a22);
+ box-shadow:0 10px 24px #0005;
+}
+.equipment-art{height:92px}
+.equipment-art img{width:100%;height:100%;object-fit:cover;object-position:center 47%;opacity:.94}
+.section-art{height:100px;max-width:100%}
+.section-art img{width:100%;height:100%;object-fit:contain;object-position:left center}
+.environment-art img{object-position:left center}
+.reservoir-art{height:116px}
+.reservoir-art img{object-position:left center}
+@media(max-width:760px){
+ .equipment-art{height:72px}
+ .section-art{height:82px}
+ .reservoir-art{height:94px}
+ .scene-plant{width:42%;height:145px;right:3%;bottom:125px}
+}
+
 </style>
 </head>
 <body>
@@ -375,6 +411,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
    <div class="panel"><div class="panel-heading"><strong>Reservoir snapshot</strong><span>LIVE DATA</span></div><div class="stat-grid"><div class="stat"><label>Volume</label><strong id="dashReservoir">—</strong><small id="dashWater">Water source not set</small></div><div class="stat"><label>Net feed</label><strong id="dashNetPpm">—</strong><small>Feed minus source PPM</small></div><div class="stat"><label>Reservoir pH</label><strong id="dashPh">—</strong><small>Last saved reading</small></div><div class="stat"><label>Feed logs</label><strong id="dashFeedCount">0</strong><small id="dashLastFeed">No feed logged</small></div></div></div>
   </aside>
  </div>
+ <div class="equipment-art" aria-hidden="true"><img src="./05-grow-equipment.webp" alt=""></div>
  <div class="metrics-grid">
   <div class="metric"><label>Air temperature</label><strong id="metricTemp">—</strong><small>Degrees Fahrenheit</small></div>
   <div class="metric"><label>Relative humidity</label><strong id="metricRh">—</strong><small>Room humidity</small></div>
@@ -414,6 +451,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <section class="view" id="view-environment">
  <div class="section-heading"><div><h1>Environment control</h1><p>Manual room readings, leaf-temperature offset, VPD calculation and history.</p></div><span class="pill">MANUAL READINGS</span></div>
+ <div class="section-art environment-art" aria-hidden="true"><img src="./07-environment-and-root-zone-art.webp" alt=""></div>
  <div class="content-grid">
   <div class="panel"><div class="panel-heading"><strong>Room readings</strong><span>SELECTED TENT</span></div>
    <form id="environmentForm"><div class="field-grid"><label class="field">Air temperature (°F)<input id="airTemp" type="number" step=".1" placeholder="78"></label><label class="field">Relative humidity (%)<input id="humidity" type="number" step=".1" min="0" max="100" placeholder="60"></label><label class="field">Leaf temperature (°F)<input id="leafTemp" type="number" step=".1" placeholder="Auto from offset"></label><label class="field">Leaf temperature offset (°F)<input id="leafOffset" type="number" step=".1" value="-2"></label></div><div class="actions"><button class="button primary" type="submit">Save environment reading</button></div></form>
@@ -429,6 +467,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <section class="view" id="view-reservoir">
  <div class="section-heading"><div><h1>Reservoir & feed lab</h1><p>Water source, reservoir volume, source PPM, feed strength, mixing and runoff history.</p></div><span class="pill">WATER + NUTRIENTS</span></div>
+ <div class="section-art reservoir-art" aria-hidden="true"><img src="./04-reservoir-and-nutrient-system.webp" alt=""></div>
  <div class="content-grid">
   <div class="panel"><div class="panel-heading"><strong>Reservoir setup</strong><span>SELECTED TENT</span></div>
    <form id="reservoirForm"><div class="field-grid"><label class="field">Reservoir volume<input id="resVolume" type="number" step=".1" placeholder="5"></label><label class="field">Volume unit<select id="resUnit"><option>Gallons</option><option>Liters</option></select></label><label class="field">Water source<select id="waterSource"><option>RO</option><option>Tap</option></select></label><label class="field">Source-water PPM<input id="sourcePpm" type="number" step="1" placeholder="0"></label><label class="field">Feed PPM<input id="feedPpm" type="number" step="1" placeholder="700"></label><label class="field">Reservoir pH<input id="feedPh" type="number" step=".01" placeholder="5.8"></label></div><div class="actions"><button class="button primary" type="submit">Save reservoir</button></div></form><div id="reservoirHistory" style="margin-top:13px"></div>
@@ -596,7 +635,7 @@ function save(){
 function setText(id,value){const el=$(id);if(el)el.textContent=value}
 function setValue(id,value){const el=$(id);if(el)el.value=value??''}
 function stageArtKey(stage){if(stage==='Seed / Germination'||stage==='Seedling')return 'Seedling';if(stage==='Vegetative')return 'Vegetative';if(['Early Flower','Mid Flower','Late Flower','Flowering'].includes(stage))return 'Flowering';return 'Harvest & Drying'}
-function stagePosition(stage){return stage==='Seedling'?'0%':stage==='Vegetative'?'33.333%':stage==='Flowering'?'66.667%':'100%'}
+function stagePosition(stage){return stage==='Seedling'?'12.5%':stage==='Vegetative'?'37.5%':stage==='Flowering'?'62.5%':'100%'}
 function renderTentStrip(){
  document.querySelectorAll('[data-tent]').forEach((button,index)=>{button.classList.toggle('active',index===activeTent);const label=$('tentStage'+index);if(label)label.textContent=data.tents[index].stage||'Not started'});
 }
@@ -605,7 +644,7 @@ function renderOverview(){
  setText('sceneTentName','Tent 0'+(activeTent+1));setText('sceneStage',q.stage);setText('scenePlantCount',String(count).padStart(2,'0')+' PLANTS');
  scene.style.backgroundImage='url('+(activeTent===2?'./open-grow-tent.jpg':'./02-grow-room-tent-background.webp')+')';
  scene.style.backgroundSize=activeTent===2?'cover':'200% 100%';scene.style.backgroundPosition=activeTent===2?'center center':activeTent===1?'right center':'left center';
- $('scenePlant').style.backgroundPosition=stagePosition(art)+' top';
+ $('scenePlant').style.backgroundPosition=stagePosition(art)+' 32%';
  document.querySelectorAll('[data-artstage]').forEach(b=>b.classList.toggle('active',b.dataset.artstage===art));
  setText('overviewType',q.type.toUpperCase());setText('overviewStage',q.startDate?q.stage:'Not started');setText('overviewAge',age?'Day '+age+' · '+q.medium:'Set a start date to track age');setText('overviewCount',count);setText('overviewDay',age||'—');
  setText('dashReservoir',(q.res.volume||'—')+' '+(q.res.unit||'Gallons'));setText('dashWater',(q.res.source||'RO')+' · source '+(q.res.sourcePpm||'—')+' PPM');setText('dashNetPpm',net===null?'—':net+' ppm');setText('dashPh',q.res.ph||'—');setText('dashFeedCount',q.feedLogs.length);setText('dashLastFeed',q.feedLogs.length?'Latest '+q.feedLogs[q.feedLogs.length-1].date:'No feed logged');
