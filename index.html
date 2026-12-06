@@ -410,7 +410,7 @@ function renderOverview(){
  const q=tent(),age=daysSince(q.startDate),v=vpdCalc(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset),net=netPpm(q.res.feedPpm,q.res.sourcePpm),count=GrowEngine.plantCount(activeTent),scene=$('heroScene'),art=stageArtKey(q.stage);
  setText('sceneTentName','Tent 0'+(activeTent+1));setText('sceneStage',q.stage);setText('scenePlantCount',String(count).padStart(2,'0')+' PLANTS');
  scene.style.backgroundImage='url('+(activeTent===2?'./open-grow-tent.jpg':'./02-grow-room-tent-background.webp')+')';
- scene.style.backgroundSize=activeTent===2?'cover':'200% 100%';scene.style.backgroundPosition=activeTent===1?'right center':'left center';
+ scene.style.backgroundSize=activeTent===2?'cover':'200% 100%';scene.style.backgroundPosition=activeTent===2?'center center':activeTent===1?'right center':'left center';
  $('scenePlant').style.backgroundPosition=stagePosition(art)+' top';
  document.querySelectorAll('[data-artstage]').forEach(b=>b.classList.toggle('active',b.dataset.artstage===art));
  setText('overviewType',q.type.toUpperCase());setText('overviewStage',q.startDate?q.stage:'Not started');setText('overviewAge',age?'Day '+age+' · '+q.medium:'Set a start date to track age');setText('overviewCount',count);setText('overviewDay',age||'—');
