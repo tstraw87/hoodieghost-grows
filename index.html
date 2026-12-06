@@ -171,6 +171,149 @@ td input{min-width:65px;padding:7px;font-size:11px}
 }
 @media(max-width:680px){.app-shell{padding:11px 11px 35px}.topbar{align-items:flex-start}.brand-logo{width:54px;height:54px}.brand-name{font-size:24px}.brand-tag{font-size:8px;letter-spacing:1px}.system-state{font-size:8px;gap:6px}.tent-strip{gap:6px;margin-top:12px}.tent-button{min-height:55px;padding:8px}.tent-button strong{font-size:16px}.tent-button small{font-size:7px;max-width:80px}.tent-index{font-size:19px}.main-nav{margin-right:-11px;gap:6px}.nav-button{padding:9px 10px;font-size:9px}.hero-scene{min-height:470px}.scene-top{left:14px;right:14px;top:16px}.scene-title{font-size:33px}.scene-status{font-size:7px;padding:6px}.scene-mascot{left:7px;bottom:130px;width:34%;max-height:38%}.scene-plant{right:3%;bottom:125px;width:38%;height:135px}.scene-bottom{left:9px;right:9px;bottom:10px}.scene-meta{font-size:7px;margin-bottom:7px}.stage-gallery{gap:4px}.stage-card{padding:4px 3px 6px}.stage-thumb{height:39px}.stage-card b{font-size:9px}.stage-card small{font-size:7px}.hero-side{grid-template-columns:1fr}.metrics-grid{gap:6px}.metric{padding:10px}.metric strong{font-size:23px}.content-grid,.content-grid.three,.field-grid,.field-grid.three{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.calendar-day{min-height:54px;padding:5px 4px;font-size:10px}.calendar-day small{font-size:7px}.footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* === HOODIEGHOST GRAPHIC-NOVEL INTERFACE PASS === */
+:root{
+ --bg:#0c1110;--panel:#17201d;--panel2:#202c27;--line:#53665b;
+ --green:#8bbf79;--green2:#c3d8ad;--purple:#91a9c7;--cyan:#9bc5cf;
+ --text:#f2ead7;--muted:#a9b3a7;--amber:#e8b86e;--red:#df8580;
+ --shadow:0 20px 54px #000a;
+}
+body{
+ background:
+  radial-gradient(ellipse at 78% 4%,#49677b38,transparent 34%),
+  radial-gradient(ellipse at 8% 34%,#315b3d3d,transparent 42%),
+  linear-gradient(135deg,#0b100f,#111b18 55%,#10171b);
+}
+.app-shell{max-width:1600px}
+.topbar{border-bottom:1px solid #687765;padding-bottom:20px}
+.brand-logo{
+ width:128px;height:128px;border:2px solid #b28c58;border-radius:8px;
+ background:#101715;box-shadow:0 0 0 4px #26362c,0 12px 32px #000b;
+}
+.brand-tag{color:#d6c9ae;letter-spacing:2.2px;text-shadow:0 2px 8px #000}
+.system-state{color:#c3d8ad}
+.state-dot{background:#9fc58c;box-shadow:0 0 14px #9fc58c;animation:signalPulse 2.6s ease-in-out infinite}
+.tent-button{
+ background:linear-gradient(145deg,#26362e,#111b18 72%),url('./05-grow-equipment.webp') right center/auto 100% no-repeat;
+ border:1px solid #566a5a;border-radius:5px;box-shadow:inset 0 1px #ffffff12,0 8px 18px #0005;
+}
+.tent-button.active{background:linear-gradient(110deg,#354b37ed,#17251eed);border-color:#c4a36e;box-shadow:inset 0 0 0 1px #e8b86e44,0 0 22px #9dbd8140}
+.tent-index{color:#e8b86e}
+.nav-button{background:#18221f;border-color:#526257;color:#c2c7b8;border-radius:4px}
+.nav-button.active{background:#d9b779;border-color:#f3d39a;color:#172019;box-shadow:0 0 16px #d9b77935}
+.nav-button:hover{border-color:#d9b779;color:#fff4dc}
+.section-heading h1,.section-heading h2,.panel-heading strong{color:#f1e5ca;text-shadow:0 2px 12px #0008}
+.eyebrow{color:#b9c6b3}
+.hero-scene{
+ border:2px solid #647c68;border-radius:7px;
+ background-color:#17251e;box-shadow:0 24px 54px #000b,inset 0 0 0 5px #0b110f;
+}
+.hero-scene:before{
+ background:
+  linear-gradient(90deg,#07100de8 0%,#07100d7a 42%,#07100d16 78%,#07100d62 100%),
+  linear-gradient(0deg,#07100de8 0%,transparent 53%,#07100d78 100%),
+  repeating-linear-gradient(0deg,transparent 0 3px,#f5e7cf09 4px);
+}
+.hero-scene:after{
+ inset:0;border:0;border-radius:0;
+ background:
+  linear-gradient(120deg,transparent 28%,#9bc5cf12 48%,transparent 65%),
+  url('./08-brand-smoke-and-accents.webp') center/cover no-repeat,
+  radial-gradient(ellipse at 74% 82%,#d6b16a22,transparent 45%);
+ background-blend-mode:screen,screen,normal;
+ opacity:.36;mix-blend-mode:screen;pointer-events:none;
+ animation:smokeDrift 24s ease-in-out infinite alternate;
+}
+.scene-title{color:#f3e8d1;text-shadow:3px 4px 0 #111,0 0 20px #000}
+.scene-title span{color:#e8b86e}
+.scene-status{border-color:#a8b98d;background:#101c17e8;color:#d7e5c5}
+.scene-plant{filter:drop-shadow(0 12px 20px #000e);animation:plantSway 6s ease-in-out infinite alternate}
+.scene-meta{color:#d5d2c3}
+.scene-meta strong{color:#e8c58a}
+.stage-card{background:linear-gradient(155deg,#26342ceF,#101915f5);border-color:#64745e;border-radius:4px}
+.stage-card.active{border-color:#e8b86e;background:linear-gradient(155deg,#354a36f5,#142019f5);box-shadow:0 0 0 1px #e8b86e55,0 0 16px #d6b16a28}
+.stage-thumb{filter:drop-shadow(0 2px 5px #000)}
+.panel,.metric{
+ background:linear-gradient(145deg,#26332d 0%,#18211e 62%,#121a18 100%);
+ border:1px solid #526457;border-radius:6px;box-shadow:0 12px 28px #0006,inset 0 1px #ffffff0c;
+}
+.panel{position:relative}
+.panel-heading{border-bottom:1px solid #46564a;padding-bottom:9px}
+.panel-heading span,.metric label,.stat label{color:#b6c0ae}
+.stat{background:#111a17;border-color:#46584b;border-radius:4px}
+.stat strong,.metric strong{color:#f0e5cf}
+.stat small,.metric small{color:#a6b2a4}
+.big-stage{color:#d7bd86}
+input,select,textarea{background:#0d1512;border-color:#526257;color:#f3ead8;border-radius:4px}
+input:focus,select:focus,textarea:focus{border-color:#d6b16a;box-shadow:0 0 0 2px #d6b16a22}
+.button{background:#283b30;border-color:#71866c;color:#d8e2c9;border-radius:4px}
+.button.primary{background:#d8b477;border-color:#f0d39c;color:#1c241b;box-shadow:0 0 14px #d8b47725}
+.button:hover{border-color:#f0d39c}
+.pill{background:#26372c;border-color:#71866c;color:#d6e0c7}
+.notice{background:#1c2a23;border-color:#75856d;color:#d8e0d0}
+.notice.warn,.alert-item{background:#33291c;border-color:#c99a58;color:#f0d4a4}
+.alert-item.good{background:#1c3025;border-color:#91b67c;color:#d1e2c8}
+.trend-bar{background:linear-gradient(180deg,#d9b779,#597b59);box-shadow:0 0 9px #d9b77922}
+.data-row{border-color:#46584b}
+.footer{color:#89978b;border-top:1px solid #405044;margin-top:28px}
+.scene-fan{
+ position:absolute;z-index:2;right:11%;top:29%;width:62px;height:62px;border:2px solid #b4c7b0;
+ border-radius:50%;background:radial-gradient(circle,#d8c08d 0 8%,#253c31 10% 17%,#9aaf9b 19% 22%,#14221b 24%);
+ box-shadow:0 0 18px #b6d2b344,inset 0 0 10px #000;
+}
+.scene-fan:before{
+ content:"";position:absolute;inset:8px;border-radius:50%;
+ background:conic-gradient(from 0deg,transparent 0 8%,#b9c9b0 9% 19%,transparent 20% 40%,#b9c9b0 41% 51%,transparent 52% 72%,#b9c9b0 73% 83%,transparent 84%);
+ animation:fanSpin 3.8s linear infinite;
+}
+.scene-fan:after{content:"";position:absolute;inset:25px;border-radius:50%;background:#e2c48c;box-shadow:0 0 8px #e2c48c}
+.scene-fan.fan-b{right:24%;top:40%;width:42px;height:42px;opacity:.7;transform:scale(.8)}
+.scene-airflow{
+ position:absolute;z-index:1;right:5%;top:45%;width:34%;height:70px;
+ border-top:2px dashed #b7d1c080;border-radius:50%;filter:drop-shadow(0 0 5px #9bc5cf);
+ animation:airflow 4.5s ease-in-out infinite alternate;pointer-events:none;
+}
+@keyframes signalPulse{50%{opacity:.55;filter:brightness(1.4)}}
+@keyframes smokeDrift{0%{transform:translateX(-1.5%) scale(1);opacity:.2}100%{transform:translateX(1.5%) scale(1.06);opacity:.48}}
+@keyframes plantSway{0%{transform:rotate(-.7deg) translateY(0)}100%{transform:rotate(.7deg) translateY(-4px)}}
+@keyframes fanSpin{to{transform:rotate(360deg)}}
+@keyframes airflow{0%{transform:translateX(-5px);opacity:.25}100%{transform:translateX(12px);opacity:.8}}
+@media(max-width:680px){
+ .brand-logo{width:62px;height:62px}
+ .scene-fan{width:40px;height:40px;right:8%;top:31%}
+ .scene-fan:before{inset:5px}.scene-fan:after{inset:16px}
+ .scene-fan.fan-b{width:30px;height:30px;right:22%;top:42%}
+ .scene-airflow{top:47%;width:40%;height:42px}
+}
+@media(prefers-reduced-motion:reduce){.scene-fan:before,.scene-airflow,.scene-plant,.hero-scene:after,.state-dot{animation:none!important}}
+
+
+/* Illustrated asset accents: decorative only, never cover controls or data. */
+.main-nav{background:none}
+.nav-button{display:inline-flex;align-items:center;gap:7px}
+.nav-button:before{content:"";display:inline-block;flex:0 0 22px;width:22px;height:22px;background-image:url('./06-dashboard-navigation-icons.webp');background-repeat:no-repeat;background-size:198px 22px;opacity:.95}
+.nav-button:nth-child(1):before{background-position:0 0}
+.nav-button:nth-child(2):before{background-position:-22px 0}
+.nav-button:nth-child(3):before{background-position:-44px 0}
+.nav-button:nth-child(4):before{background-position:-66px 0}
+.nav-button:nth-child(5):before{background-position:-110px 0}
+.nav-button:nth-child(6):before{background-position:-132px 0}
+.nav-button:nth-child(7):before{background-position:-154px 0}
+.nav-button:nth-child(8):before{background-position:-176px 0}
+#view-environment .content-grid:first-of-type .panel:first-child:after,
+#view-environment .content-grid:first-of-type .panel:last-child:after,
+#view-reservoir .content-grid:first-of-type .panel:first-child:after,
+#view-plants .content-grid:first-of-type .panel:last-child:after{
+ content:"";position:absolute;right:10px;bottom:10px;width:108px;height:82px;
+ background-position:right bottom;background-repeat:no-repeat;background-size:contain;
+ opacity:.16;pointer-events:none;filter:saturate(.8);
+}
+#view-environment .content-grid:first-of-type .panel:first-child:after{background-image:url('./07-environment-and-root-zone-art.webp')}
+#view-reservoir .content-grid:first-of-type .panel:first-child:after{background-image:url('./04-reservoir-and-nutrient-system.webp')}
+#view-plants .content-grid:first-of-type .panel:last-child:after{background-image:url('./03-plant-stage-progression.webp')}
+#view-environment .content-grid:first-of-type .panel:last-child:after{background-image:url('./05-grow-equipment.webp')}
+@media(max-width:680px){.nav-button{gap:5px}.nav-button:before{width:18px;height:18px;flex-basis:18px;background-size:162px 18px}.nav-button:nth-child(1):before{background-position:0 0}.nav-button:nth-child(2):before{background-position:-18px 0}.nav-button:nth-child(3):before{background-position:-36px 0}.nav-button:nth-child(4):before{background-position:-54px 0}.nav-button:nth-child(5):before{background-position:-90px 0}.nav-button:nth-child(6):before{background-position:-108px 0}.nav-button:nth-child(7):before{background-position:-126px 0}.nav-button:nth-child(8):before{background-position:-144px 0}}
 </style>
 </head>
 <body>
@@ -201,6 +344,7 @@ td input{min-width:65px;padding:7px;font-size:11px}
    <div class="scene-top"><div><div class="eyebrow">Live grow bay / <span id="sceneTentName">Tent 01</span></div><div class="scene-title">YOUR GROW.<span>YOUR CONTROL.</span></div></div><div class="scene-status">● SYSTEM ONLINE</div></div>
    
    <div class="scene-plant" id="scenePlant" aria-hidden="true"></div>
+   <div class="scene-fan fan-a" aria-hidden="true"></div><div class="scene-fan fan-b" aria-hidden="true"></div><div class="scene-airflow" aria-hidden="true"></div>
    <div class="scene-bottom"><div class="scene-meta"><span>Current stage <strong id="sceneStage">Seed / Germination</strong></span><span id="scenePlantCount">00 PLANTS</span></div>
     <div class="stage-gallery" aria-label="Quick growth stage selection">
      <button class="stage-card active" data-artstage="Seedling"><span class="stage-thumb" style="background-position:0% top"></span><b>SEEDLING</b><small>Early growth</small></button>
@@ -443,8 +587,11 @@ function renderTentStrip(){
 function renderOverview(){
  const q=tent(),age=daysSince(q.startDate),v=vpdCalc(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset),net=netPpm(q.res.feedPpm,q.res.sourcePpm),count=GrowEngine.plantCount(activeTent),scene=$('heroScene'),art=stageArtKey(q.stage);
  setText('sceneTentName','Tent 0'+(activeTent+1));setText('sceneStage',q.stage);setText('scenePlantCount',String(count).padStart(2,'0')+' PLANTS');
- scene.style.backgroundImage='url('+(activeTent===2?'./open-grow-tent.jpg':'./02-grow-room-tent-background.webp')+')';
- scene.style.backgroundSize=activeTent===2?'cover':'200% 100%';scene.style.backgroundPosition=activeTent===2?'center center':activeTent===1?'right center':'left center';
+ const tentScenePosition=activeTent===1?'right center':'left center';
+ const tentSceneTint=activeTent===2?'linear-gradient(135deg,#183b2dcc,#1d1522aa),':'';
+ scene.style.backgroundImage=tentSceneTint+'url(./02-grow-room-tent-background.webp)';
+ scene.style.backgroundSize=activeTent===2?'100% 100%,200% 100%':'200% 100%';
+ scene.style.backgroundPosition=activeTent===2?'center, left center':tentScenePosition;
  $('scenePlant').style.backgroundPosition=stagePosition(art)+' top';
  document.querySelectorAll('[data-artstage]').forEach(b=>b.classList.toggle('active',b.dataset.artstage===art));
  setText('overviewType',q.type.toUpperCase());setText('overviewStage',q.startDate?q.stage:'Not started');setText('overviewAge',age?'Day '+age+' · '+q.medium:'Set a start date to track age');setText('overviewCount',count);setText('overviewDay',age||'—');
