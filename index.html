@@ -1426,7 +1426,7 @@ proRender();
  function plantList(index){const q=tentAt(index),basic=q.plants.map((p,i)=>({...p,recordType:'basic',recordIndex:i,stage:q.stage,date:p.date||q.startDate})),tracked=(q.proPlants||[]).map((p,i)=>({...p,recordType:'tracked',recordIndex:i}));return basic.concat(tracked)}
  function plantCount(index){return plantList(index).length}
  function updateProfile(index,profile){const q=tentAt(index);Object.assign(q,{type:profile.type,stage:profile.stage,startDate:profile.startDate,medium:profile.medium});return q}
- function setStage(index,stage){if(!stages.includes(stage))throw new Error('Unknown growth stage.');tentAt(index).stage=stage;return stage}
+ function setStage(index,stage){const normalized=stage==='Flowering'?'Early Flower':stage==='Harvest & Drying'?'Harvest':stage;if(!stages.includes(normalized))throw new Error('Unknown growth stage.');tentAt(index).stage=normalized;return normalized}
  function updateOffset(index,value){const offset=Number(value);if(!Number.isFinite(offset))throw new Error('Leaf offset must be a number.');data.offset=offset;tentAt(index).env.offset=offset;return offset}
  function removeDetailedPlant(index,plantIndex){const q=tentAt(index);q.proPlants=q.proPlants||[];if(!Number.isInteger(plantIndex)||plantIndex<0||plantIndex>=q.proPlants.length)return false;q.proPlants.splice(plantIndex,1);return true}
  function removeTask(index,taskIndex){const q=tentAt(index);q.proTasks=q.proTasks||[];if(!Number.isInteger(taskIndex)||taskIndex<0||taskIndex>=q.proTasks.length)return false;q.proTasks.splice(taskIndex,1);return true}
