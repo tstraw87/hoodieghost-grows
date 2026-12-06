@@ -545,6 +545,7 @@ function runEngineSelfTests(){
   check('out-of-range readings trigger alerts',GrowEngine.alerts(0).some(x=>x.name==='Temperature'));
   GrowEngine.addTask(2,{text:'Check tent',date:today});
   check('calendar sees task activity',GrowEngine.activity(2,today).includes('task'));
+  check('calendar exposes saved activity details',GrowEngine.activityDetails(2,today).some(x=>x.type==='Task due'&&x.text==='Check tent'));
   check('local date formatter returns an ISO day',localDateKey(new Date()).split('-').length===3);
  }catch(error){checks.push({name:'engine test execution',passed:false,error:String(error)})}
  finally{data=original}
