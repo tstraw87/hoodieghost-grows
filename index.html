@@ -491,8 +491,8 @@ $('baseSystem').addEventListener('change',()=>{$('threePart').style.display=$('b
 $('calculateMix').addEventListener('click',calculateMix);
 $('saveRecipe').addEventListener('click',()=>{if(!lastMix){alert('Calculate a nutrient mix first.');return}GrowEngine.addRecipe(activeTent,{name:$('recipeName').value,summary:lastMix+' — '+$('recipeNotes').value});save()});
 $('journalForm').addEventListener('submit',event=>{event.preventDefault();try{GrowEngine.addJournal(activeTent,{date:$('entryDate').value,type:$('entryType').value,text:$('entryText').value});$('entryText').value='';save()}catch(error){alert(error.message)}});
-$('prevMonth').addEventListener('click',()=>{calendarMonth.setMonth(calendarMonth.getMonth()-1);renderCalendar()});
-$('nextMonth').addEventListener('click',()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);renderCalendar()});
+$('prevMonth').addEventListener('click',()=>{calendarMonth.setDate(1);calendarMonth.setMonth(calendarMonth.getMonth()-1);renderCalendar()});
+$('nextMonth').addEventListener('click',()=>{calendarMonth.setDate(1);calendarMonth.setMonth(calendarMonth.getMonth()+1);renderCalendar()});
 $('calendarGrid').addEventListener('click',event=>{const button=event.target.closest('[data-date]');if(!button)return;selectedDate=new Date(button.dataset.date+'T12:00:00');renderCalendar()});
 $('useDateStart').addEventListener('click',()=>{tent().startDate=localDateKey(selectedDate);save();showView('plants')});
 $('useDateJournal').addEventListener('click',()=>{setValue('entryDate',localDateKey(selectedDate));showView('journal')});
