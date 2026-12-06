@@ -361,7 +361,7 @@ const GrowEngine={
  stages:STAGES,
  getTent:index=>data.tents[index],
  setStage(index,stage){const mapped=stage==='Flowering'?'Early Flower':stage==='Harvest & Drying'?'Harvest':stage;if(!STAGES.includes(mapped))throw new Error('Unknown growth stage.');data.tents[index].stage=mapped;return mapped},
- plantList(index){const q=data.tents[index];return q.plants.map((p,i)=>({...p,source:'legacy',index:i,stage:p.stage||q.stage,date:p.date||q.startDate})).concat(q.proPlants.map((p,i)=>({...p,source:'tracked',index:i}));},
+ plantList(index){const q=data.tents[index];return q.plants.map((p,i)=>({...p,source:'legacy',index:i,stage:p.stage||q.stage,date:p.date||q.startDate})).concat(q.proPlants.map((p,i)=>({...p,source:'tracked',index:i})));},
  plantCount(index){return this.plantList(index).length},
  addPlant(index,plant){const q=data.tents[index],name=String(plant.name||'').trim();if(!name)throw new Error('Plant name is required.');const item={name,strain:String(plant.strain||'').trim(),date:plant.date||'',stage:plant.stage||q.stage};q.proPlants.push(item);return item},
  removePlant(index,source,plantIndex){const q=data.tents[index],list=source==='tracked'?q.proPlants:q.plants;if(!Number.isInteger(plantIndex)||plantIndex<0||plantIndex>=list.length)return false;list.splice(plantIndex,1);return true},
