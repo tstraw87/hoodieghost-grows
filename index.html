@@ -1464,6 +1464,21 @@ proRender();
  age=function(){return GrowEngine.daysSince(t().startDate)};
  vpdCalc=function(temp,rh,leaf,offset){return GrowEngine.vpd(temp,rh,leaf,offset)};
  netPpm=function(){const r=t().res;return GrowEngine.netPpm(r.feedPpm,r.sourcePpm)};
+ /* UI event adapters: all grow-record mutations now pass through GrowEngine. */
+ $('saveProfile').onclick=()=>{GrowEngine.updateProfile(activeTent,{type:$('growType').value,stage:$('stage').value,startDate:$('startDate').value,medium:$('medium').value});save()};
+ $('addPlant').onclick=()=>{try{GrowEngine.addPlant(activeTent,{name:$('plantName').value,strain:$('plantStrain').value});$('plantName').value='';$('plantStrain').value='';save()}catch(error){alert(error.message)}};
+ $('saveEnvironment').onclick=()=>{const reading={temp:$('airTemp').value,rh:$('humidity').value,leaf:$('leafTemp').value,offset:$('leafOffset').value};GrowEngine.recordEnvironment(activeTent,reading);save()};
+ $('saveReservoir').onclick=()=>{GrowEngine.updateReservoir(activeTent,{volume:$('resVolume').value,unit:$('resUnit').value,source:$('waterSource').value,sourcePpm:$('sourcePpm').value,feedPpm:$('feedPpm').value,ph:$('feedPh').value});save()};
+ $('addFeedLog').onclick=()=>{GrowEngine.recordFeed(activeTent,{feed:$('logFeed').value||t().res.feedPpm,runoff:$('runoffPpm').value,ph:$('runoffPh').value,notes:$('feedNotes').value});$('feedNotes').value='';save()};
+ $('saveRecipe').onclick=()=>{if(!lastMix){alert('Calculate the mix first.');return}GrowEngine.saveRecipe(activeTent,{name:$('recipeName').value||'Untitled recipe',summary:lastMix+' — '+$('recipeNotes').value});save()};
+ $('saveEntry').onclick=()=>{try{GrowEngine.addJournal(activeTent,{date:$('entryDate').value,type:$('entryType').value,text:$('entryText').value});$('entryText').value='';save()}catch(error){alert(error.message)}};
+ $('proAddPlant').onclick=()=>{try{GrowEngine.addDetailedPlant(activeTent,{name:$('proPlantName').value,strain:$('proPlantStrain').value,date:$('proPlantDate').value,stage:$('proPlantStage').value});$('proPlantName').value='';$('proPlantStrain').value='';$('proPlantDate').value='';save();proRender()}catch(error){alert(error.message)}};
+ $('proSaveTargets').onclick=()=>{const targets=proBlankTargets();document.querySelectorAll('[data-pro-stage]').forEach(el=>targets[el.dataset.proStage][el.dataset.proKey]=el.value===''?'':+el.value);GrowEngine.saveTargets(activeTent,targets);save();proRender();alert('Your stage target bands have been saved.')};
+ $('proAddTask').onclick=()=>{try{GrowEngine.addTask(activeTent,{text:$('proTaskText').value,date:$('proTaskDate').value});$('proTaskText').value='';save();proRender()}catch(error){alert(error.message)}};
+ removePlant=function(i){if(confirm('Remove this plant?')){GrowEngine.removePlant(activeTent,i);save()}};
+ proRemovePlant=function(i){const q=GrowEngine.tentAt(activeTent);if(!Array.isArray(q.proPlants)||!Number.isInteger(i)||i<0||i>=q.proPlants.length)return;q.proPlants.splice(i,1);save();proRender()};
+ proRemoveTask=function(i){const q=GrowEngine.tentAt(activeTent);if(!Array.isArray(q.proTasks)||!Number.isInteger(i)||i<0||i>=q.proTasks.length)return;q.proTasks.splice(i,1);save();proRender()};
+ proAlerts=function(){const alerts=GrowEngine.stageAlerts(activeTent);$('proAlertList').innerHTML=alerts.length?alerts.map(x=>'<div class="pro-alert">'+safe(x.stage+' · '+x.name+' ('+x.value+') is outside '+x.min+'–'+x.max)+'</div>').join(''):'<div class="pro-alert good">No saved target-band violations detected. Set complete min/max values to activate alerts.</div>'};
  /* Calendar, journal and log dates now use local calendar-day keys. */
  $('exportData').onclick=()=>{const blob=new Blob([GrowEngine.serialize(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hoodieghost-grow-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
  $('importFile').onchange=async e=>{
