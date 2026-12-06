@@ -827,6 +827,11 @@ input,select,textarea{background:#050b07;border-color:#315b2b}
 /* Ensure stage artwork image elements remain visible on Safari */
 #view-overview .stage-card .stage-thumb{height:66px!important;min-height:66px!important;display:block!important;background:none!important;overflow:hidden!important}
 #view-overview .stage-card .stage-thumb img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;visibility:visible!important;opacity:1!important}
+
+/* SVGs are intentionally inline: do not hide them behind the old sprite override */
+#view-overview .stage-card .stage-thumb svg{display:block!important;width:100%!important;height:100%!important;visibility:visible!important;opacity:1!important}
+#view-overview .stage-card .stage-thumb img{display:none!important}
+#view-overview .stage-card .stage-thumb{height:66px!important;min-height:66px!important;background:none!important;overflow:hidden!important}
 </style>
 </head>
 <body>
@@ -951,13 +956,17 @@ const stageArt={
 function paintStageArtwork(){
  document.querySelectorAll('.stage-card').forEach(b=>{
   const thumb=b.querySelector('.stage-thumb');if(!thumb)return;
-  const svg=stageArt[b.dataset.stage]||stageArt['Seedling'];
-  const img=document.createElement('img');
-  img.alt=b.dataset.stage+' artwork';
-  img.decoding='async';
-  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-  img.style.cssText='display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;max-width:100%;max-height:100%';
-  thumb.replaceChildren(img);
+  thumb.innerHTML=stageArt[b.dataset.stage]||stageArt['Seedling'];
+  const svg=thumb.querySelector('svg');
+  if(svg){
+   svg.setAttribute('width','100%');svg.setAttribute('height','100%');
+   svg.style.setProperty('display','block','important');
+   svg.style.setProperty('width','100%','important');
+   svg.style.setProperty('height','100%','important');
+   svg.style.setProperty('max-width','100%','important');
+   svg.style.setProperty('max-height','100%','important');
+   svg.style.setProperty('object-fit','contain','important');
+  }
   thumb.style.setProperty('background','transparent','important');
   thumb.style.setProperty('background-image','none','important');
   thumb.style.setProperty('overflow','hidden','important');
