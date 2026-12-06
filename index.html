@@ -353,8 +353,13 @@ function normalizeTent(x){
 function normalizeData(x){
  if(!obj(x)||!Array.isArray(x.tents)||x.tents.length!==3)throw Error('Backup must contain exactly three tent records.');
  const prefs=obj(x.prefs)?x.prefs:{},savedOffset=x.offset??prefs.offset;
- return {...blankData(),...x,tents:x.tents.map(normalizeTent),
-  offset:Number.isFinite(Number(savedOffset))?Number(savedOffset):-2};
+ const offset=Number.isFinite(Number(savedOffset))?Number(savedOffset):-2;
+ const tents=x.tents.map(record=>{
+  const normalized=normalizeTent(record),source=obj(record)?record:{},env=obj(source.env)?source.env:{};
+  if(env.offset===undefined||env.offset===null||env.offset==='')normalized.env.offset=offset;
+  return normalized;
+ });
+ return {...blankData(),...x,tents,offset};
 }
 function load(){
  try{const raw=localStorage.getItem(KEY);if(raw)return normalizeData(JSON.parse(raw))}
