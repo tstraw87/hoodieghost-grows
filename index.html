@@ -1232,8 +1232,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)!important;box-
 <script>
 const KEY='hoodieghost_freshroom_v2';
 const blankTent=()=>({type:'Photoperiod',stage:'Seed / Germination',startDate:'',medium:'Coco',plants:[],env:{temp:'',rh:'',leaf:'',offset:-2},res:{volume:'',unit:'Gallons',source:'RO',sourcePpm:'',feedPpm:'',ph:''},envHistory:[],feedLogs:[],journal:[],recipes:[]});
+function normalizeStoredData(input){
+ const root=input&&typeof input==='object'&&!Array.isArray(input)?input:{};
+ const tents=Array.isArray(root.tents)&&root.tents.length===3?root.tents:[blankTent(),blankTent(),blankTent()];
+ return {...root,offset:Number.isFinite(Number(root.offset))?Number(root.offset):-2,tents:tents.map(item=>{
+  const q=item&&typeof item==='object'&&!Array.isArray(item)?item:{},base=blankTent();
+  return {...base,...q,env:{...base.env,...(q.env&&typeof q.env==='object'?q.env:{})},res:{...base.res,...(q.res&&typeof q.res==='object'?q.res:{})},
+   plants:Array.isArray(q.plants)?q.plants:[],envHistory:Array.isArray(q.envHistory)?q.envHistory:[],feedLogs:Array.isArray(q.feedLogs)?q.feedLogs:[],journal:Array.isArray(q.journal)?q.journal:[],recipes:Array.isArray(q.recipes)?q.recipes:[],
+   ...(Array.isArray(q.proPlants)?{proPlants:q.proPlants}:{}),...(q.proTargets&&typeof q.proTargets==='object'?{proTargets:q.proTargets}:{}),...(Array.isArray(q.proTasks)?{proTasks:q.proTasks}:{})};
+ })};
+}
 let data=load(),activeTent=0,selectedDate=new Date(),calendarMonth=new Date();
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.tents)&&x.tents.length===3)return x}catch(e){}return{tents:[blankTent(),blankTent(),blankTent()],offset:-2}}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.tents)&&x.tents.length===3)return normalizeStoredData(x)}catch(e){console.warn('Stored grow data could not be loaded.',e)}return normalizeStoredData({tents:[blankTent(),blankTent(),blankTent()],offset:-2})}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function t(){return data.tents[activeTent]}
 function $(id){return document.getElementById(id)}
@@ -1381,7 +1391,7 @@ proRender();
  }
  function normalizeData(input){
   if(!isRecord(input)||!Array.isArray(input.tents)||input.tents.length!==3) throw new Error('Backup must contain exactly three tents.');
-  return {...input,offset:Number.isFinite(Number(input.offset))?Number(input.offset):-2,tents:input.tents.map(normalizeTent)};
+  return normalizeStoredData(input);
  }
  function localDateKey(date){
   const d=date instanceof Date?date:new Date(date);
