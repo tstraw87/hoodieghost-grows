@@ -171,6 +171,106 @@ td input{min-width:65px;padding:7px;font-size:11px}
 }
 @media(max-width:680px){.app-shell{padding:11px 11px 35px}.topbar{align-items:flex-start}.brand-logo{width:54px;height:54px}.brand-name{font-size:24px}.brand-tag{font-size:8px;letter-spacing:1px}.system-state{font-size:8px;gap:6px}.tent-strip{gap:6px;margin-top:12px}.tent-button{min-height:55px;padding:8px}.tent-button strong{font-size:16px}.tent-button small{font-size:7px;max-width:80px}.tent-index{font-size:19px}.main-nav{margin-right:-11px;gap:6px}.nav-button{padding:9px 10px;font-size:9px}.hero-scene{min-height:470px}.scene-top{left:14px;right:14px;top:16px}.scene-title{font-size:33px}.scene-status{font-size:7px;padding:6px}.scene-mascot{left:7px;bottom:130px;width:34%;max-height:38%}.scene-plant{right:3%;bottom:125px;width:38%;height:135px}.scene-bottom{left:9px;right:9px;bottom:10px}.scene-meta{font-size:7px;margin-bottom:7px}.stage-gallery{gap:4px}.stage-card{padding:4px 3px 6px}.stage-thumb{height:39px}.stage-card b{font-size:9px}.stage-card small{font-size:7px}.hero-side{grid-template-columns:1fr}.metrics-grid{gap:6px}.metric{padding:10px}.metric strong{font-size:23px}.content-grid,.content-grid.three,.field-grid,.field-grid.three{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.calendar-day{min-height:54px;padding:5px 4px;font-size:10px}.calendar-day small{font-size:7px}.footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* === HOODIEGHOST FINAL GRAPHIC-NOVEL INTERFACE PASS === */
+:root{
+ --bg:#0c1111;--panel:#18201f;--panel2:#202a2b;--line:#43504d;
+ --green:#789b63;--green2:#c3d5a8;--purple:#607f91;--cyan:#8fc5d2;
+ --text:#f2eadb;--muted:#a9b2ad;--red:#dc7770;--amber:#e6b66f;
+ --shadow:0 22px 56px #000b
+}
+body{
+ background:
+  radial-gradient(ellipse at 82% 3%,#36546638,transparent 32%),
+  radial-gradient(ellipse at 8% 26%,#31503935,transparent 38%),
+  linear-gradient(145deg,#0b1010,#111a19 55%,#0b1113);
+}
+.brand-logo{border-color:#a8875d;box-shadow:0 0 0 3px #b98b4a18,0 0 35px #8db2c333}
+.brand-tag,.eyebrow{color:#c6b99f}
+.brand-tag{letter-spacing:1.35px}
+.brand-name span,.scene-title span{color:#e6bd79}
+.system-state{color:#c7d7c1}
+.state-dot{background:#a4c38a;box-shadow:0 0 13px #a4c38a}
+.tent-button{background:linear-gradient(145deg,#27312e,#121a1b);border-color:#48544e}
+.tent-button.active{background:linear-gradient(110deg,#344b3b,#1c2c27);border-color:#a7bd8d;box-shadow:0 0 0 1px #a7bd8d35,0 0 25px #9bb58c20}
+.tent-index{color:#e4bd7d}
+.nav-button{background:#151d1d;border-color:#46514c;color:#c2c8c1}
+.nav-button.active,.button.primary{background:#a5b887;border-color:#e1d0a7;color:#111714;box-shadow:0 0 18px #a5b88735}
+.nav-button:hover,.button:hover{border-color:#d6b47b}
+.hero-scene{
+ border-color:#718b78;
+ background-color:#101a17;
+ box-shadow:0 24px 65px #000b,0 0 0 1px #9bb7a51a;
+}
+.hero-scene:before{
+ background:
+  linear-gradient(90deg,#060c0be0 0%,#08100d8a 40%,#08100d24 78%,#08100d65 100%),
+  linear-gradient(0deg,#050a09ef 0%,transparent 54%,#08100d85 100%),
+  repeating-linear-gradient(0deg,transparent 0 3px,#ffffff08 4px);
+}
+.hero-scene:after{
+ background:
+  radial-gradient(ellipse at 73% 80%,#9ebc7130,transparent 43%),
+  radial-gradient(ellipse at 92% 22%,#6faacb2c,transparent 42%);
+ animation:roomPulse 8s ease-in-out infinite alternate,roomDrift 22s linear infinite;
+}
+@keyframes roomDrift{0%{background-position:0 0,0 0}50%{background-position:18px -12px,-14px 10px}100%{background-position:0 0,0 0}}
+.scene-title{color:#f1e6d2;text-shadow:2px 3px 0 #080b0a,0 0 24px #000}
+.scene-title span{text-shadow:0 0 22px #d5b27855}
+.scene-status{border-color:#9db58d;background:#0c1513e8;color:#d2dfbd}
+.scene-status:first-letter{color:#b7d59a}
+.scene-plant{
+ filter:drop-shadow(0 12px 22px #000e) drop-shadow(0 0 13px #a4c38a25);
+ transform-origin:50% 100%;
+ animation:plantBreath 5.5s ease-in-out infinite;
+}
+@keyframes plantBreath{0%,100%{transform:translateY(0) rotate(-.3deg)}50%{transform:translateY(-5px) rotate(.35deg)}}
+.stage-card{background:linear-gradient(155deg,#18211feF,#0a1110f5);border-color:#687a6d}
+.stage-card.active{border-color:#c1d3a2;background:linear-gradient(155deg,#344735f5,#17251df5);box-shadow:0 0 20px #9bbd7735}
+.stage-card:hover{border-color:#e2c28a}
+.stage-card b{color:#f0e4d1}
+.stage-card small{color:#b6c1b8}
+.panel,.metric{background:linear-gradient(145deg,#222b2a,#121a1a 78%);border-color:#3d4d48;box-shadow:0 14px 32px #0007}
+.panel-heading strong{color:#efe5d4}
+.panel-heading span,.metric label,.stat label{color:#b2bcb4}
+.stat{background:#0e1717;border-color:#3b4a45}
+.stat strong,.metric strong{color:#e6c080}
+.big-stage{color:#b7ce9b}
+input,select,textarea{background:#0d1515;border-color:#4a5852}
+input:focus,select:focus,textarea:focus{border-color:#b4c995;box-shadow:0 0 0 2px #b4c99525}
+.button{background:#26372e;border-color:#667d65;color:#d7e3c5}
+.button.secondary{background:#1b2729;border-color:#50616a;color:#d2e0e1}
+.button.danger{background:#301e1e;border-color:#84534c;color:#f1b9aa}
+.notice{border-color:#a6c18c;background:#1d3025;color:#d8e5cd}
+.notice.warn,.alert-item{border-color:#d6a85d;background:#332a1d;color:#f0d9b3}
+.notice.bad{border-color:#d77c75;background:#321e1d;color:#f2c1b9}
+.pill{border-color:#687f64;color:#d2e0bd;background:#17241d}
+.calendar-day{background:#101919;border-color:#3c4b49}
+.calendar-day.today{border-color:#83b8c8}
+.calendar-day.selected{background:#263b30;border-color:#c1d39d}
+.calendar-day small{color:#d3bc87}
+.trend-bar{background:linear-gradient(180deg,#b6ca91,#46694d);box-shadow:0 0 9px #a7c28a25}
+.footer{color:#89968f}
+.tent-button,.nav-button,.panel,.metric,.stage-card,.button{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.tent-button.active{animation:tentGlow 5s ease-in-out infinite}
+@keyframes tentGlow{50%{box-shadow:0 0 0 1px #a7bd8d45,0 0 28px #9bb58c32}}
+.scene-status{animation:statusGlow 3.2s ease-in-out infinite}
+@keyframes statusGlow{50%{box-shadow:0 0 17px #a9c18b48}}
+.view.active{animation:cinematicIn .34s cubic-bezier(.2,.7,.2,1)}
+@keyframes cinematicIn{from{opacity:0;transform:translateY(9px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+/* Add a quiet illuminated edge to the living room illustration. */
+.hero-scene{outline:1px solid #9ab6a51a;outline-offset:3px}
+.hero-scene .scene-bottom{filter:drop-shadow(0 4px 12px #000)}
+@media(max-width:680px){
+ .brand-logo{border-radius:10px}
+ .hero-scene{min-height:490px}
+ .scene-plant{animation-duration:6.5s}
+ .stage-card{border-radius:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .scene-plant,.tent-button.active,.scene-status,.hero-scene:after,.view.active{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -443,8 +543,11 @@ function renderTentStrip(){
 function renderOverview(){
  const q=tent(),age=daysSince(q.startDate),v=vpdCalc(q.env.temp,q.env.rh,q.env.leaf,q.env.offset??data.offset),net=netPpm(q.res.feedPpm,q.res.sourcePpm),count=GrowEngine.plantCount(activeTent),scene=$('heroScene'),art=stageArtKey(q.stage);
  setText('sceneTentName','Tent 0'+(activeTent+1));setText('sceneStage',q.stage);setText('scenePlantCount',String(count).padStart(2,'0')+' PLANTS');
+ document.documentElement.dataset.activeTent=String(activeTent+1);
+ scene.dataset.tent=String(activeTent+1);
  scene.style.backgroundImage='url('+(activeTent===2?'./open-grow-tent.jpg':'./02-grow-room-tent-background.webp')+')';
  scene.style.backgroundSize=activeTent===2?'cover':'200% 100%';scene.style.backgroundPosition=activeTent===2?'center center':activeTent===1?'right center':'left center';
+ scene.style.setProperty('--tent-light',activeTent===0?'#9bbd79':activeTent===1?'#83b5c8':'#d2a16f');
  $('scenePlant').style.backgroundPosition=stagePosition(art)+' top';
  document.querySelectorAll('[data-artstage]').forEach(b=>b.classList.toggle('active',b.dataset.artstage===art));
  setText('overviewType',q.type.toUpperCase());setText('overviewStage',q.startDate?q.stage:'Not started');setText('overviewAge',age?'Day '+age+' · '+q.medium:'Set a start date to track age');setText('overviewCount',count);setText('overviewDay',age||'—');
